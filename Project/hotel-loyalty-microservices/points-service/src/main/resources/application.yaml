@@ -1,0 +1,33 @@
+server:
+  port: 8082
+
+spring:
+  application:
+    name: points-service
+  datasource:
+    url: jdbc:h2:file:./data/points
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  sql:
+    init:
+      mode: always
+  artemis:
+    mode: embedded
+    embedded:
+      persistent: true
+      destinations: queue.points.adjustment
+
+mybatis:
+  configuration:
+    map-underscore-to-camel-case: true
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+
+loyalty:
+  jwt:
+    secret: ${LOYALTY_JWT_SECRET:hotel-loyalty-demo-secret-change-me-0123456789}
+  services:
+    identity-url: ${IDENTITY_URL:http://localhost:8081}

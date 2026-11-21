@@ -1,0 +1,28 @@
+server:
+  port: 8083
+
+spring:
+  application:
+    name: catalog-service
+  datasource:
+    url: jdbc:h2:file:./data/catalog
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  sql:
+    init:
+      mode: always
+
+mybatis:
+  configuration:
+    map-underscore-to-camel-case: true
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+
+loyalty:
+  jwt:
+    secret: ${LOYALTY_JWT_SECRET:hotel-loyalty-demo-secret-change-me-0123456789}
+  services:
+    redemption-url: ${REDEMPTION_URL:http://localhost:8084}

@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hotel Loyalty</title>
+  <link rel="icon" href="favicon.ico">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">Hotel Loyalty <span class="tag">microservices</span></div>
+  <div id="who" class="who hidden">
+    <span id="who-label"></span>
+    <button id="logout" class="ghost">Log out</button>
+  </div>
+</header>
+
+<main>
+  <!-- Login -->
+  <section id="login-view" class="card login">
+    <h1>Sign in</h1>
+    <div class="tabs" role="tablist">
+      <button type="button" class="tab active" data-portal="guest">Guest portal</button>
+      <button type="button" class="tab" data-portal="admin">Admin portal</button>
+    </div>
+    <form id="login-form">
+      <label>User ID <input name="uid" autocomplete="username" required></label>
+      <label>Password <input name="password" type="password" autocomplete="current-password" required></label>
+      <button type="submit" class="primary">Sign in</button>
+      <p id="login-error" class="error"></p>
+    </form>
+    <p class="hint">Demo accounts: <code>guest / guest123</code> (guest portal), <code>admin / admin123</code> (admin portal)</p>
+  </section>
+
+  <!-- Guest -->
+  <section id="guest-view" class="hidden">
+    <div class="summary card" id="guest-summary"></div>
+    <nav class="subnav">
+      <button class="sub active" data-panel="mall">Points mall</button>
+      <button class="sub" data-panel="mine">My points &amp; orders</button>
+      <button class="sub" data-panel="account">Account</button>
+    </nav>
+    <div id="panel-mall" class="panel"><div class="grid" id="mall-grid"></div></div>
+    <div id="panel-mine" class="panel hidden">
+      <div class="card"><h2>Orders</h2><div id="orders"></div></div>
+      <div class="card"><h2>Points history</h2><div id="history"></div></div>
+    </div>
+    <div id="panel-account" class="panel card hidden"><h2>Account details</h2><dl id="account-details" class="details"></dl></div>
+  </section>
+
+  <!-- Admin -->
+  <section id="admin-view" class="hidden">
+    <nav class="subnav">
+      <button class="sub active" data-panel="products">Products</button>
+      <button class="sub" data-panel="adjust">Points adjustment</button>
+      <button class="sub" data-panel="rules">Points rules</button>
+      <button class="sub" data-panel="users">Users</button>
+    </nav>
+    <div id="panel-products" class="panel card">
+      <div class="panel-head"><h2>Products <small>(catalog-service)</small></h2><button class="primary" id="product-add">+ Add product</button></div>
+      <div id="products"></div>
+    </div>
+    <div id="panel-adjust" class="panel card hidden">
+      <h2>Manual points adjustment <small>(points-service, via queue)</small></h2>
+      <h3>Step 1 · Select the member</h3>
+      <form id="verify-form" class="inline">
+        <label>User ID <input name="uid" value="guest" required></label>
+        <button class="primary" type="submit">Verify</button>
+      </form>
+      <p id="verify-result" class="note">Points can only be added to an existing member whose status is Normal.</p>
+      <h3>Step 2 · Points to earn</h3>
+      <form id="adjust-form" class="inline">
+        <label>Points to earn <input name="points" type="number" min="1" step="1" value="100" required></label>
+        <label>Reason <input name="reason" placeholder="optional"></label>
+        <button class="primary" type="submit" id="adjust-submit" disabled>Submit</button>
+      </form>
+      <p id="adjust-result" class="note"></p>
+    </div>
+    <div id="panel-rules" class="panel card hidden">
+      <div class="panel-head"><h2>Points rules <small>(points-service)</small></h2><button class="primary" id="rule-add">+ Add rule</button></div>
+      <div id="rules"></div>
+    </div>
+    <div id="panel-users" class="panel card hidden"><h2>Users <small>(identity-service)</small></h2><div id="users"></div></div>
+  </section>
+</main>
+
+<!-- Redeem dialog -->
+<dialog id="redeem-dialog">
+  <form id="redeem-form" method="dialog">
+    <h2 id="redeem-title"></h2>
+    <p id="redeem-info" class="note"></p>
+    <label>Payment method <select name="pmid" id="redeem-pmid"></select></label>
+    <label>Points used <input name="pointsUsed" type="number" min="0" required></label>
+    <p class="note">Supplements are calculated automatically: 1 point = 0.1 cash / voucher.</p>
+    <label class="extra hidden" id="extra-cash">Cash supplement <input name="cashUsed" type="number" readonly></label>
+    <label class="extra hidden" id="extra-voucher">Voucher supplement <input name="voucherUsed" type="number" readonly></label>
+    <fieldset class="extra hidden" id="pay-cash">
+      <legend>Simulated cash payment</legend>
+      <label>Account name <input name="accountName" autocomplete="off"></label>
+      <label>Card or account number <input name="accountNumber" autocomplete="off" inputmode="numeric"></label>
+      <label>Payment password <input name="payPassword" type="password" autocomplete="off"></label>
+    </fieldset>
+    <fieldset class="extra hidden" id="pay-voucher">
+      <legend>Voucher</legend>
+      <label>Voucher ID <input name="voucherId" autocomplete="off"></label>
+    </fieldset>
+    <p id="redeem-error" class="error"></p>
+    <div class="actions">
+      <button type="button" class="ghost" id="redeem-cancel">Cancel</button>
+      <button type="submit" class="primary" id="redeem-submit">Confirm redemption</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- Product / rule editor -->
+<dialog id="edit-dialog">
+  <form id="edit-form" method="dialog">
+    <h2 id="edit-title"></h2>
+    <div id="edit-fields"></div>
+    <p id="edit-error" class="error"></p>
+    <div class="actions">
+      <button type="button" class="ghost" id="edit-cancel">Cancel</button>
+      <button type="submit" class="primary">Save</button>
+    </div>
+  </form>
+</dialog>
+
+<div id="toast" class="toast hidden"></div>
+
+<footer>
+  Swagger:
+  <a href="http://localhost:8081/swagger-ui.html" target="_blank">identity :8081</a> ·
+  <a href="http://localhost:8082/swagger-ui.html" target="_blank">points :8082</a> ·
+  <a href="http://localhost:8083/swagger-ui.html" target="_blank">catalog :8083</a> ·
+  <a href="http://localhost:8084/swagger-ui.html" target="_blank">redemption :8084</a>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>

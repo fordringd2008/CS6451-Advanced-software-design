@@ -1,0 +1,30 @@
+server:
+  port: 8084
+
+spring:
+  application:
+    name: redemption-service
+  datasource:
+    url: jdbc:h2:file:./data/redemption
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  sql:
+    init:
+      mode: always
+
+mybatis:
+  configuration:
+    map-underscore-to-camel-case: true
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+
+loyalty:
+  jwt:
+    secret: ${LOYALTY_JWT_SECRET:hotel-loyalty-demo-secret-change-me-0123456789}
+  services:
+    identity-url: ${IDENTITY_URL:http://localhost:8081}
+    points-url: ${POINTS_URL:http://localhost:8082}
+    catalog-url: ${CATALOG_URL:http://localhost:8083}

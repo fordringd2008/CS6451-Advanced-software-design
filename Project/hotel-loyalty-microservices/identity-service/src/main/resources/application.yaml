@@ -1,0 +1,29 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: identity-service
+  datasource:
+    url: jdbc:h2:file:./data/identity
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  sql:
+    init:
+      mode: always
+
+mybatis:
+  configuration:
+    map-underscore-to-camel-case: true
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+
+loyalty:
+  jwt:
+    # Demo secret shared by all four services (HS256 needs >= 32 bytes).
+    # Override with the LOYALTY_JWT_SECRET environment variable outside a demo.
+    secret: ${LOYALTY_JWT_SECRET:hotel-loyalty-demo-secret-change-me-0123456789}
+    ttl-minutes: 120
