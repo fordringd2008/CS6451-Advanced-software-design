@@ -1,10 +1,7 @@
 :root {
   --bg: #f5f3ef; --card: #ffffff; --text: #1f2328; --muted: #6b6f76; --line: #e3e0da;
   --accent: #8a5a2b; --accent-ink: #ffffff; --danger: #b42318; --ok: #1a7f37;
-}
-@media (prefers-color-scheme: dark) {
-  :root { --bg: #17181a; --card: #222326; --text: #e8e6e3; --muted: #9a9ca1; --line: #34363a;
-          --accent: #d39b62; --accent-ink: #1a1308; --danger: #ff7b72; --ok: #56d364; }
+  color-scheme: light;
 }
 * { box-sizing: border-box; }
 body { margin: 0; font: 15px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;

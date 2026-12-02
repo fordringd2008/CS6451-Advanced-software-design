@@ -1,0 +1,12 @@
+# Overrides for an Apple Silicon Mac (added for CS6451):
+# - the published images are linux/amd64 only, so Docker Desktop runs them under emulation
+# - the editor is published on host port 8090, because the hotel-loyalty monolith uses 8080
+services:
+  db:
+    platform: linux/amd64
+  engine:
+    platform: linux/amd64
+  editor:
+    platform: linux/amd64
+    ports: !override
+      - "8090:8080"

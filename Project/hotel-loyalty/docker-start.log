@@ -1,0 +1,67 @@
+== Wed Dec  2 17:30:55 GMT 2026  Starting hotel-loyalty (monolith) in Docker
+== Building image (first time: several minutes to download Maven dependencies)
+ Image hotel-loyalty-monolith:latest Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 690B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 702B done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/maven:3.9-eclipse-temurin-21
+#3 DONE 0.5s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 79B done
+#4 DONE 0.0s
+
+#5 [1/6] FROM docker.io/library/maven:3.9-eclipse-temurin-21@sha256:99e61abcff91a9b1333463bd8451fb18495d6eba9250ac66a338b518f8278320
+#5 resolve docker.io/library/maven:3.9-eclipse-temurin-21@sha256:99e61abcff91a9b1333463bd8451fb18495d6eba9250ac66a338b518f8278320 done
+#5 DONE 0.0s
+
+#6 [internal] load build context
+#6 transferring context: 13.21kB done
+#6 DONE 0.0s
+
+#7 [3/6] COPY pom.xml .
+#7 CACHED
+
+#8 [4/6] RUN mvn -B -q dependency:go-offline || true
+#8 CACHED
+
+#9 [5/6] COPY src ./src
+#9 CACHED
+
+#10 [2/6] WORKDIR /app
+#10 CACHED
+
+#11 [6/6] RUN mvn -B -q -DskipTests package
+#11 CACHED
+
+#12 exporting to image
+#12 exporting layers done
+#12 exporting manifest sha256:1f32de173e652cca0b49068fc30b4add94dc0ec7fa55cd0180b72c1a40d1cd07 done
+#12 exporting config sha256:149c6f06e4d88d281de48e8c2a22dd2dc06b5089c52c4c72fa8fc966807603b9 done
+#12 exporting attestation manifest sha256:0d7f1dc52c3d0ab606e110cf6d6dd2693ee582c2b8e96136c25d5c4e9a0c7696 done
+#12 exporting manifest list sha256:c16865260486a3ac6e24efcfe5a34232354b5d69565851ce96a37472828bf031 done
+#12 naming to docker.io/library/hotel-loyalty-monolith:latest done
+#12 unpacking to docker.io/library/hotel-loyalty-monolith:latest done
+#12 DONE 0.0s
+
+#13 resolving provenance for metadata file
+#13 DONE 0.0s
+ Image hotel-loyalty-monolith:latest Built 
+ Network hotel-loyalty_default Creating 
+ Network hotel-loyalty_default Creating 
+ Network hotel-loyalty_default Created 
+ Network hotel-loyalty_default Created 
+ Container hotel-loyalty-monolith Creating 
+ Container hotel-loyalty-monolith Created 
+ Container hotel-loyalty-monolith Starting 
+ Container hotel-loyalty-monolith Started 
+== Waiting for http://localhost:8080 ...
+NAME                     IMAGE                           COMMAND                  SERVICE         CREATED         STATUS         PORTS
+hotel-loyalty-monolith   hotel-loyalty-monolith:latest   "/usr/local/bin/mvn-…"   hotel-loyalty   4 seconds ago   Up 3 seconds   0.0.0.0:8080->8080/tcp, [::]:8080->8080/tcp
+== hotel-loyalty is running: http://localhost:8080  (guest/guest123, admin/admin123)
+Press Enter to close this window (the app keeps running in Docker)

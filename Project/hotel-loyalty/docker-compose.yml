@@ -1,0 +1,13 @@
+services:
+  hotel-loyalty:
+    build: .
+    image: hotel-loyalty-monolith:latest
+    container_name: hotel-loyalty-monolith
+    ports:
+      - "8080:8080"
+    volumes:
+      - hotel-loyalty-data:/app/data
+    restart: unless-stopped
+
+volumes:
+  hotel-loyalty-data:
