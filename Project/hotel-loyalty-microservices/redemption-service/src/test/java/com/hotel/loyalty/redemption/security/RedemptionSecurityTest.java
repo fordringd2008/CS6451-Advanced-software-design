@@ -1,7 +1,7 @@
 package com.hotel.loyalty.redemption.security;
 
 import com.hotel.loyalty.redemption.service.GuestPointsService;
-import com.hotel.loyalty.redemption.vo.AccountVO;
+import com.hotel.loyalty.redemption.vo.MyPointsVO;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -45,19 +45,36 @@ class RedemptionSecurityTest {
             "{\"uid\":\"admin\",\"pid\":\"P-001\",\"pmid\":\"PM-1\",\"pointsUsed\":500}";
 
     @Test
-    void testAccount_whenOwnerMatches_shouldReturnData() throws Exception {
-        AccountVO vo = new AccountVO();
-        vo.setUid("guest");
-        when(guestPointsService.getAccount("guest")).thenReturn(vo);
+    void testMyPoints_whenOwnerMatches_shouldReturnData() throws Exception {
+        MyPointsVO vo = new MyPointsVO();
+        vo.setName("alice");
+        vo.setCurrentPoint(5000);
+        when(guestPointsService.getMyPoints("guest")).thenReturn(vo);
 
-        mvc.perform(get("/api/guest/guest/account").with(as("guest", "GUEST")))
+        mvc.perform(get("/api/guest/guest/my-points").with(as("guest", "GUEST")))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$.data.uid").value("guest"));
+                .andExpect(jsonPath("$.data.name").value("alice"))
+                .andExpect(jsonPath("$.data.currentPoint").value(5000));
+    }
+
+    @Test
+    void testMovedGuestPages_shouldNoLongerExistHere() throws Exception {
+        // UC1 account -> identity-service; UC3 points mall and confirm payment -> catalog-service
+        mvc.perform(get("/api/guest/guest/account").with(as("guest", "GUEST"))).andExpect(status().isNotFound());
+        mvc.perform(get("/api/guest/guest/points-mall").with(as("guest", "GUEST"))).andExpect(status().isNotFound());
+        mvc.perform(get("/api/guest/guest/confirm-payment/P-001").with(as("guest", "GUEST"))).andExpect(status().isNotFound());
+    }
+
+    @Test
+    void testPaymentMethods_whenSignedIn_shouldListSeededMethods_anonymousRejected() throws Exception {
+        mvc.perform(get("/api/payment-methods").with(as("guest", "GUEST")))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.data[0].pmid").value("PM-1"));
+        mvc.perform(get("/api/payment-methods")).andExpect(status().isUnauthorized());
     }
 
     @Test
     void testGuestApi_whenUidMismatch_shouldBeForbidden() throws Exception {
-        mvc.perform(get("/api/guest/admin/points-mall").with(as("guest", "GUEST"))).andExpect(status().isForbidden());
         mvc.perform(get("/api/guest/admin/my-points").with(as("guest", "GUEST"))).andExpect(status().isForbidden());
         mvc.perform(post("/api/guest/redemptions").with(as("guest", "GUEST"))
                         .contentType(MediaType.APPLICATION_JSON).content(REDEEM_AS_ADMIN))
@@ -67,8 +84,8 @@ class RedemptionSecurityTest {
 
     @Test
     void testGuestApi_whenManagerOrAnonymous_shouldBeRejected() throws Exception {
-        mvc.perform(get("/api/guest/admin/account").with(as("admin", "MANAGER"))).andExpect(status().isForbidden());
-        mvc.perform(get("/api/guest/guest/account")).andExpect(status().isUnauthorized());
+        mvc.perform(get("/api/guest/admin/my-points").with(as("admin", "MANAGER"))).andExpect(status().isForbidden());
+        mvc.perform(get("/api/guest/guest/my-points")).andExpect(status().isUnauthorized());
     }
 
     @Test

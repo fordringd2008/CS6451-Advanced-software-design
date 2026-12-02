@@ -1,0 +1,15 @@
+# Exploratory only (NOT part of rules v2): scenario B, Security Constraint raised to XL (8) / XXL (13), other priorities default.
+# Question: does a stronger Security Constraint move User.level out of the credentials service?
+# Fields 0-6 = User.uid,name,password,status,role,register_time,level ; 7 = User.current_point
+SC=XL  Chinese Whispers runs 1-10 partitions:
+FFFFFFFBEEEEEEEDDDAAAAAAAABBBBBCCCCCCCC (x2)
+EEEEEEEBFFFFFFFDDDCCCCCCCCBBBBBAAAAAAAA (x3)
+EEEEEEEBFFFFFFFDDDAAAAAAAABBBBBCCCCCCCC
+FFFFFFFBAAAAAAAEEEDDDDDDDDBBBBBCCCCCCCC
+FFFFFFFCAAAAAAAEEEBBBBBBBBCCCCCDDDDDDDD
+AAAAAAAADDDDDDDCCCAAAAAAAAAAAAABBBBBBBB
+BBBBBBBBEEEEEEEDDDCCCCCCCCBBBBBAAAAAAAA
+SC=XL  Markov (MCL) runs 1-10: AAAAAAAABBBBBBBEEEDDDDDDDDDDDDDCCCCCCCC (x10)
+SC=XXL Chinese Whispers: 6 further distinct partitions, all with fields 0-6 in one service (see Chrome session log)
+Result: in all 40 runs User.level (field 6) stays in the same service as User.password/role/status -> rule 1 still fails.
+Raising Security Constraint does not repair the zone violation.

@@ -60,6 +60,7 @@ public class SecurityConfig {
                 .requestMatchers("/", "/index.html", "/app.js", "/app.css", "/favicon.ico").permitAll()
                 .requestMatchers("/api/auth/login", "/swagger-ui/**", "/swagger-ui.html", "/v3/api-docs/**").permitAll()
                 .requestMatchers("/api/admin/**").hasRole("MANAGER")
+                .requestMatchers("/api/guest/**").hasRole("GUEST")
                 .anyRequest().authenticated())
             .oauth2ResourceServer(oauth -> oauth.jwt(jwt -> jwt.jwtAuthenticationConverter(jwtAuthenticationConverter())));
         return http.build();

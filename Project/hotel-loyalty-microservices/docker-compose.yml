@@ -1,0 +1,56 @@
+# Four services, one database each (H2 file in its own volume).
+# Host ports are the same as the local run (8081-8084), so the browser UI served by
+# identity-service and the CORS setting (origin http://localhost:8081) work unchanged.
+# Service-to-service calls use the container names on the compose network.
+x-common-env: &common-env
+  LOYALTY_JWT_SECRET: hotel-loyalty-demo-secret-change-me-0123456789
+  IDENTITY_URL: http://identity-service:8081
+  POINTS_URL: http://points-service:8082
+  CATALOG_URL: http://catalog-service:8083
+  REDEMPTION_URL: http://redemption-service:8084
+
+services:
+  identity-service:
+    build: { context: ., args: { SERVICE: identity-service } }
+    image: hotel-loyalty-identity:latest
+    container_name: hl-identity
+    ports: ["8081:8081"]
+    environment: *common-env
+    volumes: ["identity-data:/app/data"]
+    restart: unless-stopped
+
+  points-service:
+    build: { context: ., args: { SERVICE: points-service } }
+    image: hotel-loyalty-points:latest
+    container_name: hl-points
+    ports: ["8082:8082"]
+    environment:
+      <<: *common-env
+      SPRING_ARTEMIS_EMBEDDED_DATA_DIRECTORY: /app/data/artemis
+    volumes: ["points-data:/app/data"]
+    restart: unless-stopped
+
+  catalog-service:
+    build: { context: ., args: { SERVICE: catalog-service } }
+    image: hotel-loyalty-catalog:latest
+    container_name: hl-catalog
+    ports: ["8083:8083"]
+    environment: *common-env
+    volumes: ["catalog-data:/app/data"]
+    restart: unless-stopped
+
+  redemption-service:
+    build: { context: ., args: { SERVICE: redemption-service } }
+    image: hotel-loyalty-redemption:latest
+    container_name: hl-redemption
+    ports: ["8084:8084"]
+    environment: *common-env
+    volumes: ["redemption-data:/app/data"]
+    depends_on: [identity-service, points-service, catalog-service]
+    restart: unless-stopped
+
+volumes:
+  identity-data:
+  points-data:
+  catalog-data:
+  redemption-data:

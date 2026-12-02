@@ -10,8 +10,8 @@ step "1. Guest logs in at identity-service"
 GUEST=$(token '{"uid":"guest","password":"guest123"}')
 echo "token: ${GUEST:0:40}..."
 
-step "2. Points mall (redemption composes points + catalog)"
-curl -s "$RED/api/guest/guest/points-mall" -H "Authorization: Bearer $GUEST"; echo
+step "2. Points mall (catalog-service: its products + the balance from points-service)"
+curl -s "$CAT/api/guest/guest/points-mall" -H "Authorization: Bearer $GUEST"; echo
 
 step "3. Redeem P-001 with points only (saga: order → stock → points → paid)"
 curl -s -X POST "$RED/api/guest/redemptions" -H "Authorization: Bearer $GUEST" -H 'Content-Type: application/json' \

@@ -1,0 +1,101 @@
+{
+  "name": "Hotel Loyalty",
+  "entities": [
+    {
+      "name": "User",
+      "nanoentities": [
+        "uid",
+        "name",
+        "password",
+        "status",
+        "role",
+        "register_time",
+        "level",
+        "current_point"
+      ]
+    },
+    {
+      "name": "Product",
+      "nanoentities": [
+        "pid",
+        "name",
+        "image_url",
+        "total_points_required",
+        "min_points_required",
+        "total_stock",
+        "remaining_stock"
+      ]
+    },
+    {
+      "name": "PaymentMethod",
+      "nanoentities": [
+        "pmid",
+        "name",
+        "description"
+      ]
+    },
+    {
+      "name": "Order",
+      "nanoentities": [
+        "oid",
+        "uid",
+        "pid",
+        "pmid",
+        "points_used",
+        "cash_used",
+        "voucher_used",
+        "status"
+      ]
+    },
+    {
+      "name": "PointsTransaction",
+      "nanoentities": [
+        "ptid",
+        "uid",
+        "related_order_id",
+        "points_change",
+        "type"
+      ]
+    },
+    {
+      "name": "PointsRule",
+      "nanoentities": [
+        "prid",
+        "name",
+        "type",
+        "threshold",
+        "points_ratio",
+        "start_time",
+        "end_time",
+        "description"
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "origin": "Order",
+      "destination": "User",
+      "type": "AGGREGATION"
+    },
+    {
+      "origin": "Order",
+      "destination": "Product",
+      "type": "AGGREGATION"
+    },
+    {
+      "origin": "Order",
+      "destination": "PaymentMethod",
+      "type": "AGGREGATION"
+    },
+    {
+      "origin": "PointsTransaction",
+      "destination": "User",
+      "type": "AGGREGATION"
+    },
+    {
+      "origin": "PointsTransaction",
+      "destination": "Order",
+      "type": "AGGREGATION"
+    }
+  ]
+}

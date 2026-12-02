@@ -27,3 +27,5 @@ loyalty:
     # Override with the LOYALTY_JWT_SECRET environment variable outside a demo.
     secret: ${LOYALTY_JWT_SECRET:hotel-loyalty-demo-secret-change-me-0123456789}
     ttl-minutes: 120
+  services:
+    points-url: ${POINTS_URL:http://localhost:8082}

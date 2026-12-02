@@ -1,0 +1,457 @@
+{
+  "useCases": [
+    {
+      "name": "UC1_login",
+      "nanoentitiesRead": [
+        "User.uid",
+        "User.name",
+        "User.password",
+        "User.status",
+        "User.role"
+      ],
+      "nanoentitiesWritten": [],
+      "latencyCritical": true
+    },
+    {
+      "name": "UC1_viewAccount",
+      "nanoentitiesRead": [
+        "User.uid",
+        "User.name",
+        "User.role",
+        "User.status",
+        "User.level",
+        "User.currentPoint",
+        "User.registerTime"
+      ],
+      "nanoentitiesWritten": []
+    },
+    {
+      "name": "UC2_viewMyPointsAndOrders",
+      "nanoentitiesRead": [
+        "User.name",
+        "User.level",
+        "User.currentPoint",
+        "User.registerTime",
+        "Order.oid",
+        "Order.pointsUsed",
+        "Order.cashUsed",
+        "Order.voucherUsed",
+        "Order.status",
+        "Order.createTime",
+        "Product.name",
+        "PointsTransaction.ptid",
+        "PointsTransaction.type",
+        "PointsTransaction.pointsChange",
+        "PointsTransaction.createTime"
+      ],
+      "nanoentitiesWritten": []
+    },
+    {
+      "name": "UC3_browsePointsMall",
+      "nanoentitiesRead": [
+        "User.currentPoint",
+        "Product.pid",
+        "Product.name",
+        "Product.imageUrl",
+        "Product.totalPointsRequired",
+        "Product.remainingStock"
+      ],
+      "nanoentitiesWritten": [],
+      "latencyCritical": true
+    },
+    {
+      "name": "UC3_confirmPayment",
+      "nanoentitiesRead": [
+        "Product.pid",
+        "Product.name",
+        "Product.imageUrl",
+        "Product.totalPointsRequired",
+        "Product.minPointsRequired",
+        "User.currentPoint",
+        "PaymentMethod.pmid",
+        "PaymentMethod.name",
+        "PaymentMethod.description"
+      ],
+      "nanoentitiesWritten": []
+    },
+    {
+      "name": "UC3_redeemProduct",
+      "nanoentitiesRead": [
+        "User.currentPoint",
+        "Product.totalPointsRequired",
+        "Product.minPointsRequired",
+        "Product.remainingStock",
+        "PaymentMethod.pmid"
+      ],
+      "nanoentitiesWritten": [
+        "Order.oid",
+        "Order.pointsUsed",
+        "Order.cashUsed",
+        "Order.voucherUsed",
+        "Order.status",
+        "Order.createTime",
+        "User.currentPoint",
+        "PointsTransaction.ptid",
+        "PointsTransaction.pointsChange",
+        "PointsTransaction.type",
+        "PointsTransaction.createTime",
+        "Product.remainingStock"
+      ],
+      "latencyCritical": true
+    },
+    {
+      "name": "UC4_managePointsRules",
+      "nanoentitiesRead": [
+        "PointsRule.prid",
+        "PointsRule.name",
+        "PointsRule.type",
+        "PointsRule.threshold",
+        "PointsRule.pointsRatio",
+        "PointsRule.startTime",
+        "PointsRule.endTime",
+        "PointsRule.description"
+      ],
+      "nanoentitiesWritten": [
+        "PointsRule.prid",
+        "PointsRule.name",
+        "PointsRule.type",
+        "PointsRule.threshold",
+        "PointsRule.pointsRatio",
+        "PointsRule.startTime",
+        "PointsRule.endTime",
+        "PointsRule.description"
+      ]
+    },
+    {
+      "name": "UC5_verifyMember",
+      "nanoentitiesRead": [
+        "User.uid",
+        "User.name",
+        "User.status",
+        "User.level",
+        "User.currentPoint"
+      ],
+      "nanoentitiesWritten": []
+    },
+    {
+      "name": "UC5_adjustPoints",
+      "nanoentitiesRead": [
+        "User.status",
+        "User.currentPoint"
+      ],
+      "nanoentitiesWritten": [
+        "User.currentPoint",
+        "PointsTransaction.ptid",
+        "PointsTransaction.pointsChange",
+        "PointsTransaction.type",
+        "PointsTransaction.createTime"
+      ]
+    },
+    {
+      "name": "UC6_createOrUpdateProduct",
+      "nanoentitiesRead": [
+        "Product.pid",
+        "Product.name",
+        "Product.imageUrl",
+        "Product.totalPointsRequired",
+        "Product.minPointsRequired",
+        "Product.totalStock",
+        "Product.remainingStock"
+      ],
+      "nanoentitiesWritten": [
+        "Product.pid",
+        "Product.name",
+        "Product.imageUrl",
+        "Product.totalPointsRequired",
+        "Product.minPointsRequired",
+        "Product.totalStock",
+        "Product.remainingStock"
+      ]
+    },
+    {
+      "name": "UC6_deleteProduct",
+      "nanoentitiesRead": [
+        "Product.pid",
+        "Order.status"
+      ],
+      "nanoentitiesWritten": [
+        "Product.pid"
+      ]
+    }
+  ],
+  "aggregates": [
+    {
+      "name": "UserAccountAggregate",
+      "nanoentities": [
+        "User.uid",
+        "User.name",
+        "User.password",
+        "User.status",
+        "User.role",
+        "User.registerTime"
+      ]
+    },
+    {
+      "name": "PointsBalanceAggregate",
+      "nanoentities": [
+        "User.level",
+        "User.currentPoint",
+        "PointsTransaction.ptid",
+        "PointsTransaction.pointsChange",
+        "PointsTransaction.type",
+        "PointsTransaction.createTime"
+      ]
+    },
+    {
+      "name": "OrderAggregate",
+      "nanoentities": [
+        "Order.oid",
+        "Order.pointsUsed",
+        "Order.cashUsed",
+        "Order.voucherUsed",
+        "Order.status",
+        "Order.createTime"
+      ]
+    },
+    {
+      "name": "ProductAggregate",
+      "nanoentities": [
+        "Product.pid",
+        "Product.name",
+        "Product.imageUrl",
+        "Product.totalPointsRequired",
+        "Product.minPointsRequired",
+        "Product.totalStock",
+        "Product.remainingStock"
+      ]
+    },
+    {
+      "name": "PointsRuleAggregate",
+      "nanoentities": [
+        "PointsRule.prid",
+        "PointsRule.name",
+        "PointsRule.type",
+        "PointsRule.threshold",
+        "PointsRule.pointsRatio",
+        "PointsRule.startTime",
+        "PointsRule.endTime",
+        "PointsRule.description"
+      ]
+    }
+  ],
+  "securityAccessGroups": [
+    {
+      "name": "authentication",
+      "nanoentities": [
+        "User.password",
+        "User.role"
+      ]
+    },
+    {
+      "name": "guestSelfService",
+      "nanoentities": [
+        "User.name",
+        "User.registerTime",
+        "User.level",
+        "User.currentPoint",
+        "Order.oid",
+        "Order.pointsUsed",
+        "Order.cashUsed",
+        "Order.voucherUsed",
+        "Order.status",
+        "Order.createTime",
+        "PointsTransaction.ptid",
+        "PointsTransaction.pointsChange",
+        "PointsTransaction.type",
+        "PointsTransaction.createTime"
+      ]
+    },
+    {
+      "name": "managerAdministration",
+      "nanoentities": [
+        "PointsRule.prid",
+        "PointsRule.name",
+        "PointsRule.type",
+        "PointsRule.threshold",
+        "PointsRule.pointsRatio",
+        "PointsRule.startTime",
+        "PointsRule.endTime",
+        "PointsRule.description",
+        "Product.totalStock"
+      ]
+    }
+  ],
+  "separatedSecurityZones": [
+    {
+      "name": "credentials",
+      "nanoentities": [
+        "User.password"
+      ]
+    },
+    {
+      "name": "loyaltyBalance",
+      "nanoentities": [
+        "User.currentPoint",
+        "PointsTransaction.pointsChange"
+      ]
+    }
+  ],
+  "compatibilities": {
+    "contentVolatility": [
+      {
+        "characteristic": "Often",
+        "nanoentities": [
+          "User.currentPoint",
+          "Product.remainingStock",
+          "Order.status",
+          "PointsTransaction.ptid",
+          "PointsTransaction.pointsChange",
+          "PointsTransaction.type",
+          "PointsTransaction.createTime"
+        ]
+      },
+      {
+        "characteristic": "Rarely",
+        "nanoentities": [
+          "PaymentMethod.pmid",
+          "PaymentMethod.name",
+          "PaymentMethod.description",
+          "User.name",
+          "User.role",
+          "User.registerTime",
+          "User.password",
+          "Product.name",
+          "Product.imageUrl"
+        ]
+      }
+    ],
+    "structuralVolatility": [
+      {
+        "characteristic": "Often",
+        "nanoentities": [
+          "PointsRule.type",
+          "PointsRule.threshold",
+          "PointsRule.pointsRatio",
+          "PointsRule.startTime",
+          "PointsRule.endTime",
+          "PaymentMethod.pmid",
+          "PaymentMethod.name",
+          "PaymentMethod.description"
+        ]
+      },
+      {
+        "characteristic": "Rarely",
+        "nanoentities": [
+          "User.uid",
+          "User.password",
+          "User.role",
+          "User.status"
+        ]
+      }
+    ],
+    "availabilityCriticality": [
+      {
+        "characteristic": "Critical",
+        "nanoentities": [
+          "User.uid",
+          "User.password",
+          "User.status",
+          "User.currentPoint",
+          "Product.pid",
+          "Product.name",
+          "Product.totalPointsRequired",
+          "Product.remainingStock"
+        ]
+      },
+      {
+        "characteristic": "Low",
+        "nanoentities": [
+          "PointsRule.prid",
+          "PointsRule.name",
+          "PointsRule.type",
+          "PointsRule.threshold",
+          "PointsRule.pointsRatio",
+          "PointsRule.startTime",
+          "PointsRule.endTime",
+          "PointsRule.description"
+        ]
+      }
+    ],
+    "consistencyCriticality": [
+      {
+        "characteristic": "High",
+        "nanoentities": [
+          "User.currentPoint",
+          "PointsTransaction.pointsChange",
+          "Product.remainingStock",
+          "Order.status"
+        ]
+      },
+      {
+        "characteristic": "Eventually",
+        "nanoentities": [
+          "User.level"
+        ]
+      },
+      {
+        "characteristic": "Weak",
+        "nanoentities": [
+          "Product.imageUrl",
+          "PointsRule.description"
+        ]
+      }
+    ],
+    "securityCriticality": [
+      {
+        "characteristic": "Critical",
+        "nanoentities": [
+          "User.password"
+        ]
+      },
+      {
+        "characteristic": "Public",
+        "nanoentities": [
+          "Product.name",
+          "Product.imageUrl",
+          "Product.totalPointsRequired",
+          "Product.minPointsRequired",
+          "PaymentMethod.name",
+          "PaymentMethod.description"
+        ]
+      }
+    ],
+    "storageSimilarity": [
+      {
+        "characteristic": "Huge",
+        "nanoentities": [
+          "PointsTransaction.ptid",
+          "PointsTransaction.pointsChange",
+          "PointsTransaction.type",
+          "PointsTransaction.createTime",
+          "Order.oid",
+          "Order.pointsUsed",
+          "Order.cashUsed",
+          "Order.voucherUsed",
+          "Order.status",
+          "Order.createTime"
+        ]
+      },
+      {
+        "characteristic": "Tiny",
+        "nanoentities": [
+          "PaymentMethod.pmid",
+          "PaymentMethod.name",
+          "PaymentMethod.description",
+          "PointsRule.prid",
+          "PointsRule.name",
+          "PointsRule.type",
+          "PointsRule.threshold",
+          "PointsRule.pointsRatio",
+          "PointsRule.startTime",
+          "PointsRule.endTime",
+          "PointsRule.description"
+        ]
+      }
+    ]
+  }
+}

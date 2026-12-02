@@ -15,6 +15,30 @@ Each service has its own H2 database (`<service>/data/`), its own schema and see
 at `http://localhost:<port>/swagger-ui.html`. Services reference each other's data only by business key
 (`uid`, `pid`, `oid`) — there are no shared tables.
 
+## Use-case ownership (Service Cutter result)
+
+The service boundaries and the owner of every use case follow the Service Cutter run in
+`../../ServiceCutter-Analysis/` (system #2 with team ownership, Girvan-Newman, 4 services, ARI 1.0 against this design;
+see `RESULTS.md` section 7 and `figures/fig3_GN4_reproduces_our_4_services.jpg`).
+A use case lives in the service whose data it reads or writes most; data owned elsewhere is read over REST.
+
+| Use case | Owner | Endpoint | Reads from other services |
+|---|---|---|---|
+| UC1 login | identity | `POST /api/auth/login` | — |
+| UC1 view account | identity | `GET /api/guest/{uid}/account` | level, balance ← points |
+| UC5 step 1 verify member | identity | `GET /api/admin/members/{uid}` | level, balance ← points |
+| UC4 manage points rules | points | `/api/admin/rules/**` | — |
+| UC5 add points (queue) | points | `POST /api/admin/points/adjustment` | user status ← identity |
+| UC3 browse points mall | catalog | `GET /api/guest/{uid}/points-mall` | balance ← points |
+| UC3 confirm payment | catalog | `GET /api/guest/{uid}/confirm-payment/{pid}` | balance ← points, payment methods ← redemption |
+| UC6 manage products | catalog | `/api/admin/products/**` | active orders ← redemption |
+| UC2 my points and orders | redemption | `GET /api/guest/{uid}/my-points` | user ← identity, balance and history ← points |
+| UC3 redeem a product | redemption | `POST /api/guest/redemptions` (saga) | product ← catalog, balance ← points |
+
+Version 2.1 moved four endpoints to their owners: the account page and member verification from redemption-
+and points-service to identity-service, and the points mall and confirm-payment pages from redemption-service
+to catalog-service. redemption-service now publishes `GET /api/payment-methods` for catalog-service.
+
 ## What changed compared with the monolith
 
 | Monolith | Microservices |
@@ -25,7 +49,7 @@ at `http://localhost:<port>/swagger-ui.html`. Services reference each other's da
 | `redeem()` = one `@Transactional` over 4 tables | Orchestrated **saga** in `RedemptionSaga` (see below) |
 | `RewardDistributionListener` deducts stock in the same transaction | `POST /internal/products/{pid}/reserve` on catalog-service |
 | `deleteProduct()` reads the order table | catalog-service calls `GET /internal/orders/active-count` on redemption-service |
-| "My points" joins order + product | Order stores a `product_name` snapshot; the rest is API composition |
+| "My points" joins order + product | Order stores a `product_name` snapshot; user, balance and history are read from identity and points |
 | UC5 manual points via Artemis queue | Unchanged, but the queue is now local to points-service |
 
 Unchanged code was copied with only the package renamed: payment strategies (Strategy pattern), the order
@@ -116,7 +140,7 @@ points of a paid order or reserve stock for made-up orders, which the monolith n
 ## Tests
 
 ```bash
-./mvnw clean verify               # 149 unit, slice and integration tests across the four services
+./mvnw clean verify               # 166 unit, slice and integration tests across the four services
 ```
 
 The monolith's test suite was ported service by service: mapper slice tests on in-memory H2, the payment
@@ -141,6 +165,20 @@ python3 scripts/parity_check.py                    # expects "72/72 steps behave
   logged as `COMPENSATION FAILED` for manual follow-up; a production system would retry from a durable saga log
   or a transactional outbox.
 - **Shared JWT secret** in `application.yaml` for the demo; override with `LOYALTY_JWT_SECRET`.
-- `/internal/**` endpoints only require a valid token; a production setup would restrict them to service
-  identities (for example mTLS or a client-credentials token).
+- `/internal/**` endpoints accept only a short-lived SERVICE token that each calling service signs with the
+  shared demo secret; a production setup would use real service identities (for example mTLS or OAuth client
+  credentials).
 - The payment gateway is still the stub that always accepts, so there is no cash refund step.
+
+## Run in Docker
+
+```bash
+./docker-start.command      # or double-click it: builds 4 images, starts 4 containers, opens http://localhost:8081/
+./docker-stop.command       # stop; data stays in the Docker volumes
+docker compose down -v      # stop and reset all four databases
+docker compose logs -f points-service   # logs of one service
+```
+
+One multi-stage `Dockerfile` builds the Maven reactor once and makes four JRE images (`hotel-loyalty-identity|points|catalog|redemption`).
+`docker-compose.yml` publishes the same ports as the local run (8081-8084), gives each service its own H2 volume, and sets
+`IDENTITY_URL`, `POINTS_URL`, `CATALOG_URL`, `REDEMPTION_URL` to the container names so service-to-service calls stay inside the compose network.

@@ -1,4 +1,4 @@
-package com.hotel.loyalty.redemption.vo;
+package com.hotel.loyalty.catalog.vo;
 
 import lombok.Data;
 
@@ -7,15 +7,14 @@ import java.util.List;
 /**
  * Points mall page payload (GUI: header balance + product grid).
  *
- * @author wukewei
- * @since 1.0
+ * @since 2.1
  */
 @Data
 public class PointsMallVO {
 
-    /** Guest's current points balance (GUI: "Current Points: 2,450"). */
+    /** Guest's current points balance, from points-service. */
     private Integer currentPoint;
 
-    /** All products available for redemption. */
+    /** Products available for redemption. */
     private List<ProductVO> products;
 }

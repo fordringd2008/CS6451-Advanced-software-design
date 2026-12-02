@@ -26,3 +26,4 @@ loyalty:
     secret: ${LOYALTY_JWT_SECRET:hotel-loyalty-demo-secret-change-me-0123456789}
   services:
     redemption-url: ${REDEMPTION_URL:http://localhost:8084}
+    points-url: ${POINTS_URL:http://localhost:8082}

@@ -1,0 +1,136 @@
+{
+  "services": [
+    {
+      "loc": 831,
+      "classes": 35,
+      "endpoints": 5,
+      "internal_endpoints": 0,
+      "methods": 60,
+      "avg_cc": 1.6,
+      "service": "identity",
+      "tables": {
+        "user": 9
+      },
+      "columns": 9,
+      "tests": 29,
+      "outward": [
+        "points"
+      ]
+    },
+    {
+      "loc": 1134,
+      "classes": 40,
+      "endpoints": 9,
+      "internal_endpoints": 2,
+      "methods": 75,
+      "avg_cc": 1.68,
+      "service": "points",
+      "tables": {
+        "points_account": 6,
+        "points_transaction": 8,
+        "points_rule": 11
+      },
+      "columns": 25,
+      "tests": 29,
+      "outward": [
+        "identity"
+      ]
+    },
+    {
+      "loc": 1029,
+      "classes": 35,
+      "endpoints": 11,
+      "internal_endpoints": 2,
+      "methods": 62,
+      "avg_cc": 1.56,
+      "service": "catalog",
+      "tables": {
+        "product": 10,
+        "stock_reservation": 7
+      },
+      "columns": 17,
+      "tests": 39,
+      "outward": [
+        "points",
+        "redemption"
+      ]
+    },
+    {
+      "loc": 1463,
+      "classes": 53,
+      "endpoints": 4,
+      "internal_endpoints": 1,
+      "methods": 116,
+      "avg_cc": 1.66,
+      "service": "redemption",
+      "tables": {
+        "payment_method": 6,
+        "order": 12
+      },
+      "columns": 18,
+      "tests": 69,
+      "outward": [
+        "catalog",
+        "identity",
+        "points"
+      ]
+    }
+  ],
+  "monolith": {
+    "loc": 2609,
+    "classes": 92,
+    "endpoints": 27,
+    "internal_endpoints": 0,
+    "methods": 177,
+    "avg_cc": 1.61,
+    "service": "monolith",
+    "tables": {
+      "user": 11,
+      "product": 10,
+      "payment_method": 6,
+      "order": 11,
+      "points_transaction": 8,
+      "points_rule": 11
+    },
+    "columns": 57,
+    "tests": 103,
+    "outward": []
+  },
+  "microvalid": {
+    "outward_counts": [
+      1,
+      1,
+      2,
+      3
+    ],
+    "balanced_shortcut": false,
+    "low_coupling": 5.3,
+    "low_coupling_without_shortcut": 5.3,
+    "granularity": 2.8,
+    "entity_cohesion": 2.8,
+    "responsibility_cohesion": 8.1,
+    "scc_count": 2,
+    "sccs": [
+      [
+        "identity",
+        "points"
+      ],
+      [
+        "catalog",
+        "redemption"
+      ]
+    ],
+    "scc_score": 5.0
+  },
+  "responsibility": {
+    "UC1a Login": "identity",
+    "UC1b ViewAccount": "identity",
+    "UC2 ViewMyPoints": "redemption",
+    "UC3a BrowseMall": "catalog",
+    "UC3b ConfirmPayment": "catalog",
+    "UC3c Redeem": "redemption",
+    "UC4 ManagePointsRules": "points",
+    "UC5 AddPointsManually": "points",
+    "UC6 ManageProducts": "catalog"
+  }
+}

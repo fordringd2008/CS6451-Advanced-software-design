@@ -78,6 +78,17 @@ public class GlobalExceptionHandler {
         return Result.fail(401, e.getMessage());
     }
 
+    /**
+     * A downstream microservice (points-service) was unreachable or answered unexpectedly.
+     * Maps to 502 so callers can tell it apart from their own mistakes.
+     */
+    @ExceptionHandler(DownstreamServiceException.class)
+    @ResponseStatus(HttpStatus.BAD_GATEWAY)
+    public Result<Void> handleDownstream(DownstreamServiceException e) {
+        log.warn("downstream failure: {}", e.getMessage());
+        return Result.fail(502, e.getMessage());
+    }
+
     /** Fallback for any uncaught exception. */
     @ExceptionHandler(Exception.class)
     @ResponseStatus(HttpStatus.INTERNAL_SERVER_ERROR)

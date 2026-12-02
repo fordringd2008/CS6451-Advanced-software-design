@@ -8,7 +8,6 @@ import com.hotel.loyalty.points.enums.UserStatusEnum;
 import com.hotel.loyalty.points.mapper.PointsAccountMapper;
 import com.hotel.loyalty.points.messaging.PointsAdjustmentProducer;
 import com.hotel.loyalty.points.service.PointsAdjustmentService;
-import com.hotel.loyalty.points.vo.UserPointsVO;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
@@ -38,18 +37,6 @@ public class PointsAdjustmentServiceImpl implements PointsAdjustmentService {
         this.producer = producer;
     }
 
-    @Override
-    public UserPointsVO getUserByUid(String uid) {
-        IdentityUserDTO user = identityClient.getUser(uid);
-        PointsAccountDO account = findAccount(uid);
-        UserPointsVO vo = new UserPointsVO();
-        vo.setUid(user.getUid());
-        vo.setName(user.getName());
-        vo.setStatus(user.getStatus());
-        vo.setLevel(account.getLevel());
-        vo.setCurrentPoint(account.getCurrentPoint());
-        return vo;
-    }
 
     @Override
     public String adjustPoints(PointsAdjustmentDTO dto) {

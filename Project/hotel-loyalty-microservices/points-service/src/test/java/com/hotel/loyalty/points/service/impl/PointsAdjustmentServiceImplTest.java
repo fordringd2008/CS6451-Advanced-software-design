@@ -7,7 +7,6 @@ import com.hotel.loyalty.points.domain.PointsAccountDO;
 import com.hotel.loyalty.points.dto.PointsAdjustmentDTO;
 import com.hotel.loyalty.points.mapper.PointsAccountMapper;
 import com.hotel.loyalty.points.messaging.PointsAdjustmentProducer;
-import com.hotel.loyalty.points.vo.UserPointsVO;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -60,17 +59,6 @@ class PointsAdjustmentServiceImplTest {
         return d;
     }
 
-    @Test
-    void testGetUserByUid_shouldComposeIdentityAndPointsData() {
-        when(identityClient.getUser("guest")).thenReturn(user(0));
-        when(accountMapper.selectByUid("guest")).thenReturn(account());
-
-        UserPointsVO vo = service.getUserByUid("guest");
-
-        assertThat(vo.getName()).isEqualTo("alice");
-        assertThat(vo.getLevel()).isEqualTo(2);
-        assertThat(vo.getCurrentPoint()).isEqualTo(5000);
-    }
 
     @Test
     void testAdjustPoints_whenAccountNormal_shouldEnqueueEarn() {

@@ -1,24 +1,16 @@
 package com.hotel.loyalty.redemption.service.impl;
 
-import com.hotel.loyalty.redemption.client.CatalogClient;
-import com.hotel.loyalty.redemption.client.CatalogProductDTO;
 import com.hotel.loyalty.redemption.client.IdentityClient;
 import com.hotel.loyalty.redemption.client.IdentityUserDTO;
 import com.hotel.loyalty.redemption.client.PointsAccountDTO;
 import com.hotel.loyalty.redemption.client.PointsClient;
 import com.hotel.loyalty.redemption.common.DownstreamServiceException;
 import com.hotel.loyalty.redemption.domain.OrderDO;
-import com.hotel.loyalty.redemption.domain.PaymentMethodDO;
 import com.hotel.loyalty.redemption.dto.RedemptionRequest;
-import com.hotel.loyalty.redemption.mapper.PaymentMethodMapper;
 import com.hotel.loyalty.redemption.saga.RedemptionSaga;
 import com.hotel.loyalty.redemption.service.OrderService;
-import com.hotel.loyalty.redemption.vo.AccountVO;
-import com.hotel.loyalty.redemption.vo.ConfirmPaymentVO;
 import com.hotel.loyalty.redemption.vo.MyPointsVO;
 import com.hotel.loyalty.redemption.vo.PointsHistoryVO;
-import com.hotel.loyalty.redemption.vo.PointsMallVO;
-import com.hotel.loyalty.redemption.vo.ProductVO;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -28,21 +20,20 @@ import java.util.List;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 /**
- * Unit tests for {@link GuestPointsServiceImpl}, ported from the monolith's GuestPointsServiceImplTest.
- * The monolith joined user/order/product tables; here the same views are composed from the
- * identity, points and catalog services (API composition).
+ * Unit tests for {@link GuestPointsServiceImpl}: UC2 my points and orders (composed from identity,
+ * points and local orders) and UC3 redeem (delegated to the saga). The account, points mall and
+ * confirm-payment pages moved to identity-service and catalog-service and are tested there.
  */
 class GuestPointsServiceImplTest {
 
     private IdentityClient identityClient;
     private PointsClient pointsClient;
-    private CatalogClient catalogClient;
     private OrderService orderService;
-    private PaymentMethodMapper paymentMethodMapper;
     private RedemptionSaga saga;
     private GuestPointsServiceImpl service;
 
@@ -50,12 +41,9 @@ class GuestPointsServiceImplTest {
     void setUp() {
         identityClient = mock(IdentityClient.class);
         pointsClient = mock(PointsClient.class);
-        catalogClient = mock(CatalogClient.class);
         orderService = mock(OrderService.class);
-        paymentMethodMapper = mock(PaymentMethodMapper.class);
         saga = mock(RedemptionSaga.class);
-        service = new GuestPointsServiceImpl(identityClient, pointsClient, catalogClient, orderService,
-                paymentMethodMapper, saga);
+        service = new GuestPointsServiceImpl(identityClient, pointsClient, orderService, saga);
 
         IdentityUserDTO user = new IdentityUserDTO();
         user.setUid("guest");
@@ -75,37 +63,8 @@ class GuestPointsServiceImplTest {
         when(pointsClient.getAccount("guest")).thenReturn(account);
     }
 
-    @Test
-    void testGetAccount_shouldCombineIdentityAndPointsData() {
-        AccountVO vo = service.getAccount("guest");
 
-        assertThat(vo.getName()).isEqualTo("alice");
-        assertThat(vo.getStatusLabel()).isEqualTo("Normal");
-        assertThat(vo.getLevelLabel()).isEqualTo("L2");
-        assertThat(vo.getCurrentPoint()).isEqualTo(5000);
-    }
 
-    @Test
-    void testGetPointsMall_whenUserExists_shouldReturnBalanceAndProducts() {
-        ProductVO product = new ProductVO();
-        product.setPid("P-001");
-        when(catalogClient.listAvailable()).thenReturn(List.of(product));
-
-        PointsMallVO vo = service.getPointsMall("guest");
-
-        assertThat(vo.getCurrentPoint()).isEqualTo(5000);
-        assertThat(vo.getProducts()).extracting(ProductVO::getPid).containsExactly("P-001");
-    }
-
-    @Test
-    void testGetPointsMall_whenUserNotFound_shouldThrow() {
-        when(pointsClient.getAccount("nobody"))
-                .thenThrow(new IllegalArgumentException("points account not found: nobody"));
-
-        assertThatThrownBy(() -> service.getPointsMall("nobody"))
-                .isInstanceOf(IllegalArgumentException.class)
-                .hasMessageContaining("not found");
-    }
 
     @Test
     void testGetMyPoints_whenUserExists_shouldReturnPointsRedemptionsAndHistory() {
@@ -132,40 +91,23 @@ class GuestPointsServiceImplTest {
         assertThat(vo.getHistory()).singleElement().extracting(PointsHistoryVO::getPointsChange).isEqualTo(-500);
     }
 
-    @Test
-    void testGetConfirmPayment_shouldListPaymentMethodsAndBalance() {
-        CatalogProductDTO product = new CatalogProductDTO();
-        product.setPid("P-004");
-        product.setName("Spa Day Pass");
-        product.setTotalPointsRequired(3000);
-        product.setMinPointsRequired(1000);
-        when(catalogClient.getProduct("P-004")).thenReturn(product);
-        PaymentMethodDO pm = new PaymentMethodDO();
-        pm.setPmid("PM-1");
-        pm.setName("Points Only");
-        when(paymentMethodMapper.selectAll()).thenReturn(List.of(pm));
 
-        ConfirmPaymentVO vo = service.getConfirmPayment("guest", "P-004");
-
-        assertThat(vo.getAvailableBalance()).isEqualTo(5000);
-        assertThat(vo.getMinPointsRequired()).isEqualTo(1000);
-        assertThat(vo.getPaymentMethods()).singleElement().satisfies(m -> assertThat(m.getPmid()).isEqualTo("PM-1"));
-    }
-
-    @Test
-    void testGetConfirmPayment_whenProductNotFound_shouldThrow() {
-        when(catalogClient.getProduct("P-404")).thenThrow(new IllegalArgumentException("product not found: P-404"));
-
-        assertThatThrownBy(() -> service.getConfirmPayment("guest", "P-404"))
-                .isInstanceOf(IllegalArgumentException.class)
-                .hasMessageContaining("product not found");
-    }
 
     @Test
     void testGetMyPoints_whenPointsServiceDown_shouldReport502Cause() {
         when(pointsClient.getAccount("guest")).thenThrow(new DownstreamServiceException("points-service is unavailable"));
 
         assertThatThrownBy(() -> service.getMyPoints("guest")).isInstanceOf(DownstreamServiceException.class);
+    }
+
+    @Test
+    void testGetMyPoints_whenUserNotFound_shouldThrowWithoutReadingOrders() {
+        when(identityClient.getUser("nobody")).thenThrow(new IllegalArgumentException("user not found: nobody"));
+
+        assertThatThrownBy(() -> service.getMyPoints("nobody"))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessageContaining("not found");
+        verify(orderService, never()).listByUid("nobody");
     }
 
     @Test

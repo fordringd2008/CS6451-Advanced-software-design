@@ -1,14 +1,12 @@
 package com.hotel.loyalty.redemption.client;
 
 import com.hotel.loyalty.redemption.common.Result;
-import com.hotel.loyalty.redemption.vo.ProductVO;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.core.ParameterizedTypeReference;
 import org.springframework.http.MediaType;
 import org.springframework.stereotype.Component;
 import org.springframework.web.client.RestClient;
 
-import java.util.List;
 import java.util.Map;
 
 /**
@@ -30,12 +28,6 @@ public class CatalogClient {
         this.serviceTokens = serviceTokens;
     }
 
-    public List<ProductVO> listAvailable() {
-        return RemoteCalls.call(SERVICE, () -> restClient.get()
-                .uri("/api/products")
-                .retrieve()
-                .body(new ParameterizedTypeReference<Result<List<ProductVO>>>() { }));
-    }
 
     public CatalogProductDTO getProduct(String pid) {
         return RemoteCalls.call(SERVICE, () -> restClient.get()

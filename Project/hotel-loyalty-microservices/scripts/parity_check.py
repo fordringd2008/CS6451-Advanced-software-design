@@ -109,9 +109,15 @@ class Microservices:
     """JWT login at identity-service; each path is routed to the service that owns it."""
     name = "microservices"
 
-    ROUTES = [("/api/auth", "identity"), ("/api/admin/users", "identity"),
-              ("/api/admin/products", "catalog"), ("/api/admin/rules", "points"),
-              ("/api/admin/points", "points"), ("/api/guest", "redemption")]
+    # (pattern on the monolith path, owning service, path on that service). Use-case ownership follows
+    # the Service Cutter result: UC1 account and UC5 verify member -> identity; UC3 points mall and
+    # confirm payment -> catalog; UC2 my points and UC3 redeem -> redemption.
+    ROUTES = [(r"^/api/auth", "identity", None), (r"^/api/admin/users", "identity", None),
+              (r"^/api/admin/points/user/(.+)$", "identity", r"/api/admin/members/\1"),
+              (r"^/api/guest/[^/]+/account$", "identity", None),
+              (r"^/api/guest/[^/]+/(points-mall|confirm-payment/.+)$", "catalog", None),
+              (r"^/api/admin/products", "catalog", None), (r"^/api/admin/rules", "points", None),
+              (r"^/api/admin/points", "points", None), (r"^/api/guest", "redemption", None)]
 
     def __init__(self):
         self.token = None
@@ -132,7 +138,9 @@ class Microservices:
         self.token = None
 
     def call(self, method, path, body=None):
-        service = next(s for prefix, s in self.ROUTES if path.startswith(prefix))
+        pattern, service, rewrite = next(r for r in self.ROUTES if re.search(r[0], path))
+        if rewrite:
+            path = re.sub(pattern, rewrite, path)
         headers = {"Authorization": "Bearer " + self.token} if self.token else {}
         status, payload, _ = send(self.opener, method, MICRO[service] + path, body, headers)
         return status, payload

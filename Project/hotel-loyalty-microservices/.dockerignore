@@ -1,0 +1,9 @@
+**/target/
+**/data/
+logs/
+.git/
+.github/
+.vscode/
+.idea/
+docs/
+*.command

@@ -1,0 +1,11 @@
+Building and starting the four services (first build downloads dependencies)...
+started identity-service (log: logs/identity-service.log)
+started points-service (log: logs/points-service.log)
+started catalog-service (log: logs/catalog-service.log)
+started redemption-service (log: logs/redemption-service.log)
+Ports: identity 8081 · points 8082 · catalog 8083 · redemption 8084
+Waiting for services...
+All services are up.
+  Guest login: http://localhost:8081/   (guest / guest123)
+  Admin login: http://localhost:8081/?portal=admin   (admin / admin123)
+  Stop       : ./scripts/stop-all.sh

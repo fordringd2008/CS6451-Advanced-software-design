@@ -117,7 +117,7 @@ function showPanel(viewId, name) {
 // ---------- guest ----------
 async function loadSummary() {
   try {
-    const a = await call('redemption', `/api/guest/${encodeURIComponent(session.uid)}/account`);
+    const a = await call('identity', `/api/guest/${encodeURIComponent(session.uid)}/account`);
     $('#guest-summary').innerHTML = `
       <div><span>Member</span><b>${esc(a.name)}</b></div>
       <div><span>Level</span><b>${esc(a.levelLabel)}</b></div>
@@ -127,7 +127,7 @@ async function loadSummary() {
 }
 
 async function loadAccount() {
-  const a = await call('redemption', `/api/guest/${encodeURIComponent(session.uid)}/account`);
+  const a = await call('identity', `/api/guest/${encodeURIComponent(session.uid)}/account`);
   const rows = [
     ['User ID', a.uid], ['Name', a.name], ['Role', a.roleLabel], ['Status', a.statusLabel],
     ['Level', a.levelLabel], ['Points balance', a.currentPoint],
@@ -137,7 +137,7 @@ async function loadAccount() {
 }
 
 async function loadMall() {
-  const mall = await call('redemption', `/api/guest/${encodeURIComponent(session.uid)}/points-mall`);
+  const mall = await call('catalog', `/api/guest/${encodeURIComponent(session.uid)}/points-mall`);
   $('#mall-grid').innerHTML = mall.products.map((p) => `
     <div class="card product">
       <b>${esc(p.name)}</b>
@@ -153,7 +153,7 @@ $('#mall-grid').addEventListener('click', (e) => {
 
 async function openRedeem(pid) {
   try {
-    const c = await call('redemption', `/api/guest/${encodeURIComponent(session.uid)}/confirm-payment/${encodeURIComponent(pid)}`);
+    const c = await call('catalog', `/api/guest/${encodeURIComponent(session.uid)}/confirm-payment/${encodeURIComponent(pid)}`);
     const f = $('#redeem-form');
     f.dataset.pid = pid;
     f.dataset.total = c.totalPointsRequired;
@@ -360,7 +360,7 @@ $('#verify-form').addEventListener('submit', async (e) => {
   const uid = e.target.uid.value.trim();
   const out = $('#verify-result');
   try {
-    const u = await call('points', `/api/admin/points/user/${encodeURIComponent(uid)}`);
+    const u = await call('identity', `/api/admin/members/${encodeURIComponent(uid)}`);
     const status = STATUS_LABEL[u.status] || 'Unknown';
     if (u.status === 0) {
       verifiedUid = u.uid;
@@ -389,7 +389,7 @@ $('#adjust-form').addEventListener('submit', async (e) => {
     });
     out.textContent = msg + ' — waiting for the queue…';
     await new Promise((r) => setTimeout(r, 800));
-    const u = await call('points', `/api/admin/points/user/${encodeURIComponent(verifiedUid)}`);
+    const u = await call('identity', `/api/admin/members/${encodeURIComponent(verifiedUid)}`);
     out.textContent = `${msg}. ${u.uid} (${u.name}) now has ${u.currentPoint} points.`;
   } catch (err) {
     out.textContent = err.message;

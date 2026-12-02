@@ -1,0 +1,832 @@
+[INFO] Scanning for projects...
+[INFO] Loaded 24724 auto-discovered prefixes for remote repository central (prefixes-central.txt)
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Build Order:
+[INFO] 
+[INFO] hotel-loyalty-microservices                                        [pom]
+[INFO] identity-service                                                   [jar]
+[INFO] points-service                                                     [jar]
+[INFO] catalog-service                                                    [jar]
+[INFO] redemption-service                                                 [jar]
+[INFO] 
+[INFO] ---------------< com.hotel:hotel-loyalty-microservices >----------------
+[INFO] Building hotel-loyalty-microservices 0.0.1-SNAPSHOT                [1/5]
+[INFO]   from pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.5.0:clean (default-clean) @ hotel-loyalty-microservices ---
+[INFO] 
+[INFO] ---------------------< com.hotel:identity-service >---------------------
+[INFO] Building identity-service 0.0.1-SNAPSHOT                           [2/5]
+[INFO]   from identity-service/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] Loaded 64 auto-discovered prefixes for remote repository apache.snapshots (prefixes-apache.snapshots.txt)
+[INFO] 
+[INFO] --- clean:3.5.0:clean (default-clean) @ identity-service ---
+[INFO] Deleting /Users/fordring/Desktop/学习课件/CS6451-Advanced software design/project/Project/hotel-loyalty-microservices/identity-service/target
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ identity-service ---
+[INFO] Copying 1 resource from src/main/resources to target/classes
+[INFO] Copying 6 resources from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.14.1:compile (default-compile) @ identity-service ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 35 source files with javac [debug parameters release 21] to target/classes
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ identity-service ---
+[INFO] skip non existing resourceDirectory /Users/fordring/Desktop/学习课件/CS6451-Advanced software design/project/Project/hotel-loyalty-microservices/identity-service/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.14.1:testCompile (default-testCompile) @ identity-service ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 6 source files with javac [debug parameters release 21] to target/test-classes
+[INFO] 
+[INFO] --- surefire:3.5.6:test (default-test) @ identity-service ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.hotel.loyalty.identity.security.IdentitySecurityIntegrationTest
+23:29:14.845 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [com.hotel.loyalty.identity.security.IdentitySecurityIntegrationTest]: IdentitySecurityIntegrationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+23:29:14.882 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration com.hotel.loyalty.identity.IdentityServiceApplication for test class com.hotel.loyalty.identity.security.IdentitySecurityIntegrationTest
+23:29:14.904 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [com.hotel.loyalty.identity.security.IdentitySecurityIntegrationTest]: IdentitySecurityIntegrationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+23:29:14.905 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration com.hotel.loyalty.identity.IdentityServiceApplication for test class com.hotel.loyalty.identity.security.IdentitySecurityIntegrationTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.0.8)
+
+2026-12-02T23:29:15.018Z  INFO 93095 --- [identity-service] [           main] .h.l.i.s.IdentitySecurityIntegrationTest : Starting IdentitySecurityIntegrationTest using Java 21.0.13 with PID 93095 (started by fordring in /Users/fordring/Desktop/学习课件/CS6451-Advanced software design/project/Project/hotel-loyalty-microservices/identity-service)
+2026-12-02T23:29:15.018Z  INFO 93095 --- [identity-service] [           main] .h.l.i.s.IdentitySecurityIntegrationTest : No active profile set, falling back to 1 default profile: "default"
+2026-12-02T23:29:15.388Z  INFO 93095 --- [identity-service] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-12-02T23:29:15.439Z  INFO 93095 --- [identity-service] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection conn0: url=jdbc:h2:mem:identity-security-test user=SA
+2026-12-02T23:29:15.440Z  INFO 93095 --- [identity-service] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-12-02T23:29:15.630Z  INFO 93095 --- [identity-service] [           main] o.s.b.w.a.WelcomePageHandlerMapping      : Adding welcome page: class path resource [static/index.html]
+2026-12-02T23:29:15.760Z  INFO 93095 --- [identity-service] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-02T23:29:15.760Z  INFO 93095 --- [identity-service] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-02T23:29:15.761Z  INFO 93095 --- [identity-service] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-12-02T23:29:15.788Z  INFO 93095 --- [identity-service] [           main] .h.l.i.s.IdentitySecurityIntegrationTest : Started IdentitySecurityIntegrationTest in 0.864 seconds (process running for 1.233)
+2026-12-02T23:29:15.789Z  WARN 93095 --- [identity-service] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /v3/api-docs endpoint is enabled by default. To disable it in production, set the property 'springdoc.api-docs.enabled=false'
+2026-12-02T23:29:15.789Z  WARN 93095 --- [identity-service] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /swagger-ui.html endpoint is enabled by default. To disable it in production, set the property 'springdoc.swagger-ui.enabled=false'
+Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
+WARNING: A Java agent has been loaded dynamically (/Users/fordring/.m2/repository/net/bytebuddy/byte-buddy-agent/1.17.8/byte-buddy-agent-1.17.8.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+2026-12-02T23:29:16.225Z  INFO 93095 --- [identity-service] [           main] c.h.l.identity.security.LoginLogHandler  : Login success: uid=guest, role=0, portal=null
+2026-12-02T23:29:16.315Z  WARN 93095 --- [identity-service] [           main] c.h.l.i.common.GlobalExceptionHandler    : authentication failed: Account is not active
+2026-12-02T23:29:16.370Z  INFO 93095 --- [identity-service] [           main] c.h.l.identity.security.LoginLogHandler  : Login success: uid=admin, role=1, portal=admin
+2026-12-02T23:29:16.425Z  WARN 93095 --- [identity-service] [           main] c.h.l.i.common.GlobalExceptionHandler    : authentication failed: Invalid account or password
+2026-12-02T23:29:16.426Z  WARN 93095 --- [identity-service] [           main] c.h.l.i.common.GlobalExceptionHandler    : authentication failed: Invalid account or password
+2026-12-02T23:29:16.479Z  INFO 93095 --- [identity-service] [           main] c.h.l.identity.security.LoginLogHandler  : Login success: uid=admin, role=1, portal=admin
+2026-12-02T23:29:16.542Z  WARN 93095 --- [identity-service] [           main] c.h.l.i.common.GlobalExceptionHandler    : authentication failed: Invalid account or password
+2026-12-02T23:29:16.596Z  INFO 93095 --- [identity-service] [           main] c.h.l.identity.security.LoginLogHandler  : Login success: uid=guest, role=0, portal=null
+2026-12-02T23:29:16.599Z  WARN 93095 --- [identity-service] [           main] c.h.l.i.common.GlobalExceptionHandler    : access denied: Not your resource
+2026-12-02T23:29:16.654Z  WARN 93095 --- [identity-service] [           main] c.h.l.i.common.GlobalExceptionHandler    : authentication failed: Invalid account or password
+[INFO] Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.874 s -- in com.hotel.loyalty.identity.security.IdentitySecurityIntegrationTest
+[INFO] Running com.hotel.loyalty.identity.security.AccountApiSecurityTest
+2026-12-02T23:29:16.662Z  INFO 93095 --- [identity-service] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.hotel.loyalty.identity.security.AccountApiSecurityTest]: AccountApiSecurityTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-02T23:29:16.664Z  INFO 93095 --- [identity-service] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.hotel.loyalty.identity.IdentityServiceApplication for test class com.hotel.loyalty.identity.security.AccountApiSecurityTest
+2026-12-02T23:29:16.665Z  INFO 93095 --- [identity-service] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.hotel.loyalty.identity.security.AccountApiSecurityTest]: AccountApiSecurityTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-02T23:29:16.665Z  INFO 93095 --- [identity-service] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.hotel.loyalty.identity.IdentityServiceApplication for test class com.hotel.loyalty.identity.security.AccountApiSecurityTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.0.8)
+
+2026-12-02T23:29:16.677Z  INFO 93095 --- [identity-service] [           main] c.h.l.i.security.AccountApiSecurityTest  : Starting AccountApiSecurityTest using Java 21.0.13 with PID 93095 (started by fordring in /Users/fordring/Desktop/学习课件/CS6451-Advanced software design/project/Project/hotel-loyalty-microservices/identity-service)
+2026-12-02T23:29:16.677Z  INFO 93095 --- [identity-service] [           main] c.h.l.i.security.AccountApiSecurityTest  : No active profile set, falling back to 1 default profile: "default"
+2026-12-02T23:29:16.848Z  INFO 93095 --- [identity-service] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Starting...
+2026-12-02T23:29:16.850Z  INFO 93095 --- [identity-service] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-2 - Added connection conn10: url=jdbc:h2:mem:identity-account-api-test user=SA
+2026-12-02T23:29:16.850Z  INFO 93095 --- [identity-service] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Start completed.
+2026-12-02T23:29:16.932Z  INFO 93095 --- [identity-service] [           main] o.s.b.w.a.WelcomePageHandlerMapping      : Adding welcome page: class path resource [static/index.html]
+2026-12-02T23:29:16.966Z  INFO 93095 --- [identity-service] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-02T23:29:16.966Z  INFO 93095 --- [identity-service] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-02T23:29:16.967Z  INFO 93095 --- [identity-service] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-12-02T23:29:16.976Z  INFO 93095 --- [identity-service] [           main] c.h.l.i.security.AccountApiSecurityTest  : Started AccountApiSecurityTest in 0.309 seconds (process running for 2.42)
+2026-12-02T23:29:16.976Z  WARN 93095 --- [identity-service] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /v3/api-docs endpoint is enabled by default. To disable it in production, set the property 'springdoc.api-docs.enabled=false'
+2026-12-02T23:29:16.976Z  WARN 93095 --- [identity-service] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /swagger-ui.html endpoint is enabled by default. To disable it in production, set the property 'springdoc.swagger-ui.enabled=false'
+2026-12-02T23:29:16.998Z  WARN 93095 --- [identity-service] [           main] c.h.l.i.common.GlobalExceptionHandler    : bad request: user not found: ghost
+2026-12-02T23:29:17.007Z  WARN 93095 --- [identity-service] [           main] c.h.l.i.common.GlobalExceptionHandler    : access denied: Not your resource
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.352 s -- in com.hotel.loyalty.identity.security.AccountApiSecurityTest
+[INFO] Running com.hotel.loyalty.identity.mapper.UserMapperTest
+2026-12-02T23:29:17.017Z  INFO 93095 --- [identity-service] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.hotel.loyalty.identity.mapper.UserMapperTest]: UserMapperTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-02T23:29:17.027Z  INFO 93095 --- [identity-service] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.hotel.loyalty.identity.IdentityServiceApplication for test class com.hotel.loyalty.identity.mapper.UserMapperTest
+2026-12-02T23:29:17.027Z  INFO 93095 --- [identity-service] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.hotel.loyalty.identity.mapper.UserMapperTest]: UserMapperTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-02T23:29:17.030Z  INFO 93095 --- [identity-service] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.hotel.loyalty.identity.IdentityServiceApplication for test class com.hotel.loyalty.identity.mapper.UserMapperTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.0.8)
+
+2026-12-02T23:29:17.046Z  INFO 93095 --- [identity-service] [           main] c.h.l.identity.mapper.UserMapperTest     : Starting UserMapperTest using Java 21.0.13 with PID 93095 (started by fordring in /Users/fordring/Desktop/学习课件/CS6451-Advanced software design/project/Project/hotel-loyalty-microservices/identity-service)
+2026-12-02T23:29:17.046Z  INFO 93095 --- [identity-service] [           main] c.h.l.identity.mapper.UserMapperTest     : No active profile set, falling back to 1 default profile: "default"
+2026-12-02T23:29:17.091Z  INFO 93095 --- [identity-service] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-3 - Starting...
+2026-12-02T23:29:17.092Z  INFO 93095 --- [identity-service] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-3 - Added connection conn15: url=jdbc:h2:mem:identity-mapper-test user=SA
+2026-12-02T23:29:17.092Z  INFO 93095 --- [identity-service] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-3 - Start completed.
+2026-12-02T23:29:17.096Z  INFO 93095 --- [identity-service] [           main] c.h.l.identity.mapper.UserMapperTest     : Started UserMapperTest in 0.062 seconds (process running for 2.541)
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.112 s -- in com.hotel.loyalty.identity.mapper.UserMapperTest
+[INFO] Running com.hotel.loyalty.identity.IdentityServiceApplicationTests
+2026-12-02T23:29:17.128Z  INFO 93095 --- [identity-service] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.hotel.loyalty.identity.IdentityServiceApplicationTests]: IdentityServiceApplicationTests does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-02T23:29:17.131Z  INFO 93095 --- [identity-service] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.hotel.loyalty.identity.IdentityServiceApplication for test class com.hotel.loyalty.identity.IdentityServiceApplicationTests
+2026-12-02T23:29:17.132Z  INFO 93095 --- [identity-service] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.hotel.loyalty.identity.IdentityServiceApplicationTests]: IdentityServiceApplicationTests does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-02T23:29:17.132Z  INFO 93095 --- [identity-service] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.hotel.loyalty.identity.IdentityServiceApplication for test class com.hotel.loyalty.identity.IdentityServiceApplicationTests
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.0.8)
+
+2026-12-02T23:29:17.147Z  INFO 93095 --- [identity-service] [           main] c.h.l.i.IdentityServiceApplicationTests  : Starting IdentityServiceApplicationTests using Java 21.0.13 with PID 93095 (started by fordring in /Users/fordring/Desktop/学习课件/CS6451-Advanced software design/project/Project/hotel-loyalty-microservices/identity-service)
+2026-12-02T23:29:17.147Z  INFO 93095 --- [identity-service] [           main] c.h.l.i.IdentityServiceApplicationTests  : No active profile set, falling back to 1 default profile: "default"
+2026-12-02T23:29:17.209Z  INFO 93095 --- [identity-service] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-4 - Starting...
+2026-12-02T23:29:17.210Z  INFO 93095 --- [identity-service] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-4 - Added connection conn21: url=jdbc:h2:mem:identity-test user=SA
+2026-12-02T23:29:17.210Z  INFO 93095 --- [identity-service] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-4 - Start completed.
+2026-12-02T23:29:17.238Z  INFO 93095 --- [identity-service] [           main] o.s.b.w.a.WelcomePageHandlerMapping      : Adding welcome page: class path resource [static/index.html]
+2026-12-02T23:29:17.259Z  INFO 93095 --- [identity-service] [           main] c.h.l.i.IdentityServiceApplicationTests  : Started IdentityServiceApplicationTests in 0.126 seconds (process running for 2.704)
+2026-12-02T23:29:17.260Z  WARN 93095 --- [identity-service] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /v3/api-docs endpoint is enabled by default. To disable it in production, set the property 'springdoc.api-docs.enabled=false'
+2026-12-02T23:29:17.260Z  WARN 93095 --- [identity-service] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /swagger-ui.html endpoint is enabled by default. To disable it in production, set the property 'springdoc.swagger-ui.enabled=false'
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.133 s -- in com.hotel.loyalty.identity.IdentityServiceApplicationTests
+[INFO] Running com.hotel.loyalty.identity.service.impl.AccountServiceImplTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.061 s -- in com.hotel.loyalty.identity.service.impl.AccountServiceImplTest
+[INFO] Running com.hotel.loyalty.identity.service.impl.AuthServiceImplTest
+2026-12-02T23:29:17.357Z  INFO 93095 --- [identity-service] [           main] c.h.l.identity.security.LoginLogHandler  : Login success: uid=guest, role=0, portal=null
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.045 s -- in com.hotel.loyalty.identity.service.impl.AuthServiceImplTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 29, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- jar:3.4.2:jar (default-jar) @ identity-service ---
+[INFO] Building jar: /Users/fordring/Desktop/学习课件/CS6451-Advanced software design/project/Project/hotel-loyalty-microservices/identity-service/target/identity-service-0.0.1-SNAPSHOT.jar
+[INFO] 
+[INFO] --- spring-boot:4.0.8:repackage (repackage) @ identity-service ---
+[INFO] Loaded 50 auto-discovered prefixes for remote repository ow2-snapshot (prefixes-ow2-snapshot.txt)
+[INFO] Replacing main artifact /Users/fordring/Desktop/学习课件/CS6451-Advanced software design/project/Project/hotel-loyalty-microservices/identity-service/target/identity-service-0.0.1-SNAPSHOT.jar with repackaged archive, adding nested dependencies in BOOT-INF/.
+[INFO] The original artifact has been renamed to /Users/fordring/Desktop/学习课件/CS6451-Advanced software design/project/Project/hotel-loyalty-microservices/identity-service/target/identity-service-0.0.1-SNAPSHOT.jar.original
+[INFO] 
+[INFO] ----------------------< com.hotel:points-service >----------------------
+[INFO] Building points-service 0.0.1-SNAPSHOT                             [3/5]
+[INFO]   from points-service/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.5.0:clean (default-clean) @ points-service ---
+[INFO] Deleting /Users/fordring/Desktop/学习课件/CS6451-Advanced software design/project/Project/hotel-loyalty-microservices/points-service/target
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ points-service ---
+[INFO] Copying 1 resource from src/main/resources to target/classes
+[INFO] Copying 2 resources from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.14.1:compile (default-compile) @ points-service ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 40 source files with javac [debug parameters release 21] to target/classes
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ points-service ---
+[INFO] skip non existing resourceDirectory /Users/fordring/Desktop/学习课件/CS6451-Advanced software design/project/Project/hotel-loyalty-microservices/points-service/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.14.1:testCompile (default-testCompile) @ points-service ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 8 source files with javac [debug parameters release 21] to target/test-classes
+[INFO] 
+[INFO] --- surefire:3.5.6:test (default-test) @ points-service ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.hotel.loyalty.points.security.PointsSecurityTest
+23:29:18.539 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [com.hotel.loyalty.points.security.PointsSecurityTest]: PointsSecurityTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+23:29:18.575 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration com.hotel.loyalty.points.PointsServiceApplication for test class com.hotel.loyalty.points.security.PointsSecurityTest
+23:29:18.598 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [com.hotel.loyalty.points.security.PointsSecurityTest]: PointsSecurityTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+23:29:18.599 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration com.hotel.loyalty.points.PointsServiceApplication for test class com.hotel.loyalty.points.security.PointsSecurityTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.0.8)
+
+2026-12-02T23:29:18.712Z  INFO 93101 --- [points-service] [           main] c.h.l.p.security.PointsSecurityTest      : Starting PointsSecurityTest using Java 21.0.13 with PID 93101 (started by fordring in /Users/fordring/Desktop/学习课件/CS6451-Advanced software design/project/Project/hotel-loyalty-microservices/points-service)
+2026-12-02T23:29:18.712Z  INFO 93101 --- [points-service] [           main] c.h.l.p.security.PointsSecurityTest      : No active profile set, falling back to 1 default profile: "default"
+Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+WARNING: A Java agent has been loaded dynamically (/Users/fordring/.m2/repository/net/bytebuddy/byte-buddy-agent/1.17.8/byte-buddy-agent-1.17.8.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+2026-12-02T23:29:19.464Z  INFO 93101 --- [points-service] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-12-02T23:29:19.530Z  INFO 93101 --- [points-service] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection conn0: url=jdbc:h2:mem:points-security-test user=SA
+2026-12-02T23:29:19.530Z  INFO 93101 --- [points-service] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-12-02T23:29:19.685Z  INFO 93101 --- [points-service] [           main] o.apache.activemq.artemis.core.server    : AMQ221000: Primary message broker is starting with configuration Broker Configuration (clustered=false,journalDirectory=./data/points/artemis/journal,bindingsDirectory=./data/points/artemis/bindings,largeMessagesDirectory=./data/points/artemis/largemessages,pagingDirectory=./data/points/artemis/paging)
+2026-12-02T23:29:19.688Z  INFO 93101 --- [points-service] [           main] o.apache.activemq.artemis.core.server    : AMQ221045: libaio is not available, switching the configuration into NIO
+2026-12-02T23:29:19.691Z  INFO 93101 --- [points-service] [           main] o.apache.activemq.artemis.core.server    : AMQ221057: Global Max Size is being adjusted to 1/2 of the JVM max size (-Xmx). being defined as 6442450944
+2026-12-02T23:29:19.697Z  INFO 93101 --- [points-service] [           main] o.apache.activemq.artemis.core.server    : AMQ221043: Protocol module found: [artemis-server]. Adding protocol support for: CORE
+2026-12-02T23:29:19.709Z  INFO 93101 --- [points-service] [           main] org.apache.activemq.audit.base           : AMQ601138: User anonymous@unknown is getting notification info on target resource: null
+2026-12-02T23:29:19.710Z  INFO 93101 --- [points-service] [           main] o.apache.activemq.artemis.core.server    : AMQ224092: Despite disabled persistence, page files will be persisted.
+2026-12-02T23:29:19.712Z  INFO 93101 --- [points-service] [           main] o.apache.activemq.artemis.core.server    : AMQ221080: Deploying address DLQ supporting [ANYCAST]
+2026-12-02T23:29:19.714Z  INFO 93101 --- [points-service] [           main] o.apache.activemq.artemis.core.server    : AMQ221003: Deploying ANYCAST queue DLQ on address DLQ
+2026-12-02T23:29:19.735Z  INFO 93101 --- [points-service] [           main] o.apache.activemq.artemis.core.server    : AMQ221080: Deploying address ExpiryQueue supporting [ANYCAST]
+2026-12-02T23:29:19.735Z  INFO 93101 --- [points-service] [           main] o.apache.activemq.artemis.core.server    : AMQ221003: Deploying ANYCAST queue ExpiryQueue on address ExpiryQueue
+2026-12-02T23:29:19.754Z  INFO 93101 --- [points-service] [           main] o.apache.activemq.artemis.core.server    : AMQ221007: Server is now active
+2026-12-02T23:29:19.754Z  INFO 93101 --- [points-service] [           main] o.apache.activemq.artemis.core.server    : AMQ221001: Apache ActiveMQ Artemis Message Broker version 2.43.0 [localhost, nodeID=32a5a961-eea8-11f1-a1ab-06563519554b] 
+2026-12-02T23:29:20.046Z  INFO 93101 --- [points-service] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-02T23:29:20.046Z  INFO 93101 --- [points-service] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-02T23:29:20.047Z  INFO 93101 --- [points-service] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-12-02T23:29:20.079Z  INFO 93101 --- [points-service] [           main] org.apache.activemq.audit.resource       : AMQ601767: CORE connection 32e152d6-eea8-11f1-a1ab-06563519554b for user unknown@invm:0 created
+2026-12-02T23:29:20.100Z  INFO 93101 --- [points-service] [vemq-localhost)] org.apache.activemq.audit.base           : AMQ601267: User anonymous@invm:0 is creating a core session on target resource ActiveMQServerImpl::name=localhost with parameters: [32e52369-eea8-11f1-a1ab-06563519554b, null, ****, 102400, RemotingConnectionImpl [ID=32e152d6-eea8-11f1-a1ab-06563519554b, clientID=null, nodeID=32a5a961-eea8-11f1-a1ab-06563519554b, transportConnection=InVMConnection [serverID=0, id=32e152d6-eea8-11f1-a1ab-06563519554b]], false, false, false, false, null, org.apache.activemq.artemis.core.protocol.core.impl.CoreSessionCallback@34d14759, true, {}]
+2026-12-02T23:29:20.108Z  INFO 93101 --- [points-service] [vemq-localhost)] org.apache.activemq.audit.base           : AMQ601267: User anonymous@invm:0 is creating a core session on target resource ActiveMQServerImpl::name=localhost with parameters: [32e682fa-eea8-11f1-a1ab-06563519554b, null, ****, 102400, RemotingConnectionImpl [ID=32e152d6-eea8-11f1-a1ab-06563519554b, clientID=null, nodeID=32a5a961-eea8-11f1-a1ab-06563519554b, transportConnection=InVMConnection [serverID=0, id=32e152d6-eea8-11f1-a1ab-06563519554b]], false, false, false, false, null, org.apache.activemq.artemis.core.protocol.core.impl.CoreSessionCallback@748550b6, true, {}]
+2026-12-02T23:29:20.112Z  INFO 93101 --- [points-service] [           main] c.h.l.p.security.PointsSecurityTest      : Started PointsSecurityTest in 1.495 seconds (process running for 1.86)
+2026-12-02T23:29:20.113Z  WARN 93101 --- [points-service] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /v3/api-docs endpoint is enabled by default. To disable it in production, set the property 'springdoc.api-docs.enabled=false'
+2026-12-02T23:29:20.113Z  WARN 93101 --- [points-service] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /swagger-ui.html endpoint is enabled by default. To disable it in production, set the property 'springdoc.swagger-ui.enabled=false'
+2026-12-02T23:29:20.116Z  INFO 93101 --- [points-service] [vemq-localhost)] org.apache.activemq.audit.resource       : AMQ601065: User anonymous@invm:0 is creating a queue on target resource: ServerSessionImpl(name=32e682fa-eea8-11f1-a1ab-06563519554b,consumers=0,txID=9,remotingConnection=RemotingConnectionImpl [ID=32e152d6-eea8-11f1-a1ab-06563519554b, clientID=null, nodeID=32a5a961-eea8-11f1-a1ab-06563519554b, transportConnection=InVMConnection [serverID=0, id=32e152d6-eea8-11f1-a1ab-06563519554b]]) with parameters: [QueueConfiguration [id=null, name=queue.points.adjustment, address=queue.points.adjustment, routingType=ANYCAST, filterString=null, durable=true, user=null, maxConsumers=-1, exclusive=null, groupRebalance=null, groupRebalancePauseDispatch=null, groupBuckets=null, groupFirstKey=null, lastValue=null, lastValueKey=null, nonDestructive=null, purgeOnNoConsumers=false, enabled=null, consumersBeforeDispatch=null, delayBeforeDispatch=null, consumerPriority=null, autoDelete=null, autoDeleteDelay=null, autoDeleteMessageCount=null, ringSize=null, configurationManaged=null, temporary=false, autoCreateAddress=null, internal=null, transient=null, autoCreated=true, fqqn=null]]
+2026-12-02T23:29:20.118Z  INFO 93101 --- [points-service] [vemq-localhost)] org.apache.activemq.audit.base           : AMQ601265: User anonymous@invm:0 is creating a core consumer on target resource ServerSessionImpl(name=32e682fa-eea8-11f1-a1ab-06563519554b,consumers=0,txID=9,remotingConnection=RemotingConnectionImpl [ID=32e152d6-eea8-11f1-a1ab-06563519554b, clientID=null, nodeID=32a5a961-eea8-11f1-a1ab-06563519554b, transportConnection=InVMConnection [serverID=0, id=32e152d6-eea8-11f1-a1ab-06563519554b]]) with parameters: [0, queue.points.adjustment, null, 0, false, true, null]
+2026-12-02T23:29:20.182Z  WARN 93101 --- [points-service] [           main] c.h.l.p.common.GlobalExceptionHandler    : access denied: Not your resource
+2026-12-02T23:29:21.139Z  INFO 93101 --- [points-service] [ntContainer#0-1] org.apache.activemq.audit.resource       : AMQ601768: CORE connection 32e152d6-eea8-11f1-a1ab-06563519554b for user anonymous@invm:0 destroyed
+2026-12-02T23:29:21.147Z  INFO 93101 --- [points-service] [           main] o.apache.activemq.artemis.core.server    : AMQ221002: Apache ActiveMQ Artemis Message Broker version 2.43.0 [32a5a961-eea8-11f1-a1ab-06563519554b] stopped, uptime 1.464 seconds
+2026-12-02T23:29:21.148Z  INFO 93101 --- [points-service] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+2026-12-02T23:29:21.149Z  INFO 93101 --- [points-service] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.668 s -- in com.hotel.loyalty.points.security.PointsSecurityTest
+[INFO] Running com.hotel.loyalty.points.PointsServiceApplicationTests
+2026-12-02T23:29:21.153Z  INFO 93101 --- [points-service] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.hotel.loyalty.points.PointsServiceApplicationTests]: PointsServiceApplicationTests does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-02T23:29:21.158Z  INFO 93101 --- [points-service] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.hotel.loyalty.points.PointsServiceApplication for test class com.hotel.loyalty.points.PointsServiceApplicationTests
+2026-12-02T23:29:21.159Z  INFO 93101 --- [points-service] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.hotel.loyalty.points.PointsServiceApplicationTests]: PointsServiceApplicationTests does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-02T23:29:21.160Z  INFO 93101 --- [points-service] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.hotel.loyalty.points.PointsServiceApplication for test class com.hotel.loyalty.points.PointsServiceApplicationTests
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.0.8)
+
+2026-12-02T23:29:21.173Z  INFO 93101 --- [points-service] [           main] c.h.l.p.PointsServiceApplicationTests    : Starting PointsServiceApplicationTests using Java 21.0.13 with PID 93101 (started by fordring in /Users/fordring/Desktop/学习课件/CS6451-Advanced software design/project/Project/hotel-loyalty-microservices/points-service)
+2026-12-02T23:29:21.173Z  INFO 93101 --- [points-service] [           main] c.h.l.p.PointsServiceApplicationTests    : No active profile set, falling back to 1 default profile: "default"
+2026-12-02T23:29:21.264Z  INFO 93101 --- [points-service] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Starting...
+2026-12-02T23:29:21.265Z  INFO 93101 --- [points-service] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-2 - Added connection conn10: url=jdbc:h2:mem:points-test user=SA
+2026-12-02T23:29:21.265Z  INFO 93101 --- [points-service] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Start completed.
+2026-12-02T23:29:21.285Z  INFO 93101 --- [points-service] [           main] o.apache.activemq.artemis.core.server    : AMQ221000: Primary message broker is starting with configuration Broker Configuration (clustered=false,journalDirectory=./data/points/artemis/journal,bindingsDirectory=./data/points/artemis/bindings,largeMessagesDirectory=./data/points/artemis/largemessages,pagingDirectory=./data/points/artemis/paging)
+2026-12-02T23:29:21.285Z  INFO 93101 --- [points-service] [           main] o.apache.activemq.artemis.core.server    : AMQ221045: libaio is not available, switching the configuration into NIO
+2026-12-02T23:29:21.285Z  INFO 93101 --- [points-service] [           main] o.apache.activemq.artemis.core.server    : AMQ221057: Global Max Size is being adjusted to 1/2 of the JVM max size (-Xmx). being defined as 6442450944
+2026-12-02T23:29:21.285Z  INFO 93101 --- [points-service] [           main] o.apache.activemq.artemis.core.server    : AMQ221043: Protocol module found: [artemis-server]. Adding protocol support for: CORE
+2026-12-02T23:29:21.285Z  INFO 93101 --- [points-service] [           main] org.apache.activemq.audit.base           : AMQ601138: User anonymous@unknown is getting notification info on target resource: null
+2026-12-02T23:29:21.285Z  INFO 93101 --- [points-service] [           main] o.apache.activemq.artemis.core.server    : AMQ224092: Despite disabled persistence, page files will be persisted.
+2026-12-02T23:29:21.286Z  INFO 93101 --- [points-service] [           main] o.apache.activemq.artemis.core.server    : AMQ221080: Deploying address DLQ supporting [ANYCAST]
+2026-12-02T23:29:21.286Z  INFO 93101 --- [points-service] [           main] o.apache.activemq.artemis.core.server    : AMQ221003: Deploying ANYCAST queue DLQ on address DLQ
+2026-12-02T23:29:21.287Z  INFO 93101 --- [points-service] [           main] o.apache.activemq.artemis.core.server    : AMQ221080: Deploying address ExpiryQueue supporting [ANYCAST]
+2026-12-02T23:29:21.287Z  INFO 93101 --- [points-service] [           main] o.apache.activemq.artemis.core.server    : AMQ221003: Deploying ANYCAST queue ExpiryQueue on address ExpiryQueue
+2026-12-02T23:29:21.287Z  INFO 93101 --- [points-service] [           main] o.apache.activemq.artemis.core.server    : AMQ221007: Server is now active
+2026-12-02T23:29:21.287Z  INFO 93101 --- [points-service] [           main] o.apache.activemq.artemis.core.server    : AMQ221001: Apache ActiveMQ Artemis Message Broker version 2.43.0 [localhost, nodeID=339a1b8d-eea8-11f1-a1ab-06563519554b] 
+2026-12-02T23:29:21.364Z  INFO 93101 --- [points-service] [           main] org.apache.activemq.audit.resource       : AMQ601767: CORE connection 33a62982-eea8-11f1-a1ab-06563519554b for user unknown@invm:1 created
+2026-12-02T23:29:21.367Z  INFO 93101 --- [points-service] [vemq-localhost)] org.apache.activemq.audit.base           : AMQ601267: User anonymous@invm:1 is creating a core session on target resource ActiveMQServerImpl::name=localhost with parameters: [33a677a5-eea8-11f1-a1ab-06563519554b, null, ****, 102400, RemotingConnectionImpl [ID=33a62982-eea8-11f1-a1ab-06563519554b, clientID=null, nodeID=339a1b8d-eea8-11f1-a1ab-06563519554b, transportConnection=InVMConnection [serverID=1, id=33a62982-eea8-11f1-a1ab-06563519554b]], false, false, false, false, null, org.apache.activemq.artemis.core.protocol.core.impl.CoreSessionCallback@5ee06e19, true, {}]
+2026-12-02T23:29:21.368Z  INFO 93101 --- [points-service] [vemq-localhost)] org.apache.activemq.audit.base           : AMQ601267: User anonymous@invm:1 is creating a core session on target resource ActiveMQServerImpl::name=localhost with parameters: [33a69eb6-eea8-11f1-a1ab-06563519554b, null, ****, 102400, RemotingConnectionImpl [ID=33a62982-eea8-11f1-a1ab-06563519554b, clientID=null, nodeID=339a1b8d-eea8-11f1-a1ab-06563519554b, transportConnection=InVMConnection [serverID=1, id=33a62982-eea8-11f1-a1ab-06563519554b]], false, false, false, false, null, org.apache.activemq.artemis.core.protocol.core.impl.CoreSessionCallback@2c5ecae6, true, {}]
+2026-12-02T23:29:21.368Z  INFO 93101 --- [points-service] [vemq-localhost)] org.apache.activemq.audit.resource       : AMQ601065: User anonymous@invm:1 is creating a queue on target resource: ServerSessionImpl(name=33a69eb6-eea8-11f1-a1ab-06563519554b,consumers=0,txID=9,remotingConnection=RemotingConnectionImpl [ID=33a62982-eea8-11f1-a1ab-06563519554b, clientID=null, nodeID=339a1b8d-eea8-11f1-a1ab-06563519554b, transportConnection=InVMConnection [serverID=1, id=33a62982-eea8-11f1-a1ab-06563519554b]]) with parameters: [QueueConfiguration [id=null, name=queue.points.adjustment, address=queue.points.adjustment, routingType=ANYCAST, filterString=null, durable=true, user=null, maxConsumers=-1, exclusive=null, groupRebalance=null, groupRebalancePauseDispatch=null, groupBuckets=null, groupFirstKey=null, lastValue=null, lastValueKey=null, nonDestructive=null, purgeOnNoConsumers=false, enabled=null, consumersBeforeDispatch=null, delayBeforeDispatch=null, consumerPriority=null, autoDelete=null, autoDeleteDelay=null, autoDeleteMessageCount=null, ringSize=null, configurationManaged=null, temporary=false, autoCreateAddress=null, internal=null, transient=null, autoCreated=true, fqqn=null]]
+2026-12-02T23:29:21.369Z  INFO 93101 --- [points-service] [vemq-localhost)] org.apache.activemq.audit.base           : AMQ601265: User anonymous@invm:1 is creating a core consumer on target resource ServerSessionImpl(name=33a69eb6-eea8-11f1-a1ab-06563519554b,consumers=0,txID=9,remotingConnection=RemotingConnectionImpl [ID=33a62982-eea8-11f1-a1ab-06563519554b, clientID=null, nodeID=339a1b8d-eea8-11f1-a1ab-06563519554b, transportConnection=InVMConnection [serverID=1, id=33a62982-eea8-11f1-a1ab-06563519554b]]) with parameters: [0, queue.points.adjustment, null, 0, false, true, null]
+2026-12-02T23:29:21.369Z  INFO 93101 --- [points-service] [           main] c.h.l.p.PointsServiceApplicationTests    : Started PointsServiceApplicationTests in 0.208 seconds (process running for 3.117)
+2026-12-02T23:29:21.369Z  WARN 93101 --- [points-service] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /v3/api-docs endpoint is enabled by default. To disable it in production, set the property 'springdoc.api-docs.enabled=false'
+2026-12-02T23:29:21.369Z  WARN 93101 --- [points-service] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /swagger-ui.html endpoint is enabled by default. To disable it in production, set the property 'springdoc.swagger-ui.enabled=false'
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.220 s -- in com.hotel.loyalty.points.PointsServiceApplicationTests
+[INFO] Running com.hotel.loyalty.points.mapper.PointsMapperTest
+2026-12-02T23:29:21.374Z  INFO 93101 --- [points-service] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.hotel.loyalty.points.mapper.PointsMapperTest]: PointsMapperTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-02T23:29:21.389Z  INFO 93101 --- [points-service] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.hotel.loyalty.points.PointsServiceApplication for test class com.hotel.loyalty.points.mapper.PointsMapperTest
+2026-12-02T23:29:21.389Z  INFO 93101 --- [points-service] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.hotel.loyalty.points.mapper.PointsMapperTest]: PointsMapperTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-02T23:29:21.391Z  INFO 93101 --- [points-service] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.hotel.loyalty.points.PointsServiceApplication for test class com.hotel.loyalty.points.mapper.PointsMapperTest
+2026-12-02T23:29:22.375Z  INFO 93101 --- [points-service] [ntContainer#0-1] org.apache.activemq.audit.resource       : AMQ601768: CORE connection 33a62982-eea8-11f1-a1ab-06563519554b for user anonymous@invm:1 destroyed
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.0.8)
+
+2026-12-02T23:29:22.396Z  INFO 93101 --- [points-service] [           main] c.h.l.points.mapper.PointsMapperTest     : Starting PointsMapperTest using Java 21.0.13 with PID 93101 (started by fordring in /Users/fordring/Desktop/学习课件/CS6451-Advanced software design/project/Project/hotel-loyalty-microservices/points-service)
+2026-12-02T23:29:22.396Z  INFO 93101 --- [points-service] [           main] c.h.l.points.mapper.PointsMapperTest     : No active profile set, falling back to 1 default profile: "default"
+2026-12-02T23:29:22.436Z  INFO 93101 --- [points-service] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-3 - Starting...
+2026-12-02T23:29:22.437Z  INFO 93101 --- [points-service] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-3 - Added connection conn20: url=jdbc:h2:mem:points-mapper-test user=SA
+2026-12-02T23:29:22.437Z  INFO 93101 --- [points-service] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-3 - Start completed.
+2026-12-02T23:29:22.444Z  INFO 93101 --- [points-service] [           main] c.h.l.points.mapper.PointsMapperTest     : Started PointsMapperTest in 0.066 seconds (process running for 4.192)
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.105 s -- in com.hotel.loyalty.points.mapper.PointsMapperTest
+[INFO] Running com.hotel.loyalty.points.service.impl.PointsAccountServiceImplTest
+2026-12-02T23:29:22.532Z  INFO 93101 --- [points-service] [           main] c.h.l.p.s.impl.PointsAccountServiceImpl  : points already deducted for order O-1, skipping
+2026-12-02T23:29:22.533Z  INFO 93101 --- [points-service] [           main] c.h.l.p.s.impl.PointsAccountServiceImpl  : nothing to refund for order O-1
+2026-12-02T23:29:22.533Z  INFO 93101 --- [points-service] [           main] c.h.l.p.s.impl.PointsAccountServiceImpl  : nothing to refund for order O-1
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.056 s -- in com.hotel.loyalty.points.service.impl.PointsAccountServiceImplTest
+[INFO] Running com.hotel.loyalty.points.service.impl.PointsRuleServiceImplTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.017 s -- in com.hotel.loyalty.points.service.impl.PointsRuleServiceImplTest
+[INFO] Running com.hotel.loyalty.points.service.impl.PointsAdjustmentServiceImplTest
+2026-12-02T23:29:22.570Z  INFO 93101 --- [points-service] [           main] c.h.l.p.s.i.PointsAdjustmentServiceImpl  : points adjustment enqueued: uid=guest, points=100, reason=(none)
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.017 s -- in com.hotel.loyalty.points.service.impl.PointsAdjustmentServiceImplTest
+[INFO] Running com.hotel.loyalty.points.messaging.PointsAdjustmentMessagingTest
+2026-12-02T23:29:22.571Z  INFO 93101 --- [points-service] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.hotel.loyalty.points.messaging.PointsAdjustmentMessagingTest]: PointsAdjustmentMessagingTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-02T23:29:22.574Z  INFO 93101 --- [points-service] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.hotel.loyalty.points.PointsServiceApplication for test class com.hotel.loyalty.points.messaging.PointsAdjustmentMessagingTest
+2026-12-02T23:29:22.574Z  INFO 93101 --- [points-service] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.hotel.loyalty.points.messaging.PointsAdjustmentMessagingTest]: PointsAdjustmentMessagingTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-02T23:29:22.574Z  INFO 93101 --- [points-service] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.hotel.loyalty.points.PointsServiceApplication for test class com.hotel.loyalty.points.messaging.PointsAdjustmentMessagingTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.0.8)
+
+2026-12-02T23:29:22.580Z  INFO 93101 --- [points-service] [           main] c.h.l.p.m.PointsAdjustmentMessagingTest  : Starting PointsAdjustmentMessagingTest using Java 21.0.13 with PID 93101 (started by fordring in /Users/fordring/Desktop/学习课件/CS6451-Advanced software design/project/Project/hotel-loyalty-microservices/points-service)
+2026-12-02T23:29:22.580Z  INFO 93101 --- [points-service] [           main] c.h.l.p.m.PointsAdjustmentMessagingTest  : No active profile set, falling back to 1 default profile: "default"
+2026-12-02T23:29:22.634Z  INFO 93101 --- [points-service] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-4 - Starting...
+2026-12-02T23:29:22.635Z  INFO 93101 --- [points-service] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-4 - Added connection conn24: url=jdbc:h2:mem:points-messaging-test user=SA
+2026-12-02T23:29:22.635Z  INFO 93101 --- [points-service] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-4 - Start completed.
+2026-12-02T23:29:22.646Z  INFO 93101 --- [points-service] [           main] o.apache.activemq.artemis.core.server    : AMQ221000: Primary message broker is starting with configuration Broker Configuration (clustered=false,journalDirectory=./data/points/artemis/journal,bindingsDirectory=./data/points/artemis/bindings,largeMessagesDirectory=./data/points/artemis/largemessages,pagingDirectory=./data/points/artemis/paging)
+2026-12-02T23:29:22.647Z  INFO 93101 --- [points-service] [           main] o.apache.activemq.artemis.core.server    : AMQ221045: libaio is not available, switching the configuration into NIO
+2026-12-02T23:29:22.647Z  INFO 93101 --- [points-service] [           main] o.apache.activemq.artemis.core.server    : AMQ221057: Global Max Size is being adjusted to 1/2 of the JVM max size (-Xmx). being defined as 6442450944
+2026-12-02T23:29:22.647Z  INFO 93101 --- [points-service] [           main] o.apache.activemq.artemis.core.server    : AMQ221043: Protocol module found: [artemis-server]. Adding protocol support for: CORE
+2026-12-02T23:29:22.647Z  INFO 93101 --- [points-service] [           main] org.apache.activemq.audit.base           : AMQ601138: User anonymous@unknown is getting notification info on target resource: null
+2026-12-02T23:29:22.647Z  INFO 93101 --- [points-service] [           main] o.apache.activemq.artemis.core.server    : AMQ224092: Despite disabled persistence, page files will be persisted.
+2026-12-02T23:29:22.647Z  INFO 93101 --- [points-service] [           main] o.apache.activemq.artemis.core.server    : AMQ221080: Deploying address DLQ supporting [ANYCAST]
+2026-12-02T23:29:22.647Z  INFO 93101 --- [points-service] [           main] o.apache.activemq.artemis.core.server    : AMQ221003: Deploying ANYCAST queue DLQ on address DLQ
+2026-12-02T23:29:22.647Z  INFO 93101 --- [points-service] [           main] o.apache.activemq.artemis.core.server    : AMQ221080: Deploying address ExpiryQueue supporting [ANYCAST]
+2026-12-02T23:29:22.647Z  INFO 93101 --- [points-service] [           main] o.apache.activemq.artemis.core.server    : AMQ221003: Deploying ANYCAST queue ExpiryQueue on address ExpiryQueue
+2026-12-02T23:29:22.648Z  INFO 93101 --- [points-service] [           main] o.apache.activemq.artemis.core.server    : AMQ221007: Server is now active
+2026-12-02T23:29:22.648Z  INFO 93101 --- [points-service] [           main] o.apache.activemq.artemis.core.server    : AMQ221001: Apache ActiveMQ Artemis Message Broker version 2.43.0 [localhost, nodeID=3469c7a9-eea8-11f1-a1ab-06563519554b] 
+2026-12-02T23:29:22.698Z  INFO 93101 --- [points-service] [           main] org.apache.activemq.audit.resource       : AMQ601767: CORE connection 3471b6ee-eea8-11f1-a1ab-06563519554b for user unknown@invm:2 created
+2026-12-02T23:29:22.701Z  INFO 93101 --- [points-service] [vemq-localhost)] org.apache.activemq.audit.base           : AMQ601267: User anonymous@invm:2 is creating a core session on target resource ActiveMQServerImpl::name=localhost with parameters: [34720511-eea8-11f1-a1ab-06563519554b, null, ****, 102400, RemotingConnectionImpl [ID=3471b6ee-eea8-11f1-a1ab-06563519554b, clientID=null, nodeID=3469c7a9-eea8-11f1-a1ab-06563519554b, transportConnection=InVMConnection [serverID=2, id=3471b6ee-eea8-11f1-a1ab-06563519554b]], false, false, false, false, null, org.apache.activemq.artemis.core.protocol.core.impl.CoreSessionCallback@4dc8ae88, true, {}]
+2026-12-02T23:29:22.701Z  INFO 93101 --- [points-service] [vemq-localhost)] org.apache.activemq.audit.base           : AMQ601267: User anonymous@invm:2 is creating a core session on target resource ActiveMQServerImpl::name=localhost with parameters: [34722c22-eea8-11f1-a1ab-06563519554b, null, ****, 102400, RemotingConnectionImpl [ID=3471b6ee-eea8-11f1-a1ab-06563519554b, clientID=null, nodeID=3469c7a9-eea8-11f1-a1ab-06563519554b, transportConnection=InVMConnection [serverID=2, id=3471b6ee-eea8-11f1-a1ab-06563519554b]], false, false, false, false, null, org.apache.activemq.artemis.core.protocol.core.impl.CoreSessionCallback@ca41919, true, {}]
+2026-12-02T23:29:22.702Z  INFO 93101 --- [points-service] [           main] c.h.l.p.m.PointsAdjustmentMessagingTest  : Started PointsAdjustmentMessagingTest in 0.127 seconds (process running for 4.45)
+2026-12-02T23:29:22.702Z  INFO 93101 --- [points-service] [vemq-localhost)] org.apache.activemq.audit.resource       : AMQ601065: User anonymous@invm:2 is creating a queue on target resource: ServerSessionImpl(name=34722c22-eea8-11f1-a1ab-06563519554b,consumers=0,txID=9,remotingConnection=RemotingConnectionImpl [ID=3471b6ee-eea8-11f1-a1ab-06563519554b, clientID=null, nodeID=3469c7a9-eea8-11f1-a1ab-06563519554b, transportConnection=InVMConnection [serverID=2, id=3471b6ee-eea8-11f1-a1ab-06563519554b]]) with parameters: [QueueConfiguration [id=null, name=queue.points.adjustment, address=queue.points.adjustment, routingType=ANYCAST, filterString=null, durable=true, user=null, maxConsumers=-1, exclusive=null, groupRebalance=null, groupRebalancePauseDispatch=null, groupBuckets=null, groupFirstKey=null, lastValue=null, lastValueKey=null, nonDestructive=null, purgeOnNoConsumers=false, enabled=null, consumersBeforeDispatch=null, delayBeforeDispatch=null, consumerPriority=null, autoDelete=null, autoDeleteDelay=null, autoDeleteMessageCount=null, ringSize=null, configurationManaged=null, temporary=false, autoCreateAddress=null, internal=null, transient=null, autoCreated=true, fqqn=null]]
+2026-12-02T23:29:22.702Z  WARN 93101 --- [points-service] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /v3/api-docs endpoint is enabled by default. To disable it in production, set the property 'springdoc.api-docs.enabled=false'
+2026-12-02T23:29:22.702Z  WARN 93101 --- [points-service] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /swagger-ui.html endpoint is enabled by default. To disable it in production, set the property 'springdoc.swagger-ui.enabled=false'
+2026-12-02T23:29:22.703Z  INFO 93101 --- [points-service] [vemq-localhost)] org.apache.activemq.audit.base           : AMQ601265: User anonymous@invm:2 is creating a core consumer on target resource ServerSessionImpl(name=34722c22-eea8-11f1-a1ab-06563519554b,consumers=0,txID=9,remotingConnection=RemotingConnectionImpl [ID=3471b6ee-eea8-11f1-a1ab-06563519554b, clientID=null, nodeID=3469c7a9-eea8-11f1-a1ab-06563519554b, transportConnection=InVMConnection [serverID=2, id=3471b6ee-eea8-11f1-a1ab-06563519554b]]) with parameters: [0, queue.points.adjustment, null, 0, false, true, null]
+2026-12-02T23:29:22.705Z  INFO 93101 --- [points-service] [           main] org.apache.activemq.audit.resource       : AMQ601767: CORE connection 3472c864-eea8-11f1-a1ab-06563519554b for user unknown@invm:2 created
+2026-12-02T23:29:22.706Z  INFO 93101 --- [points-service] [vemq-localhost)] org.apache.activemq.audit.base           : AMQ601267: User anonymous@invm:2 is creating a core session on target resource ActiveMQServerImpl::name=localhost with parameters: [3472c867-eea8-11f1-a1ab-06563519554b, null, ****, 102400, RemotingConnectionImpl [ID=3472c864-eea8-11f1-a1ab-06563519554b, clientID=null, nodeID=3469c7a9-eea8-11f1-a1ab-06563519554b, transportConnection=InVMConnection [serverID=2, id=3472c864-eea8-11f1-a1ab-06563519554b]], false, false, false, false, null, org.apache.activemq.artemis.core.protocol.core.impl.CoreSessionCallback@65c7269, true, {}]
+2026-12-02T23:29:22.708Z  INFO 93101 --- [points-service] [vemq-localhost)] org.apache.activemq.audit.base           : AMQ601267: User anonymous@invm:2 is creating a core session on target resource ActiveMQServerImpl::name=localhost with parameters: [34731688-eea8-11f1-a1ab-06563519554b, null, ****, 102400, RemotingConnectionImpl [ID=3472c864-eea8-11f1-a1ab-06563519554b, clientID=null, nodeID=3469c7a9-eea8-11f1-a1ab-06563519554b, transportConnection=InVMConnection [serverID=2, id=3472c864-eea8-11f1-a1ab-06563519554b]], true, true, false, false, null, org.apache.activemq.artemis.core.protocol.core.impl.CoreSessionCallback@232537a, true, {}]
+2026-12-02T23:29:22.720Z  INFO 93101 --- [points-service] [vemq-localhost)] org.apache.activemq.audit.message        : AMQ601500: User anonymous@invm:2 sent a message CoreMessage[messageID=21, durable=true, userID=3474761a-eea8-11f1-a1ab-06563519554b, priority=4, timestamp=Wed Dec 02 23:29:22 GMT 2026, expiration=0, durable=true, address=queue.points.adjustment, size=535, properties=TypedProperties[__AMQ_CID=3472c866-eea8-11f1-a1ab-06563519554b, _type=com.hotel.loyalty.points.messaging.PointsAdjustmentMessage, _AMQ_ROUTING_TYPE=1]]@217051130, context: RoutingContextImpl(Address=queue.points.adjustment, routingType=ANYCAST, PreviousAddress=queue.points.adjustment previousRoute:ANYCAST, reusable=true, version=-2147483639)
+..................................................
+***** durable queues queue.points.adjustment:
+- queueID=12 address:queue.points.adjustment name:queue.points.adjustment filter:null
+***** non durable for queue.points.adjustment:
+..................................................
+, transaction: null
+2026-12-02T23:29:22.720Z  INFO 93101 --- [points-service] [vemq-localhost)] org.apache.activemq.audit.message        : AMQ601501: User anonymous@invm:2 is consuming a message from queue.points.adjustment: Reference[21]:RELIABLE:CoreMessage[messageID=21, durable=true, userID=3474761a-eea8-11f1-a1ab-06563519554b, priority=4, timestamp=Wed Dec 02 23:29:22 GMT 2026, expiration=0, durable=true, address=queue.points.adjustment, size=535, properties=TypedProperties[__AMQ_CID=3472c866-eea8-11f1-a1ab-06563519554b, _type=com.hotel.loyalty.points.messaging.PointsAdjustmentMessage, _AMQ_ROUTING_TYPE=1]]@217051130
+2026-12-02T23:29:22.725Z  INFO 93101 --- [points-service] [ntContainer#0-1] c.h.l.p.m.PointsAdjustmentConsumer       : consuming points adjustment: PointsAdjustmentMessage(uid=guest, pointsChange=200, type=EARN, relatedOrderId=O-TEST01)
+2026-12-02T23:29:22.726Z  INFO 93101 --- [points-service] [ntContainer#0-1] c.h.l.p.m.PointsAdjustmentConsumer       : points adjusted: uid=guest, change=200, newBalance=5200
+2026-12-02T23:29:22.727Z  INFO 93101 --- [points-service] [vemq-localhost)] org.apache.activemq.audit.message        : AMQ601759: User anonymous@invm:2 added acknowledgement of a message from queue.points.adjustment: CoreMessage[messageID=21, durable=true, userID=3474761a-eea8-11f1-a1ab-06563519554b, priority=4, timestamp=Wed Dec 02 23:29:22 GMT 2026, expiration=0, durable=true, address=queue.points.adjustment, size=535, properties=TypedProperties[__AMQ_CID=3472c866-eea8-11f1-a1ab-06563519554b, _type=com.hotel.loyalty.points.messaging.PointsAdjustmentMessage, _AMQ_ROUTING_TYPE=1]]@217051130 to transaction: TransactionImpl [xid=null, txID=9, xid=null, state=ACTIVE, createTime=1796254162701(Wed Dec 02 23:29:22 GMT 2026), timeoutSeconds=300, nr operations = 1]@41f4a1d3
+2026-12-02T23:29:22.728Z  INFO 93101 --- [points-service] [vemq-localhost)] org.apache.activemq.audit.message        : AMQ601502: User anonymous@invm:2 acknowledged message from queue.points.adjustment: CoreMessage[messageID=21, durable=true, userID=3474761a-eea8-11f1-a1ab-06563519554b, priority=4, timestamp=Wed Dec 02 23:29:22 GMT 2026, expiration=0, durable=true, address=queue.points.adjustment, size=535, properties=TypedProperties[__AMQ_CID=3472c866-eea8-11f1-a1ab-06563519554b, _type=com.hotel.loyalty.points.messaging.PointsAdjustmentMessage, _AMQ_ROUTING_TYPE=1]]@217051130, transaction: TransactionImpl [xid=null, txID=9, xid=null, state=COMMITTED, createTime=1796254162701(Wed Dec 02 23:29:22 GMT 2026), timeoutSeconds=300, nr operations = 0]@41f4a1d3
+2026-12-02T23:29:23.736Z  INFO 93101 --- [points-service] [ntContainer#0-1] org.apache.activemq.audit.resource       : AMQ601768: CORE connection 3471b6ee-eea8-11f1-a1ab-06563519554b for user anonymous@invm:2 destroyed
+2026-12-02T23:29:23.739Z  INFO 93101 --- [points-service] [           main] org.apache.activemq.audit.resource       : AMQ601768: CORE connection 3472c864-eea8-11f1-a1ab-06563519554b for user anonymous@invm:2 destroyed
+2026-12-02T23:29:23.744Z  INFO 93101 --- [points-service] [           main] o.apache.activemq.artemis.core.server    : AMQ221002: Apache ActiveMQ Artemis Message Broker version 2.43.0 [3469c7a9-eea8-11f1-a1ab-06563519554b] stopped, uptime 1.098 seconds
+2026-12-02T23:29:23.744Z  INFO 93101 --- [points-service] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-4 - Shutdown initiated...
+2026-12-02T23:29:23.745Z  INFO 93101 --- [points-service] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-4 - Shutdown completed.
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.0.8)
+
+2026-12-02T23:29:23.760Z  INFO 93101 --- [points-service] [           main] c.h.l.p.m.PointsAdjustmentMessagingTest  : Starting PointsAdjustmentMessagingTest using Java 21.0.13 with PID 93101 (started by fordring in /Users/fordring/Desktop/学习课件/CS6451-Advanced software design/project/Project/hotel-loyalty-microservices/points-service)
+2026-12-02T23:29:23.760Z  INFO 93101 --- [points-service] [           main] c.h.l.p.m.PointsAdjustmentMessagingTest  : No active profile set, falling back to 1 default profile: "default"
+2026-12-02T23:29:23.826Z  INFO 93101 --- [points-service] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-5 - Starting...
+2026-12-02T23:29:23.827Z  INFO 93101 --- [points-service] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-5 - Added connection conn40: url=jdbc:h2:mem:points-messaging-test user=SA
+2026-12-02T23:29:23.827Z  INFO 93101 --- [points-service] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-5 - Start completed.
+2026-12-02T23:29:23.841Z  INFO 93101 --- [points-service] [           main] o.apache.activemq.artemis.core.server    : AMQ221000: Primary message broker is starting with configuration Broker Configuration (clustered=false,journalDirectory=./data/points/artemis/journal,bindingsDirectory=./data/points/artemis/bindings,largeMessagesDirectory=./data/points/artemis/largemessages,pagingDirectory=./data/points/artemis/paging)
+2026-12-02T23:29:23.841Z  INFO 93101 --- [points-service] [           main] o.apache.activemq.artemis.core.server    : AMQ221045: libaio is not available, switching the configuration into NIO
+2026-12-02T23:29:23.842Z  INFO 93101 --- [points-service] [           main] o.apache.activemq.artemis.core.server    : AMQ221057: Global Max Size is being adjusted to 1/2 of the JVM max size (-Xmx). being defined as 6442450944
+2026-12-02T23:29:23.842Z  INFO 93101 --- [points-service] [           main] o.apache.activemq.artemis.core.server    : AMQ221043: Protocol module found: [artemis-server]. Adding protocol support for: CORE
+2026-12-02T23:29:23.842Z  INFO 93101 --- [points-service] [           main] org.apache.activemq.audit.base           : AMQ601138: User anonymous@unknown is getting notification info on target resource: null
+2026-12-02T23:29:23.842Z  INFO 93101 --- [points-service] [           main] o.apache.activemq.artemis.core.server    : AMQ224092: Despite disabled persistence, page files will be persisted.
+2026-12-02T23:29:23.842Z  INFO 93101 --- [points-service] [           main] o.apache.activemq.artemis.core.server    : AMQ221080: Deploying address DLQ supporting [ANYCAST]
+2026-12-02T23:29:23.842Z  INFO 93101 --- [points-service] [           main] o.apache.activemq.artemis.core.server    : AMQ221003: Deploying ANYCAST queue DLQ on address DLQ
+2026-12-02T23:29:23.842Z  INFO 93101 --- [points-service] [           main] o.apache.activemq.artemis.core.server    : AMQ221080: Deploying address ExpiryQueue supporting [ANYCAST]
+2026-12-02T23:29:23.842Z  INFO 93101 --- [points-service] [           main] o.apache.activemq.artemis.core.server    : AMQ221003: Deploying ANYCAST queue ExpiryQueue on address ExpiryQueue
+2026-12-02T23:29:23.843Z  INFO 93101 --- [points-service] [           main] o.apache.activemq.artemis.core.server    : AMQ221007: Server is now active
+2026-12-02T23:29:23.843Z  INFO 93101 --- [points-service] [           main] o.apache.activemq.artemis.core.server    : AMQ221001: Apache ActiveMQ Artemis Message Broker version 2.43.0 [localhost, nodeID=35201f6c-eea8-11f1-a1ab-06563519554b] 
+2026-12-02T23:29:23.882Z  INFO 93101 --- [points-service] [           main] org.apache.activemq.audit.resource       : AMQ601767: CORE connection 35266101-eea8-11f1-a1ab-06563519554b for user unknown@invm:3 created
+2026-12-02T23:29:23.883Z  INFO 93101 --- [points-service] [vemq-localhost)] org.apache.activemq.audit.base           : AMQ601267: User anonymous@invm:3 is creating a core session on target resource ActiveMQServerImpl::name=localhost with parameters: [35268814-eea8-11f1-a1ab-06563519554b, null, ****, 102400, RemotingConnectionImpl [ID=35266101-eea8-11f1-a1ab-06563519554b, clientID=null, nodeID=35201f6c-eea8-11f1-a1ab-06563519554b, transportConnection=InVMConnection [serverID=3, id=35266101-eea8-11f1-a1ab-06563519554b]], false, false, false, false, null, org.apache.activemq.artemis.core.protocol.core.impl.CoreSessionCallback@416370d5, true, {}]
+2026-12-02T23:29:23.884Z  INFO 93101 --- [points-service] [vemq-localhost)] org.apache.activemq.audit.base           : AMQ601267: User anonymous@invm:3 is creating a core session on target resource ActiveMQServerImpl::name=localhost with parameters: [3526af25-eea8-11f1-a1ab-06563519554b, null, ****, 102400, RemotingConnectionImpl [ID=35266101-eea8-11f1-a1ab-06563519554b, clientID=null, nodeID=35201f6c-eea8-11f1-a1ab-06563519554b, transportConnection=InVMConnection [serverID=3, id=35266101-eea8-11f1-a1ab-06563519554b]], false, false, false, false, null, org.apache.activemq.artemis.core.protocol.core.impl.CoreSessionCallback@5ab33f44, true, {}]
+2026-12-02T23:29:23.884Z  INFO 93101 --- [points-service] [           main] c.h.l.p.m.PointsAdjustmentMessagingTest  : Started PointsAdjustmentMessagingTest in 0.136 seconds (process running for 5.632)
+2026-12-02T23:29:23.885Z  WARN 93101 --- [points-service] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /v3/api-docs endpoint is enabled by default. To disable it in production, set the property 'springdoc.api-docs.enabled=false'
+2026-12-02T23:29:23.885Z  WARN 93101 --- [points-service] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /swagger-ui.html endpoint is enabled by default. To disable it in production, set the property 'springdoc.swagger-ui.enabled=false'
+2026-12-02T23:29:23.885Z  INFO 93101 --- [points-service] [vemq-localhost)] org.apache.activemq.audit.resource       : AMQ601065: User anonymous@invm:3 is creating a queue on target resource: ServerSessionImpl(name=3526af25-eea8-11f1-a1ab-06563519554b,consumers=0,txID=9,remotingConnection=RemotingConnectionImpl [ID=35266101-eea8-11f1-a1ab-06563519554b, clientID=null, nodeID=35201f6c-eea8-11f1-a1ab-06563519554b, transportConnection=InVMConnection [serverID=3, id=35266101-eea8-11f1-a1ab-06563519554b]]) with parameters: [QueueConfiguration [id=null, name=queue.points.adjustment, address=queue.points.adjustment, routingType=ANYCAST, filterString=null, durable=true, user=null, maxConsumers=-1, exclusive=null, groupRebalance=null, groupRebalancePauseDispatch=null, groupBuckets=null, groupFirstKey=null, lastValue=null, lastValueKey=null, nonDestructive=null, purgeOnNoConsumers=false, enabled=null, consumersBeforeDispatch=null, delayBeforeDispatch=null, consumerPriority=null, autoDelete=null, autoDeleteDelay=null, autoDeleteMessageCount=null, ringSize=null, configurationManaged=null, temporary=false, autoCreateAddress=null, internal=null, transient=null, autoCreated=true, fqqn=null]]
+2026-12-02T23:29:23.885Z  INFO 93101 --- [points-service] [vemq-localhost)] org.apache.activemq.audit.base           : AMQ601265: User anonymous@invm:3 is creating a core consumer on target resource ServerSessionImpl(name=3526af25-eea8-11f1-a1ab-06563519554b,consumers=0,txID=9,remotingConnection=RemotingConnectionImpl [ID=35266101-eea8-11f1-a1ab-06563519554b, clientID=null, nodeID=35201f6c-eea8-11f1-a1ab-06563519554b, transportConnection=InVMConnection [serverID=3, id=35266101-eea8-11f1-a1ab-06563519554b]]) with parameters: [0, queue.points.adjustment, null, 0, false, true, null]
+2026-12-02T23:29:23.887Z  INFO 93101 --- [points-service] [           main] org.apache.activemq.audit.resource       : AMQ601767: CORE connection 35272457-eea8-11f1-a1ab-06563519554b for user unknown@invm:3 created
+2026-12-02T23:29:23.887Z  INFO 93101 --- [points-service] [vemq-localhost)] org.apache.activemq.audit.base           : AMQ601267: User anonymous@invm:3 is creating a core session on target resource ActiveMQServerImpl::name=localhost with parameters: [3527245a-eea8-11f1-a1ab-06563519554b, null, ****, 102400, RemotingConnectionImpl [ID=35272457-eea8-11f1-a1ab-06563519554b, clientID=null, nodeID=35201f6c-eea8-11f1-a1ab-06563519554b, transportConnection=InVMConnection [serverID=3, id=35272457-eea8-11f1-a1ab-06563519554b]], false, false, false, false, null, org.apache.activemq.artemis.core.protocol.core.impl.CoreSessionCallback@e998cb2, true, {}]
+2026-12-02T23:29:23.888Z  INFO 93101 --- [points-service] [vemq-localhost)] org.apache.activemq.audit.base           : AMQ601267: User anonymous@invm:3 is creating a core session on target resource ActiveMQServerImpl::name=localhost with parameters: [3527245b-eea8-11f1-a1ab-06563519554b, null, ****, 102400, RemotingConnectionImpl [ID=35272457-eea8-11f1-a1ab-06563519554b, clientID=null, nodeID=35201f6c-eea8-11f1-a1ab-06563519554b, transportConnection=InVMConnection [serverID=3, id=35272457-eea8-11f1-a1ab-06563519554b]], true, true, false, false, null, org.apache.activemq.artemis.core.protocol.core.impl.CoreSessionCallback@3f5de4af, true, {}]
+2026-12-02T23:29:23.889Z  INFO 93101 --- [points-service] [vemq-localhost)] org.apache.activemq.audit.message        : AMQ601500: User anonymous@invm:3 sent a message CoreMessage[messageID=21, durable=true, userID=35274b6d-eea8-11f1-a1ab-06563519554b, priority=4, timestamp=Wed Dec 02 23:29:23 GMT 2026, expiration=0, durable=true, address=queue.points.adjustment, size=523, properties=TypedProperties[__AMQ_CID=35272459-eea8-11f1-a1ab-06563519554b, _type=com.hotel.loyalty.points.messaging.PointsAdjustmentMessage, _AMQ_ROUTING_TYPE=1]]@1857451005, context: RoutingContextImpl(Address=queue.points.adjustment, routingType=ANYCAST, PreviousAddress=queue.points.adjustment previousRoute:ANYCAST, reusable=true, version=-2147483636)
+..................................................
+***** durable queues queue.points.adjustment:
+- queueID=12 address:queue.points.adjustment name:queue.points.adjustment filter:null
+***** non durable for queue.points.adjustment:
+..................................................
+, transaction: null
+2026-12-02T23:29:23.889Z  INFO 93101 --- [points-service] [vemq-localhost)] org.apache.activemq.audit.message        : AMQ601501: User anonymous@invm:3 is consuming a message from queue.points.adjustment: Reference[21]:RELIABLE:CoreMessage[messageID=21, durable=true, userID=35274b6d-eea8-11f1-a1ab-06563519554b, priority=4, timestamp=Wed Dec 02 23:29:23 GMT 2026, expiration=0, durable=true, address=queue.points.adjustment, size=523, properties=TypedProperties[__AMQ_CID=35272459-eea8-11f1-a1ab-06563519554b, _type=com.hotel.loyalty.points.messaging.PointsAdjustmentMessage, _AMQ_ROUTING_TYPE=1]]@1857451005
+2026-12-02T23:29:23.889Z  INFO 93101 --- [points-service] [           main] c.h.l.p.s.i.PointsAdjustmentServiceImpl  : points adjustment enqueued: uid=guest, points=300, reason=loyalty bonus
+2026-12-02T23:29:23.889Z  INFO 93101 --- [points-service] [ntContainer#0-1] c.h.l.p.m.PointsAdjustmentConsumer       : consuming points adjustment: PointsAdjustmentMessage(uid=guest, pointsChange=300, type=EARN, relatedOrderId=null)
+2026-12-02T23:29:23.890Z  INFO 93101 --- [points-service] [ntContainer#0-1] c.h.l.p.m.PointsAdjustmentConsumer       : points adjusted: uid=guest, change=300, newBalance=5300
+2026-12-02T23:29:23.890Z  INFO 93101 --- [points-service] [vemq-localhost)] org.apache.activemq.audit.message        : AMQ601759: User anonymous@invm:3 added acknowledgement of a message from queue.points.adjustment: CoreMessage[messageID=21, durable=true, userID=35274b6d-eea8-11f1-a1ab-06563519554b, priority=4, timestamp=Wed Dec 02 23:29:23 GMT 2026, expiration=0, durable=true, address=queue.points.adjustment, size=523, properties=TypedProperties[__AMQ_CID=35272459-eea8-11f1-a1ab-06563519554b, _type=com.hotel.loyalty.points.messaging.PointsAdjustmentMessage, _AMQ_ROUTING_TYPE=1]]@1857451005 to transaction: TransactionImpl [xid=null, txID=9, xid=null, state=ACTIVE, createTime=1796254163884(Wed Dec 02 23:29:23 GMT 2026), timeoutSeconds=300, nr operations = 1]@f729b87
+2026-12-02T23:29:23.890Z  INFO 93101 --- [points-service] [vemq-localhost)] org.apache.activemq.audit.message        : AMQ601502: User anonymous@invm:3 acknowledged message from queue.points.adjustment: CoreMessage[messageID=21, durable=true, userID=35274b6d-eea8-11f1-a1ab-06563519554b, priority=4, timestamp=Wed Dec 02 23:29:23 GMT 2026, expiration=0, durable=true, address=queue.points.adjustment, size=523, properties=TypedProperties[__AMQ_CID=35272459-eea8-11f1-a1ab-06563519554b, _type=com.hotel.loyalty.points.messaging.PointsAdjustmentMessage, _AMQ_ROUTING_TYPE=1]]@1857451005, transaction: TransactionImpl [xid=null, txID=9, xid=null, state=COMMITTED, createTime=1796254163884(Wed Dec 02 23:29:23 GMT 2026), timeoutSeconds=300, nr operations = 0]@f729b87
+2026-12-02T23:29:24.896Z  INFO 93101 --- [points-service] [ntContainer#0-1] org.apache.activemq.audit.resource       : AMQ601768: CORE connection 35266101-eea8-11f1-a1ab-06563519554b for user anonymous@invm:3 destroyed
+2026-12-02T23:29:24.898Z  INFO 93101 --- [points-service] [           main] org.apache.activemq.audit.resource       : AMQ601768: CORE connection 35272457-eea8-11f1-a1ab-06563519554b for user anonymous@invm:3 destroyed
+2026-12-02T23:29:24.901Z  INFO 93101 --- [points-service] [           main] o.apache.activemq.artemis.core.server    : AMQ221002: Apache ActiveMQ Artemis Message Broker version 2.43.0 [35201f6c-eea8-11f1-a1ab-06563519554b] stopped, uptime 1.060 seconds
+2026-12-02T23:29:24.902Z  INFO 93101 --- [points-service] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-5 - Shutdown initiated...
+2026-12-02T23:29:24.902Z  INFO 93101 --- [points-service] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-5 - Shutdown completed.
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.333 s -- in com.hotel.loyalty.points.messaging.PointsAdjustmentMessagingTest
+[INFO] Running com.hotel.loyalty.points.messaging.PointsAdjustmentConsumerTest
+2026-12-02T23:29:24.906Z  INFO 93101 --- [points-service] [           main] c.h.l.p.m.PointsAdjustmentConsumer       : consuming points adjustment: PointsAdjustmentMessage(uid=guest, pointsChange=-200, type=REDEEM, relatedOrderId=O-1)
+2026-12-02T23:29:24.908Z  INFO 93101 --- [points-service] [           main] c.h.l.p.m.PointsAdjustmentConsumer       : consuming points adjustment: PointsAdjustmentMessage(uid=guest, pointsChange=200, type=EARN, relatedOrderId=null)
+2026-12-02T23:29:24.909Z  INFO 93101 --- [points-service] [           main] c.h.l.p.m.PointsAdjustmentConsumer       : consuming points adjustment: PointsAdjustmentMessage(uid=guest, pointsChange=200, type=EARN, relatedOrderId=null)
+2026-12-02T23:29:24.909Z  INFO 93101 --- [points-service] [           main] c.h.l.p.m.PointsAdjustmentConsumer       : points adjusted: uid=guest, change=200, newBalance=5200
+2026-12-02T23:29:24.910Z  INFO 93101 --- [points-service] [           main] c.h.l.p.m.PointsAdjustmentConsumer       : consuming points adjustment: PointsAdjustmentMessage(uid=nobody, pointsChange=100, type=EARN, relatedOrderId=null)
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.006 s -- in com.hotel.loyalty.points.messaging.PointsAdjustmentConsumerTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 29, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- jar:3.4.2:jar (default-jar) @ points-service ---
+[INFO] Building jar: /Users/fordring/Desktop/学习课件/CS6451-Advanced software design/project/Project/hotel-loyalty-microservices/points-service/target/points-service-0.0.1-SNAPSHOT.jar
+[INFO] 
+[INFO] --- spring-boot:4.0.8:repackage (repackage) @ points-service ---
+[INFO] Replacing main artifact /Users/fordring/Desktop/学习课件/CS6451-Advanced software design/project/Project/hotel-loyalty-microservices/points-service/target/points-service-0.0.1-SNAPSHOT.jar with repackaged archive, adding nested dependencies in BOOT-INF/.
+[INFO] The original artifact has been renamed to /Users/fordring/Desktop/学习课件/CS6451-Advanced software design/project/Project/hotel-loyalty-microservices/points-service/target/points-service-0.0.1-SNAPSHOT.jar.original
+[INFO] 
+[INFO] ---------------------< com.hotel:catalog-service >----------------------
+[INFO] Building catalog-service 0.0.1-SNAPSHOT                            [4/5]
+[INFO]   from catalog-service/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.5.0:clean (default-clean) @ catalog-service ---
+[INFO] Deleting /Users/fordring/Desktop/学习课件/CS6451-Advanced software design/project/Project/hotel-loyalty-microservices/catalog-service/target
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ catalog-service ---
+[INFO] Copying 1 resource from src/main/resources to target/classes
+[INFO] Copying 2 resources from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.14.1:compile (default-compile) @ catalog-service ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 35 source files with javac [debug parameters release 21] to target/classes
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ catalog-service ---
+[INFO] skip non existing resourceDirectory /Users/fordring/Desktop/学习课件/CS6451-Advanced software design/project/Project/hotel-loyalty-microservices/catalog-service/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.14.1:testCompile (default-testCompile) @ catalog-service ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 8 source files with javac [debug parameters release 21] to target/test-classes
+[INFO] 
+[INFO] --- surefire:3.5.6:test (default-test) @ catalog-service ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.hotel.loyalty.catalog.security.GuestCatalogApiSecurityTest
+23:29:25.738 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [com.hotel.loyalty.catalog.security.GuestCatalogApiSecurityTest]: GuestCatalogApiSecurityTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+23:29:25.772 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration com.hotel.loyalty.catalog.CatalogServiceApplication for test class com.hotel.loyalty.catalog.security.GuestCatalogApiSecurityTest
+23:29:25.792 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [com.hotel.loyalty.catalog.security.GuestCatalogApiSecurityTest]: GuestCatalogApiSecurityTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+23:29:25.794 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration com.hotel.loyalty.catalog.CatalogServiceApplication for test class com.hotel.loyalty.catalog.security.GuestCatalogApiSecurityTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.0.8)
+
+2026-12-02T23:29:25.895Z  INFO 93121 --- [catalog-service] [           main] c.h.l.c.s.GuestCatalogApiSecurityTest    : Starting GuestCatalogApiSecurityTest using Java 21.0.13 with PID 93121 (started by fordring in /Users/fordring/Desktop/学习课件/CS6451-Advanced software design/project/Project/hotel-loyalty-microservices/catalog-service)
+2026-12-02T23:29:25.895Z  INFO 93121 --- [catalog-service] [           main] c.h.l.c.s.GuestCatalogApiSecurityTest    : No active profile set, falling back to 1 default profile: "default"
+Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
+WARNING: A Java agent has been loaded dynamically (/Users/fordring/.m2/repository/net/bytebuddy/byte-buddy-agent/1.17.8/byte-buddy-agent-1.17.8.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+2026-12-02T23:29:26.617Z  INFO 93121 --- [catalog-service] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-12-02T23:29:26.673Z  INFO 93121 --- [catalog-service] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection conn0: url=jdbc:h2:mem:catalog-guest-api-test user=SA
+2026-12-02T23:29:26.674Z  INFO 93121 --- [catalog-service] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-12-02T23:29:26.972Z  INFO 93121 --- [catalog-service] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-02T23:29:26.972Z  INFO 93121 --- [catalog-service] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-02T23:29:26.973Z  INFO 93121 --- [catalog-service] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-12-02T23:29:27.012Z  INFO 93121 --- [catalog-service] [           main] c.h.l.c.s.GuestCatalogApiSecurityTest    : Started GuestCatalogApiSecurityTest in 1.201 seconds (process running for 1.554)
+2026-12-02T23:29:27.013Z  WARN 93121 --- [catalog-service] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /v3/api-docs endpoint is enabled by default. To disable it in production, set the property 'springdoc.api-docs.enabled=false'
+2026-12-02T23:29:27.013Z  WARN 93121 --- [catalog-service] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /swagger-ui.html endpoint is enabled by default. To disable it in production, set the property 'springdoc.swagger-ui.enabled=false'
+2026-12-02T23:29:27.086Z  WARN 93121 --- [catalog-service] [           main] c.h.l.c.common.GlobalExceptionHandler    : access denied: Not your resource
+2026-12-02T23:29:27.088Z  WARN 93121 --- [catalog-service] [           main] c.h.l.c.common.GlobalExceptionHandler    : access denied: Not your resource
+2026-12-02T23:29:27.097Z  WARN 93121 --- [catalog-service] [           main] c.h.l.c.common.GlobalExceptionHandler    : bad request: product not found: P-404
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.415 s -- in com.hotel.loyalty.catalog.security.GuestCatalogApiSecurityTest
+[INFO] Running com.hotel.loyalty.catalog.security.CatalogSecurityTest
+2026-12-02T23:29:27.104Z  INFO 93121 --- [catalog-service] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.hotel.loyalty.catalog.security.CatalogSecurityTest]: CatalogSecurityTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-02T23:29:27.105Z  INFO 93121 --- [catalog-service] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.hotel.loyalty.catalog.CatalogServiceApplication for test class com.hotel.loyalty.catalog.security.CatalogSecurityTest
+2026-12-02T23:29:27.106Z  INFO 93121 --- [catalog-service] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.hotel.loyalty.catalog.security.CatalogSecurityTest]: CatalogSecurityTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-02T23:29:27.106Z  INFO 93121 --- [catalog-service] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.hotel.loyalty.catalog.CatalogServiceApplication for test class com.hotel.loyalty.catalog.security.CatalogSecurityTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.0.8)
+
+2026-12-02T23:29:27.117Z  INFO 93121 --- [catalog-service] [           main] c.h.l.c.security.CatalogSecurityTest     : Starting CatalogSecurityTest using Java 21.0.13 with PID 93121 (started by fordring in /Users/fordring/Desktop/学习课件/CS6451-Advanced software design/project/Project/hotel-loyalty-microservices/catalog-service)
+2026-12-02T23:29:27.117Z  INFO 93121 --- [catalog-service] [           main] c.h.l.c.security.CatalogSecurityTest     : No active profile set, falling back to 1 default profile: "default"
+2026-12-02T23:29:27.240Z  INFO 93121 --- [catalog-service] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Starting...
+2026-12-02T23:29:27.242Z  INFO 93121 --- [catalog-service] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-2 - Added connection conn10: url=jdbc:h2:mem:catalog-security-test user=SA
+2026-12-02T23:29:27.242Z  INFO 93121 --- [catalog-service] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Start completed.
+2026-12-02T23:29:27.348Z  INFO 93121 --- [catalog-service] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-02T23:29:27.349Z  INFO 93121 --- [catalog-service] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-02T23:29:27.349Z  INFO 93121 --- [catalog-service] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+2026-12-02T23:29:27.358Z  INFO 93121 --- [catalog-service] [           main] c.h.l.c.security.CatalogSecurityTest     : Started CatalogSecurityTest in 0.25 seconds (process running for 1.9)
+2026-12-02T23:29:27.359Z  WARN 93121 --- [catalog-service] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /v3/api-docs endpoint is enabled by default. To disable it in production, set the property 'springdoc.api-docs.enabled=false'
+2026-12-02T23:29:27.359Z  WARN 93121 --- [catalog-service] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /swagger-ui.html endpoint is enabled by default. To disable it in production, set the property 'springdoc.swagger-ui.enabled=false'
+2026-12-02T23:29:27.431Z  INFO 93121 --- [catalog-service] [           main] c.h.l.c.service.impl.StockServiceImpl    : released 1 x P-005 for order O-SEC-1
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.332 s -- in com.hotel.loyalty.catalog.security.CatalogSecurityTest
+[INFO] Running com.hotel.loyalty.catalog.mapper.StockReservationMapperTest
+2026-12-02T23:29:27.439Z  INFO 93121 --- [catalog-service] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.hotel.loyalty.catalog.mapper.StockReservationMapperTest]: StockReservationMapperTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-02T23:29:27.446Z  INFO 93121 --- [catalog-service] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.hotel.loyalty.catalog.CatalogServiceApplication for test class com.hotel.loyalty.catalog.mapper.StockReservationMapperTest
+2026-12-02T23:29:27.447Z  INFO 93121 --- [catalog-service] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.hotel.loyalty.catalog.mapper.StockReservationMapperTest]: StockReservationMapperTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-02T23:29:27.449Z  INFO 93121 --- [catalog-service] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.hotel.loyalty.catalog.CatalogServiceApplication for test class com.hotel.loyalty.catalog.mapper.StockReservationMapperTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.0.8)
+
+2026-12-02T23:29:27.461Z  INFO 93121 --- [catalog-service] [           main] c.h.l.c.m.StockReservationMapperTest     : Starting StockReservationMapperTest using Java 21.0.13 with PID 93121 (started by fordring in /Users/fordring/Desktop/学习课件/CS6451-Advanced software design/project/Project/hotel-loyalty-microservices/catalog-service)
+2026-12-02T23:29:27.461Z  INFO 93121 --- [catalog-service] [           main] c.h.l.c.m.StockReservationMapperTest     : No active profile set, falling back to 1 default profile: "default"
+2026-12-02T23:29:27.496Z  INFO 93121 --- [catalog-service] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-3 - Starting...
+2026-12-02T23:29:27.507Z  INFO 93121 --- [catalog-service] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-3 - Added connection conn16: url=jdbc:h2:mem:catalog-reservation-test user=SA
+2026-12-02T23:29:27.508Z  INFO 93121 --- [catalog-service] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-3 - Start completed.
+2026-12-02T23:29:27.514Z  INFO 93121 --- [catalog-service] [           main] c.h.l.c.m.StockReservationMapperTest     : Started StockReservationMapperTest in 0.063 seconds (process running for 2.055)
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.099 s -- in com.hotel.loyalty.catalog.mapper.StockReservationMapperTest
+[INFO] Running com.hotel.loyalty.catalog.mapper.ProductMapperTest
+2026-12-02T23:29:27.539Z  INFO 93121 --- [catalog-service] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.hotel.loyalty.catalog.mapper.ProductMapperTest]: ProductMapperTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-02T23:29:27.541Z  INFO 93121 --- [catalog-service] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.hotel.loyalty.catalog.CatalogServiceApplication for test class com.hotel.loyalty.catalog.mapper.ProductMapperTest
+2026-12-02T23:29:27.541Z  INFO 93121 --- [catalog-service] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.hotel.loyalty.catalog.mapper.ProductMapperTest]: ProductMapperTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-02T23:29:27.543Z  INFO 93121 --- [catalog-service] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.hotel.loyalty.catalog.CatalogServiceApplication for test class com.hotel.loyalty.catalog.mapper.ProductMapperTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.0.8)
+
+2026-12-02T23:29:27.551Z  INFO 93121 --- [catalog-service] [           main] c.h.l.catalog.mapper.ProductMapperTest   : Starting ProductMapperTest using Java 21.0.13 with PID 93121 (started by fordring in /Users/fordring/Desktop/学习课件/CS6451-Advanced software design/project/Project/hotel-loyalty-microservices/catalog-service)
+2026-12-02T23:29:27.551Z  INFO 93121 --- [catalog-service] [           main] c.h.l.catalog.mapper.ProductMapperTest   : No active profile set, falling back to 1 default profile: "default"
+2026-12-02T23:29:27.579Z  INFO 93121 --- [catalog-service] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-4 - Starting...
+2026-12-02T23:29:27.580Z  INFO 93121 --- [catalog-service] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-4 - Added connection conn19: url=jdbc:h2:mem:catalog-mapper-test user=SA
+2026-12-02T23:29:27.580Z  INFO 93121 --- [catalog-service] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-4 - Start completed.
+2026-12-02T23:29:27.585Z  INFO 93121 --- [catalog-service] [           main] c.h.l.catalog.mapper.ProductMapperTest   : Started ProductMapperTest in 0.041 seconds (process running for 2.127)
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.067 s -- in com.hotel.loyalty.catalog.mapper.ProductMapperTest
+[INFO] Running com.hotel.loyalty.catalog.CatalogServiceApplicationTests
+2026-12-02T23:29:27.607Z  INFO 93121 --- [catalog-service] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.hotel.loyalty.catalog.CatalogServiceApplicationTests]: CatalogServiceApplicationTests does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-02T23:29:27.609Z  INFO 93121 --- [catalog-service] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.hotel.loyalty.catalog.CatalogServiceApplication for test class com.hotel.loyalty.catalog.CatalogServiceApplicationTests
+2026-12-02T23:29:27.609Z  INFO 93121 --- [catalog-service] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.hotel.loyalty.catalog.CatalogServiceApplicationTests]: CatalogServiceApplicationTests does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-02T23:29:27.610Z  INFO 93121 --- [catalog-service] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.hotel.loyalty.catalog.CatalogServiceApplication for test class com.hotel.loyalty.catalog.CatalogServiceApplicationTests
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.0.8)
+
+2026-12-02T23:29:27.616Z  INFO 93121 --- [catalog-service] [           main] c.h.l.c.CatalogServiceApplicationTests   : Starting CatalogServiceApplicationTests using Java 21.0.13 with PID 93121 (started by fordring in /Users/fordring/Desktop/学习课件/CS6451-Advanced software design/project/Project/hotel-loyalty-microservices/catalog-service)
+2026-12-02T23:29:27.617Z  INFO 93121 --- [catalog-service] [           main] c.h.l.c.CatalogServiceApplicationTests   : No active profile set, falling back to 1 default profile: "default"
+2026-12-02T23:29:27.687Z  INFO 93121 --- [catalog-service] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-5 - Starting...
+2026-12-02T23:29:27.688Z  INFO 93121 --- [catalog-service] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-5 - Added connection conn26: url=jdbc:h2:mem:catalog-test user=SA
+2026-12-02T23:29:27.688Z  INFO 93121 --- [catalog-service] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-5 - Start completed.
+2026-12-02T23:29:27.751Z  INFO 93121 --- [catalog-service] [           main] c.h.l.c.CatalogServiceApplicationTests   : Started CatalogServiceApplicationTests in 0.141 seconds (process running for 2.293)
+2026-12-02T23:29:27.752Z  WARN 93121 --- [catalog-service] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /v3/api-docs endpoint is enabled by default. To disable it in production, set the property 'springdoc.api-docs.enabled=false'
+2026-12-02T23:29:27.752Z  WARN 93121 --- [catalog-service] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /swagger-ui.html endpoint is enabled by default. To disable it in production, set the property 'springdoc.swagger-ui.enabled=false'
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.147 s -- in com.hotel.loyalty.catalog.CatalogServiceApplicationTests
+[INFO] Running com.hotel.loyalty.catalog.service.impl.GuestCatalogServiceImplTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.045 s -- in com.hotel.loyalty.catalog.service.impl.GuestCatalogServiceImplTest
+[INFO] Running com.hotel.loyalty.catalog.service.impl.ProductManagementServiceImplTest
+2026-12-02T23:29:27.800Z  INFO 93121 --- [catalog-service] [           main] c.h.l.c.s.i.ProductManagementServiceImpl : product deleted: pid=P-005
+2026-12-02T23:29:27.804Z  INFO 93121 --- [catalog-service] [           main] c.h.l.c.s.i.ProductManagementServiceImpl : product created: pid=P-464ADE01, name=Mug
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.006 s -- in com.hotel.loyalty.catalog.service.impl.ProductManagementServiceImplTest
+[INFO] Running com.hotel.loyalty.catalog.service.impl.StockServiceImplTest
+2026-12-02T23:29:27.823Z  INFO 93121 --- [catalog-service] [           main] c.h.l.c.service.impl.StockServiceImpl    : stock already reserved for order O-1, skipping
+2026-12-02T23:29:27.825Z  INFO 93121 --- [catalog-service] [           main] c.h.l.c.service.impl.StockServiceImpl    : released 1 x P-001 for order O-1
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.021 s -- in com.hotel.loyalty.catalog.service.impl.StockServiceImplTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 39, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- jar:3.4.2:jar (default-jar) @ catalog-service ---
+[INFO] Building jar: /Users/fordring/Desktop/学习课件/CS6451-Advanced software design/project/Project/hotel-loyalty-microservices/catalog-service/target/catalog-service-0.0.1-SNAPSHOT.jar
+[INFO] 
+[INFO] --- spring-boot:4.0.8:repackage (repackage) @ catalog-service ---
+[INFO] Replacing main artifact /Users/fordring/Desktop/学习课件/CS6451-Advanced software design/project/Project/hotel-loyalty-microservices/catalog-service/target/catalog-service-0.0.1-SNAPSHOT.jar with repackaged archive, adding nested dependencies in BOOT-INF/.
+[INFO] The original artifact has been renamed to /Users/fordring/Desktop/学习课件/CS6451-Advanced software design/project/Project/hotel-loyalty-microservices/catalog-service/target/catalog-service-0.0.1-SNAPSHOT.jar.original
+[INFO] 
+[INFO] --------------------< com.hotel:redemption-service >--------------------
+[INFO] Building redemption-service 0.0.1-SNAPSHOT                         [5/5]
+[INFO]   from redemption-service/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.5.0:clean (default-clean) @ redemption-service ---
+[INFO] Deleting /Users/fordring/Desktop/学习课件/CS6451-Advanced software design/project/Project/hotel-loyalty-microservices/redemption-service/target
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ redemption-service ---
+[INFO] Copying 1 resource from src/main/resources to target/classes
+[INFO] Copying 2 resources from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.14.1:compile (default-compile) @ redemption-service ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 53 source files with javac [debug parameters release 21] to target/classes
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ redemption-service ---
+[INFO] skip non existing resourceDirectory /Users/fordring/Desktop/学习课件/CS6451-Advanced software design/project/Project/hotel-loyalty-microservices/redemption-service/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.14.1:testCompile (default-testCompile) @ redemption-service ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 13 source files with javac [debug parameters release 21] to target/test-classes
+[INFO] 
+[INFO] --- surefire:3.5.6:test (default-test) @ redemption-service ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.hotel.loyalty.redemption.order.OrderContextTest
+[INFO] Tests run: 18, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.035 s -- in com.hotel.loyalty.redemption.order.OrderContextTest
+[INFO] Running com.hotel.loyalty.redemption.RedemptionServiceApplicationTests
+23:29:28.756 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [com.hotel.loyalty.redemption.RedemptionServiceApplicationTests]: RedemptionServiceApplicationTests does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+23:29:28.784 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration com.hotel.loyalty.redemption.RedemptionServiceApplication for test class com.hotel.loyalty.redemption.RedemptionServiceApplicationTests
+23:29:28.804 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [com.hotel.loyalty.redemption.RedemptionServiceApplicationTests]: RedemptionServiceApplicationTests does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+23:29:28.805 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration com.hotel.loyalty.redemption.RedemptionServiceApplication for test class com.hotel.loyalty.redemption.RedemptionServiceApplicationTests
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.0.8)
+
+2026-12-02T23:29:28.901Z  INFO 93128 --- [redemption-service] [           main] .h.l.r.RedemptionServiceApplicationTests : Starting RedemptionServiceApplicationTests using Java 21.0.13 with PID 93128 (started by fordring in /Users/fordring/Desktop/学习课件/CS6451-Advanced software design/project/Project/hotel-loyalty-microservices/redemption-service)
+2026-12-02T23:29:28.901Z  INFO 93128 --- [redemption-service] [           main] .h.l.r.RedemptionServiceApplicationTests : No active profile set, falling back to 1 default profile: "default"
+2026-12-02T23:29:29.269Z  INFO 93128 --- [redemption-service] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-12-02T23:29:29.319Z  INFO 93128 --- [redemption-service] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection conn0: url=jdbc:h2:mem:redemption-test user=SA
+2026-12-02T23:29:29.320Z  INFO 93128 --- [redemption-service] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-12-02T23:29:29.622Z  INFO 93128 --- [redemption-service] [           main] .h.l.r.RedemptionServiceApplicationTests : Started RedemptionServiceApplicationTests in 0.804 seconds (process running for 1.169)
+2026-12-02T23:29:29.623Z  WARN 93128 --- [redemption-service] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /v3/api-docs endpoint is enabled by default. To disable it in production, set the property 'springdoc.api-docs.enabled=false'
+2026-12-02T23:29:29.623Z  WARN 93128 --- [redemption-service] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /swagger-ui.html endpoint is enabled by default. To disable it in production, set the property 'springdoc.swagger-ui.enabled=false'
+Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+WARNING: A Java agent has been loaded dynamically (/Users/fordring/.m2/repository/net/bytebuddy/byte-buddy-agent/1.17.8/byte-buddy-agent-1.17.8.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.206 s -- in com.hotel.loyalty.redemption.RedemptionServiceApplicationTests
+[INFO] Running com.hotel.loyalty.redemption.security.RedemptionSecurityTest
+2026-12-02T23:29:29.923Z  INFO 93128 --- [redemption-service] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.hotel.loyalty.redemption.security.RedemptionSecurityTest]: RedemptionSecurityTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-02T23:29:29.930Z  INFO 93128 --- [redemption-service] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.hotel.loyalty.redemption.RedemptionServiceApplication for test class com.hotel.loyalty.redemption.security.RedemptionSecurityTest
+2026-12-02T23:29:29.931Z  INFO 93128 --- [redemption-service] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.hotel.loyalty.redemption.security.RedemptionSecurityTest]: RedemptionSecurityTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-02T23:29:29.931Z  INFO 93128 --- [redemption-service] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.hotel.loyalty.redemption.RedemptionServiceApplication for test class com.hotel.loyalty.redemption.security.RedemptionSecurityTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.0.8)
+
+2026-12-02T23:29:29.942Z  INFO 93128 --- [redemption-service] [           main] c.h.l.r.security.RedemptionSecurityTest  : Starting RedemptionSecurityTest using Java 21.0.13 with PID 93128 (started by fordring in /Users/fordring/Desktop/学习课件/CS6451-Advanced software design/project/Project/hotel-loyalty-microservices/redemption-service)
+2026-12-02T23:29:29.942Z  INFO 93128 --- [redemption-service] [           main] c.h.l.r.security.RedemptionSecurityTest  : No active profile set, falling back to 1 default profile: "default"
+2026-12-02T23:29:30.127Z  INFO 93128 --- [redemption-service] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Starting...
+2026-12-02T23:29:30.129Z  INFO 93128 --- [redemption-service] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-2 - Added connection conn10: url=jdbc:h2:mem:redemption-security-test user=SA
+2026-12-02T23:29:30.129Z  INFO 93128 --- [redemption-service] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Start completed.
+2026-12-02T23:29:30.263Z  INFO 93128 --- [redemption-service] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-02T23:29:30.264Z  INFO 93128 --- [redemption-service] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-02T23:29:30.265Z  INFO 93128 --- [redemption-service] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+2026-12-02T23:29:30.275Z  INFO 93128 --- [redemption-service] [           main] c.h.l.r.security.RedemptionSecurityTest  : Started RedemptionSecurityTest in 0.342 seconds (process running for 1.823)
+2026-12-02T23:29:30.276Z  WARN 93128 --- [redemption-service] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /v3/api-docs endpoint is enabled by default. To disable it in production, set the property 'springdoc.api-docs.enabled=false'
+2026-12-02T23:29:30.276Z  WARN 93128 --- [redemption-service] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /swagger-ui.html endpoint is enabled by default. To disable it in production, set the property 'springdoc.swagger-ui.enabled=false'
+2026-12-02T23:29:30.374Z  WARN 93128 --- [redemption-service] [           main] c.h.l.r.common.GlobalExceptionHandler    : no such endpoint: api/guest/guest/account
+2026-12-02T23:29:30.376Z  WARN 93128 --- [redemption-service] [           main] c.h.l.r.common.GlobalExceptionHandler    : no such endpoint: api/guest/guest/points-mall
+2026-12-02T23:29:30.378Z  WARN 93128 --- [redemption-service] [           main] c.h.l.r.common.GlobalExceptionHandler    : no such endpoint: api/guest/guest/confirm-payment/P-001
+2026-12-02T23:29:30.382Z  WARN 93128 --- [redemption-service] [           main] c.h.l.r.common.GlobalExceptionHandler    : access denied: Not your resource
+2026-12-02T23:29:30.402Z  WARN 93128 --- [redemption-service] [           main] c.h.l.r.common.GlobalExceptionHandler    : access denied: Not your resource
+2026-12-02T23:29:30.431Z  WARN 93128 --- [redemption-service] [           main] c.h.l.r.common.GlobalExceptionHandler    : validation failed: pointsUsed: must not be null
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.517 s -- in com.hotel.loyalty.redemption.security.RedemptionSecurityTest
+[INFO] Running com.hotel.loyalty.redemption.payment.PointsPlusVoucherStrategyTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.004 s -- in com.hotel.loyalty.redemption.payment.PointsPlusVoucherStrategyTest
+[INFO] Running com.hotel.loyalty.redemption.payment.PointsOnlyStrategyTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.002 s -- in com.hotel.loyalty.redemption.payment.PointsOnlyStrategyTest
+[INFO] Running com.hotel.loyalty.redemption.payment.PaymentStrategyFactoryTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.001 s -- in com.hotel.loyalty.redemption.payment.PaymentStrategyFactoryTest
+[INFO] Running com.hotel.loyalty.redemption.payment.PointsPlusCashStrategyTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.002 s -- in com.hotel.loyalty.redemption.payment.PointsPlusCashStrategyTest
+[INFO] Running com.hotel.loyalty.redemption.mapper.OrderMapperTest
+2026-12-02T23:29:30.454Z  INFO 93128 --- [redemption-service] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.hotel.loyalty.redemption.mapper.OrderMapperTest]: OrderMapperTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-02T23:29:30.463Z  INFO 93128 --- [redemption-service] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.hotel.loyalty.redemption.RedemptionServiceApplication for test class com.hotel.loyalty.redemption.mapper.OrderMapperTest
+2026-12-02T23:29:30.463Z  INFO 93128 --- [redemption-service] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.hotel.loyalty.redemption.mapper.OrderMapperTest]: OrderMapperTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-02T23:29:30.465Z  INFO 93128 --- [redemption-service] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.hotel.loyalty.redemption.RedemptionServiceApplication for test class com.hotel.loyalty.redemption.mapper.OrderMapperTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.0.8)
+
+2026-12-02T23:29:30.480Z  INFO 93128 --- [redemption-service] [           main] c.h.l.redemption.mapper.OrderMapperTest  : Starting OrderMapperTest using Java 21.0.13 with PID 93128 (started by fordring in /Users/fordring/Desktop/学习课件/CS6451-Advanced software design/project/Project/hotel-loyalty-microservices/redemption-service)
+2026-12-02T23:29:30.480Z  INFO 93128 --- [redemption-service] [           main] c.h.l.redemption.mapper.OrderMapperTest  : No active profile set, falling back to 1 default profile: "default"
+2026-12-02T23:29:30.527Z  INFO 93128 --- [redemption-service] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-3 - Starting...
+2026-12-02T23:29:30.529Z  INFO 93128 --- [redemption-service] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-3 - Added connection conn20: url=jdbc:h2:mem:redemption-mapper-test user=SA
+2026-12-02T23:29:30.529Z  INFO 93128 --- [redemption-service] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-3 - Start completed.
+2026-12-02T23:29:30.534Z  INFO 93128 --- [redemption-service] [           main] c.h.l.redemption.mapper.OrderMapperTest  : Started OrderMapperTest in 0.066 seconds (process running for 2.082)
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.104 s -- in com.hotel.loyalty.redemption.mapper.OrderMapperTest
+[INFO] Running com.hotel.loyalty.redemption.saga.RedemptionSagaValidationTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.118 s -- in com.hotel.loyalty.redemption.saga.RedemptionSagaValidationTest
+[INFO] Running com.hotel.loyalty.redemption.saga.RedemptionSagaTest
+2026-12-02T23:29:30.679Z  WARN 93128 --- [redemption-service] [           main] c.h.l.redemption.saga.RedemptionSaga     : redemption saga failed for order O-1: insufficient points — compensating
+2026-12-02T23:29:30.683Z  WARN 93128 --- [redemption-service] [           main] c.h.l.redemption.saga.RedemptionSaga     : redemption saga failed for order O-1: boom — compensating
+2026-12-02T23:29:30.683Z ERROR 93128 --- [redemption-service] [           main] c.h.l.redemption.saga.RedemptionSaga     : COMPENSATION FAILED (refund points) for order O-1 — needs manual follow-up: points-service down
+2026-12-02T23:29:30.684Z  INFO 93128 --- [redemption-service] [           main] c.h.l.redemption.saga.RedemptionSaga     : redemption saga completed: order=O-1, uid=guest, pid=P-001
+2026-12-02T23:29:30.688Z  WARN 93128 --- [redemption-service] [           main] c.h.l.redemption.saga.RedemptionSaga     : redemption saga failed for order O-1: product is out of stock — compensating
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.013 s -- in com.hotel.loyalty.redemption.saga.RedemptionSagaTest
+[INFO] Running com.hotel.loyalty.redemption.common.DateTimeDisplayFormatterTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.001 s -- in com.hotel.loyalty.redemption.common.DateTimeDisplayFormatterTest
+[INFO] Running com.hotel.loyalty.redemption.service.impl.GuestPointsServiceImplTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.040 s -- in com.hotel.loyalty.redemption.service.impl.GuestPointsServiceImplTest
+[INFO] Running com.hotel.loyalty.redemption.client.ServiceTokenTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.027 s -- in com.hotel.loyalty.redemption.client.ServiceTokenTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 69, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- jar:3.4.2:jar (default-jar) @ redemption-service ---
+[INFO] Building jar: /Users/fordring/Desktop/学习课件/CS6451-Advanced software design/project/Project/hotel-loyalty-microservices/redemption-service/target/redemption-service-0.0.1-SNAPSHOT.jar
+[INFO] 
+[INFO] --- spring-boot:4.0.8:repackage (repackage) @ redemption-service ---
+[INFO] Replacing main artifact /Users/fordring/Desktop/学习课件/CS6451-Advanced software design/project/Project/hotel-loyalty-microservices/redemption-service/target/redemption-service-0.0.1-SNAPSHOT.jar with repackaged archive, adding nested dependencies in BOOT-INF/.
+[INFO] The original artifact has been renamed to /Users/fordring/Desktop/学习课件/CS6451-Advanced software design/project/Project/hotel-loyalty-microservices/redemption-service/target/redemption-service-0.0.1-SNAPSHOT.jar.original
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Summary for hotel-loyalty-microservices 0.0.1-SNAPSHOT:
+[INFO] 
+[INFO] hotel-loyalty-microservices ........................ SUCCESS [  0.052 s]
+[INFO] identity-service ................................... SUCCESS [  4.754 s]
+[INFO] points-service ..................................... SUCCESS [  7.370 s]
+[INFO] catalog-service .................................... SUCCESS [  2.941 s]
+[INFO] redemption-service ................................. SUCCESS [  2.878 s]
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  18.175 s
+[INFO] Finished at: 2026-12-02T23:29:30Z
+[INFO] ------------------------------------------------------------------------

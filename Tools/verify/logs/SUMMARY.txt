@@ -1,0 +1,31 @@
+== Verification run Wed Dec  2 23:28:56 GMT 2026
+java: openjdk version "21.0.13" 2026-10-20   python3: Python 3.14.4
+
+== 1. Monolith tests (log: logs/1-monolith-tests.log)
+exit code: 0
+[INFO] Tests run: 103, Failures: 0, Errors: 0, Skipped: 0
+
+== 2. Microservices tests (log: logs/2-microservices-tests.log)
+exit code: 0
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.027 s -- in com.hotel.loyalty.redemption.client.ServiceTokenTest
+[INFO] Tests run: 69, Failures: 0, Errors: 0, Skipped: 0
+[INFO] hotel-loyalty-microservices ........................ SUCCESS [  0.052 s]
+[INFO] identity-service ................................... SUCCESS [  4.754 s]
+[INFO] points-service ..................................... SUCCESS [  7.370 s]
+[INFO] catalog-service .................................... SUCCESS [  2.941 s]
+[INFO] redemption-service ................................. SUCCESS [  2.878 s]
+[INFO] BUILD SUCCESS
+
+== 3. Starting the monolith on :8080 and the microservices on :8081-8084
+microservices start exit code: 0
+monolith http://localhost:8080/login -> HTTP 200
+service :8081 -> HTTP 200
+service :8082 -> HTTP 200
+service :8083 -> HTTP 200
+service :8084 -> HTTP 200
+
+== 4. Parity check (log: logs/3-parity.log)
+exit code: 0
+72/72 steps behave the same, 0 differ
+
+== Finished Wed Dec  2 23:29:42 GMT 2026. All services stopped.

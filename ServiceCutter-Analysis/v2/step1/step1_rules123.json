@@ -1,0 +1,352 @@
+[
+ {
+  "scenario": "A",
+  "algorithm": "Girvan-Newman k=3",
+  "runs": 1,
+  "rule1_pass_runs": 1,
+  "rule2_pass_runs": 0,
+  "distinct_results": 1,
+  "modal_count": 1,
+  "modal_services": 3,
+  "modal_max_fields": 29,
+  "modal_rule1": true,
+  "modal_rule1_reasons": [],
+  "modal_rule2": false,
+  "rule3": true,
+  "verdict": "fail",
+  "eliminated_by": "rule 2",
+  "modal_partition": [
+   "User + Order + Product + PointsTransaction + PaymentMethod[pmid]",
+   "PointsRule",
+   "PaymentMethod[name,description]"
+  ],
+  "modal_part_string": "AAAAAAAAAAAAAAAACCAAAAAAAAAAAAABBBBBBBB"
+ },
+ {
+  "scenario": "A",
+  "algorithm": "Girvan-Newman k=4",
+  "runs": 1,
+  "rule1_pass_runs": 1,
+  "rule2_pass_runs": 0,
+  "distinct_results": 1,
+  "modal_count": 1,
+  "modal_services": 4,
+  "modal_max_fields": 26,
+  "modal_rule1": true,
+  "modal_rule1_reasons": [],
+  "modal_rule2": false,
+  "rule3": true,
+  "verdict": "fail",
+  "eliminated_by": "rule 2",
+  "modal_partition": [
+   "Order + Product + User[uid,name,register_time,level,current_point] + PointsTransaction + PaymentMethod[pmid]",
+   "User[password,status,role]",
+   "PointsRule",
+   "PaymentMethod[name,description]"
+  ],
+  "modal_part_string": "AABBBAAAAAAAAAAADDAAAAAAAAAAAAACCCCCCCC"
+ },
+ {
+  "scenario": "A",
+  "algorithm": "Girvan-Newman k=5",
+  "runs": 1,
+  "rule1_pass_runs": 1,
+  "rule2_pass_runs": 0,
+  "distinct_results": 1,
+  "modal_count": 1,
+  "modal_services": 5,
+  "modal_max_fields": 23,
+  "modal_rule1": true,
+  "modal_rule1_reasons": [],
+  "modal_rule2": false,
+  "rule3": true,
+  "verdict": "fail",
+  "eliminated_by": "rule 2",
+  "modal_partition": [
+   "Order + User[uid,name,register_time,level,current_point] + PointsTransaction + Product[pid,total_points_required,min_points_required,remaining_stock] + PaymentMethod[pmid]",
+   "User[password,status,role]",
+   "PointsRule",
+   "PaymentMethod[name,description]",
+   "Product[name,image_url,total_stock]"
+  ],
+  "modal_part_string": "AABBBAAAAEEAAEAADDAAAAAAAAAAAAACCCCCCCC"
+ },
+ {
+  "scenario": "A",
+  "algorithm": "Girvan-Newman k=6",
+  "runs": 1,
+  "rule1_pass_runs": 1,
+  "rule2_pass_runs": 0,
+  "distinct_results": 1,
+  "modal_count": 1,
+  "modal_services": 6,
+  "modal_max_fields": 20,
+  "modal_rule1": true,
+  "modal_rule1_reasons": [],
+  "modal_rule2": false,
+  "rule3": true,
+  "verdict": "fail",
+  "eliminated_by": "rule 2",
+  "modal_partition": [
+   "Order + PointsTransaction + Product[pid,total_points_required,min_points_required,remaining_stock] + User[uid,current_point] + PaymentMethod[pmid]",
+   "User[name,register_time,level]",
+   "User[password,status,role]",
+   "PointsRule",
+   "PaymentMethod[name,description]",
+   "Product[name,image_url,total_stock]"
+  ],
+  "modal_part_string": "ABCCCBBAAFFAAFAAEEAAAAAAAAAAAAADDDDDDDD"
+ },
+ {
+  "scenario": "A",
+  "algorithm": "Leung",
+  "runs": 10,
+  "rule1_pass_runs": 7,
+  "rule2_pass_runs": 2,
+  "distinct_results": 7,
+  "modal_count": 3,
+  "modal_services": 2,
+  "modal_max_fields": 31,
+  "modal_rule1": true,
+  "modal_rule1_reasons": [],
+  "modal_rule2": false,
+  "rule3": false,
+  "verdict": "fail",
+  "eliminated_by": "rule 2",
+  "modal_partition": [
+   "User + Order + Product + PointsTransaction + PaymentMethod",
+   "PointsRule"
+  ],
+  "modal_part_string": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABBBBBBBB"
+ },
+ {
+  "scenario": "A",
+  "algorithm": "Chinese Whispers",
+  "runs": 10,
+  "rule1_pass_runs": 10,
+  "rule2_pass_runs": 5,
+  "distinct_results": 4,
+  "modal_count": 5,
+  "modal_services": 5,
+  "modal_max_fields": 15,
+  "modal_rule1": true,
+  "modal_rule1_reasons": [],
+  "modal_rule2": true,
+  "rule3": false,
+  "verdict": "fail",
+  "eliminated_by": "rule 3",
+  "modal_partition": [
+   "Order + PointsTransaction + User[current_point] + Product[remaining_stock]",
+   "PointsRule",
+   "PaymentMethod",
+   "Product[pid,name,image_url,total_points_required,min_points_required,total_stock]",
+   "User[uid,name,password,status,role,register_time,level]"
+  ],
+  "modal_part_string": "EEEEEEEADDDDDDACCCAAAAAAAAAAAAABBBBBBBB"
+ },
+ {
+  "scenario": "A",
+  "algorithm": "Markov (MCL)",
+  "runs": 10,
+  "rule1_pass_runs": 0,
+  "rule2_pass_runs": 0,
+  "distinct_results": 1,
+  "modal_count": 10,
+  "modal_services": 4,
+  "modal_max_fields": 20,
+  "modal_rule1": false,
+  "modal_rule1_reasons": [
+   "aggregate RedeemTransaction split over 2 services"
+  ],
+  "modal_rule2": false,
+  "rule3": true,
+  "verdict": "fail",
+  "eliminated_by": "rule 1",
+  "modal_partition": [
+   "Order + Product + PointsTransaction",
+   "User",
+   "PointsRule",
+   "PaymentMethod"
+  ],
+  "modal_part_string": "BBBBBBBBAAAAAAADDDAAAAAAAAAAAAACCCCCCCC"
+ },
+ {
+  "scenario": "B",
+  "algorithm": "Girvan-Newman k=3",
+  "runs": 1,
+  "rule1_pass_runs": 0,
+  "rule2_pass_runs": 0,
+  "distinct_results": 1,
+  "modal_count": 1,
+  "modal_services": 3,
+  "modal_max_fields": 29,
+  "modal_rule1": false,
+  "modal_rule1_reasons": [
+   "zones credentialsZone+pointsZone share a service (User.password, User.role, User.status with User.current_point, User.level)"
+  ],
+  "modal_rule2": false,
+  "rule3": true,
+  "verdict": "fail",
+  "eliminated_by": "rule 1",
+  "modal_partition": [
+   "User + Order + Product + PointsTransaction + PaymentMethod[pmid]",
+   "PointsRule",
+   "PaymentMethod[name,description]"
+  ],
+  "modal_part_string": "AAAAAAAAAAAAAAAACCAAAAAAAAAAAAABBBBBBBB"
+ },
+ {
+  "scenario": "B",
+  "algorithm": "Girvan-Newman k=4",
+  "runs": 1,
+  "rule1_pass_runs": 1,
+  "rule2_pass_runs": 0,
+  "distinct_results": 1,
+  "modal_count": 1,
+  "modal_services": 4,
+  "modal_max_fields": 26,
+  "modal_rule1": true,
+  "modal_rule1_reasons": [],
+  "modal_rule2": false,
+  "rule3": true,
+  "verdict": "fail",
+  "eliminated_by": "rule 2",
+  "modal_partition": [
+   "Order + Product + User[uid,name,register_time,level,current_point] + PointsTransaction + PaymentMethod[pmid]",
+   "User[password,status,role]",
+   "PointsRule",
+   "PaymentMethod[name,description]"
+  ],
+  "modal_part_string": "AABBBAAAAAAAAAAADDAAAAAAAAAAAAACCCCCCCC"
+ },
+ {
+  "scenario": "B",
+  "algorithm": "Girvan-Newman k=5",
+  "runs": 1,
+  "rule1_pass_runs": 1,
+  "rule2_pass_runs": 0,
+  "distinct_results": 1,
+  "modal_count": 1,
+  "modal_services": 5,
+  "modal_max_fields": 23,
+  "modal_rule1": true,
+  "modal_rule1_reasons": [],
+  "modal_rule2": false,
+  "rule3": true,
+  "verdict": "fail",
+  "eliminated_by": "rule 2",
+  "modal_partition": [
+   "Order + User[uid,name,register_time,level,current_point] + PointsTransaction + Product[pid,total_points_required,min_points_required,remaining_stock] + PaymentMethod[pmid]",
+   "User[password,status,role]",
+   "PointsRule",
+   "PaymentMethod[name,description]",
+   "Product[name,image_url,total_stock]"
+  ],
+  "modal_part_string": "AABBBAAAAEEAAEAADDAAAAAAAAAAAAACCCCCCCC"
+ },
+ {
+  "scenario": "B",
+  "algorithm": "Girvan-Newman k=6",
+  "runs": 1,
+  "rule1_pass_runs": 1,
+  "rule2_pass_runs": 0,
+  "distinct_results": 1,
+  "modal_count": 1,
+  "modal_services": 5,
+  "modal_max_fields": 23,
+  "modal_rule1": true,
+  "modal_rule1_reasons": [],
+  "modal_rule2": false,
+  "rule3": true,
+  "verdict": "fail",
+  "eliminated_by": "rule 2",
+  "modal_partition": [
+   "Order + User[uid,name,register_time,level,current_point] + PointsTransaction + Product[pid,total_points_required,min_points_required,remaining_stock] + PaymentMethod[pmid]",
+   "User[password,status,role]",
+   "PointsRule",
+   "PaymentMethod[name,description]",
+   "Product[name,image_url,total_stock]"
+  ],
+  "modal_part_string": "AABBBAAAAEEAAEAADDAAAAAAAAAAAAACCCCCCCC"
+ },
+ {
+  "scenario": "B",
+  "algorithm": "Leung",
+  "runs": 10,
+  "rule1_pass_runs": 3,
+  "rule2_pass_runs": 0,
+  "distinct_results": 5,
+  "modal_count": 3,
+  "modal_services": 2,
+  "modal_max_fields": 31,
+  "modal_rule1": false,
+  "modal_rule1_reasons": [
+   "zones credentialsZone+pointsZone share a service (User.password, User.role, User.status with User.current_point, User.level)"
+  ],
+  "modal_rule2": false,
+  "rule3": false,
+  "verdict": "fail",
+  "eliminated_by": "rule 1",
+  "modal_partition": [
+   "User + Order + Product + PointsTransaction + PaymentMethod",
+   "PointsRule"
+  ],
+  "modal_part_string": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABBBBBBBB"
+ },
+ {
+  "scenario": "B",
+  "algorithm": "Chinese Whispers",
+  "runs": 10,
+  "rule1_pass_runs": 0,
+  "rule2_pass_runs": 10,
+  "distinct_results": 2,
+  "modal_count": 8,
+  "modal_services": 6,
+  "modal_max_fields": 8,
+  "modal_rule1": false,
+  "modal_rule1_reasons": [
+   "zones credentialsZone+pointsZone share a service (User.password, User.role, User.status with User.level)"
+  ],
+  "modal_rule2": true,
+  "rule3": true,
+  "verdict": "fail",
+  "eliminated_by": "rule 1",
+  "modal_partition": [
+   "Order",
+   "PointsRule",
+   "PointsTransaction + User[current_point]",
+   "PaymentMethod",
+   "User[uid,name,password,status,role,register_time,level]",
+   "Product"
+  ],
+  "modal_part_string": "EEEEEEECFFFFFFFDDDAAAAAAAACCCCCBBBBBBBB"
+ },
+ {
+  "scenario": "B",
+  "algorithm": "Markov (MCL)",
+  "runs": 10,
+  "rule1_pass_runs": 0,
+  "rule2_pass_runs": 10,
+  "distinct_results": 1,
+  "modal_count": 10,
+  "modal_services": 5,
+  "modal_max_fields": 13,
+  "modal_rule1": false,
+  "modal_rule1_reasons": [
+   "aggregate BalanceAndLedger split over 2 services",
+   "zones credentialsZone+pointsZone share a service (User.password, User.role, User.status with User.current_point, User.level)"
+  ],
+  "modal_rule2": true,
+  "rule3": true,
+  "verdict": "fail",
+  "eliminated_by": "rule 1",
+  "modal_partition": [
+   "User",
+   "Product",
+   "PointsRule",
+   "Order + PointsTransaction",
+   "PaymentMethod"
+  ],
+  "modal_part_string": "AAAAAAAABBBBBBBEEEDDDDDDDDDDDDDCCCCCCCC"
+ }
+]

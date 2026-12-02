@@ -1,4 +1,4 @@
-package com.hotel.loyalty.redemption.vo;
+package com.hotel.loyalty.catalog.vo;
 
 import lombok.Data;
 
@@ -7,8 +7,7 @@ import java.util.List;
 /**
  * Confirm-payment page payload (GUI: product + payment info + method radios).
  *
- * @author wukewei
- * @since 1.0
+ * @since 2.1
  */
 @Data
 public class ConfirmPaymentVO {
@@ -28,9 +27,9 @@ public class ConfirmPaymentVO {
     /** Minimum points (GUI: "Min Points Required: 400 pts"). */
     private Integer minPointsRequired;
 
-    /** Guest's available balance (GUI: "Available Balance: 2,450 pts"). */
+    /** Guest's available balance, from points-service. */
     private Integer availableBalance;
 
-    /** All selectable payment methods (GUI: Type 1/2/3 radios). */
+    /** Selectable payment methods, from redemption-service. */
     private List<PaymentMethodVO> paymentMethods;
 }

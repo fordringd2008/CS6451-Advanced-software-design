@@ -1,0 +1,279 @@
+{
+ "rule1b": [
+  {
+   "algorithm": "Girvan-Newman k=3",
+   "fields_to_move": 2,
+   "moves": [
+    [
+     [
+      "User.current_point",
+      "User.level"
+     ],
+     "pointsZone"
+    ]
+   ],
+   "eligible": false
+  },
+  {
+   "algorithm": "Leung",
+   "fields_to_move": 2,
+   "moves": [
+    [
+     [
+      "User.current_point",
+      "User.level"
+     ],
+     "pointsZone"
+    ]
+   ],
+   "eligible": false
+  },
+  {
+   "algorithm": "Chinese Whispers",
+   "fields_to_move": 1,
+   "moves": [
+    [
+     [
+      "User.level"
+     ],
+     "pointsZone"
+    ]
+   ],
+   "eligible": true,
+   "moved": "User.level",
+   "from_service": "User[uid,name,password,status,role,register_time,level]",
+   "to_service": "PointsTransaction + User[current_point,level]",
+   "after_rule1": true,
+   "after_rule2": true,
+   "after_max": 8,
+   "rule3_modal_count": 8
+  },
+  {
+   "algorithm": "Markov (MCL)",
+   "fields_to_move": 3,
+   "moves": [
+    [
+     [
+      "User.current_point",
+      "User.level"
+     ],
+     "pointsZone"
+    ],
+    [
+     [
+      "User.current_point"
+     ],
+     "BalanceAndLedger"
+    ]
+   ],
+   "eligible": false
+  }
+ ],
+ "base": {
+  "Order": [
+   "Order.oid",
+   "Order.uid",
+   "Order.pid",
+   "Order.pmid",
+   "Order.points_used",
+   "Order.cash_used",
+   "Order.voucher_used",
+   "Order.status"
+  ],
+  "PointsRule": [
+   "PointsRule.prid",
+   "PointsRule.name",
+   "PointsRule.type",
+   "PointsRule.threshold",
+   "PointsRule.points_ratio",
+   "PointsRule.start_time",
+   "PointsRule.end_time",
+   "PointsRule.description"
+  ],
+  "Balance": [
+   "User.level",
+   "User.current_point",
+   "PointsTransaction.ptid",
+   "PointsTransaction.uid",
+   "PointsTransaction.related_order_id",
+   "PointsTransaction.points_change",
+   "PointsTransaction.type"
+  ],
+  "PaymentMethod": [
+   "PaymentMethod.pmid",
+   "PaymentMethod.name",
+   "PaymentMethod.description"
+  ],
+  "Account": [
+   "User.uid",
+   "User.name",
+   "User.password",
+   "User.status",
+   "User.role",
+   "User.register_time"
+  ],
+  "Product": [
+   "Product.pid",
+   "Product.name",
+   "Product.image_url",
+   "Product.total_points_required",
+   "Product.min_points_required",
+   "Product.total_stock",
+   "Product.remaining_stock"
+  ]
+ },
+ "rule4a": [
+  {
+   "step": "merge",
+   "service": "PaymentMethod",
+   "status": {
+    "Order": {
+     "writers": [
+      "UC3c Redeem"
+     ],
+     "protected": true
+    },
+    "PointsRule": {
+     "writers": [
+      "UC4 ManagePointsRules"
+     ],
+     "protected": false
+    },
+    "Balance": {
+     "writers": [
+      "UC3c Redeem",
+      "UC5 AddPointsManually"
+     ],
+     "protected": true
+    },
+    "PaymentMethod": {
+     "writers": [],
+     "protected": false
+    },
+    "Account": {
+     "writers": [],
+     "protected": true
+    },
+    "Product": {
+     "writers": [
+      "UC3c Redeem",
+      "UC6 ManageProducts"
+     ],
+     "protected": false
+    }
+   },
+   "affinity": {
+    "Order": {
+     "tool_relation_score": 102.86,
+     "coaccess": 9
+    },
+    "PointsRule": {
+     "tool_relation_score": 0.0,
+     "coaccess": 0
+    },
+    "Balance": {
+     "tool_relation_score": 38.57,
+     "coaccess": 8
+    },
+    "Account": {
+     "tool_relation_score": 12.86,
+     "coaccess": 3
+    },
+    "Product": {
+     "tool_relation_score": 64.29,
+     "coaccess": 14
+    }
+   },
+   "target_by_tool_score": "Order",
+   "target_by_coaccess": "Product",
+   "merged_into": "Order"
+  },
+  {
+   "step": "stop",
+   "status": {
+    "PointsRule": {
+     "writers": [
+      "UC4 ManagePointsRules"
+     ],
+     "protected": false
+    },
+    "Balance": {
+     "writers": [
+      "UC3c Redeem",
+      "UC5 AddPointsManually"
+     ],
+     "protected": true
+    },
+    "Account": {
+     "writers": [],
+     "protected": true
+    },
+    "Product": {
+     "writers": [
+      "UC3c Redeem",
+      "UC6 ManageProducts"
+     ],
+     "protected": false
+    },
+    "Order+PaymentMethod": {
+     "writers": [
+      "UC3c Redeem"
+     ],
+     "protected": true
+    }
+   }
+  }
+ ],
+ "base_algorithm": "Chinese Whispers + rule 1b",
+ "MECH": {
+  "PointsRule": [
+   "PointsRule.prid",
+   "PointsRule.name",
+   "PointsRule.type",
+   "PointsRule.threshold",
+   "PointsRule.points_ratio",
+   "PointsRule.start_time",
+   "PointsRule.end_time",
+   "PointsRule.description"
+  ],
+  "Balance": [
+   "User.level",
+   "User.current_point",
+   "PointsTransaction.ptid",
+   "PointsTransaction.uid",
+   "PointsTransaction.related_order_id",
+   "PointsTransaction.points_change",
+   "PointsTransaction.type"
+  ],
+  "Account": [
+   "User.uid",
+   "User.name",
+   "User.password",
+   "User.status",
+   "User.role",
+   "User.register_time"
+  ],
+  "Product": [
+   "Product.pid",
+   "Product.name",
+   "Product.image_url",
+   "Product.total_points_required",
+   "Product.min_points_required",
+   "Product.total_stock",
+   "Product.remaining_stock"
+  ],
+  "Order+PaymentMethod": [
+   "PaymentMethod.pmid",
+   "PaymentMethod.name",
+   "PaymentMethod.description",
+   "Order.oid",
+   "Order.uid",
+   "Order.pid",
+   "Order.pmid",
+   "Order.points_used",
+   "Order.cash_used",
+   "Order.voucher_used",
+   "Order.status"
+  ]
+ }
+}

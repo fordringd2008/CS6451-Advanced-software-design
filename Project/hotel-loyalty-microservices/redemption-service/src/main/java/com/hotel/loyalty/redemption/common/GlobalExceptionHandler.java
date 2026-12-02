@@ -9,6 +9,7 @@ import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
+import org.springframework.web.servlet.resource.NoResourceFoundException;
 
 import java.util.stream.Collectors;
 
@@ -77,6 +78,18 @@ public class GlobalExceptionHandler {
     public Result<Void> handleDownstream(DownstreamServiceException e) {
         log.warn("downstream failure: {}", e.getMessage());
         return Result.fail(502, e.getMessage());
+    }
+
+    /**
+     * Unknown URL, e.g. a guest page that moved to another service (account → identity-service,
+     * points mall and confirm payment → catalog-service). Without this the catch-all below
+     * would answer 500.
+     */
+    @ExceptionHandler(NoResourceFoundException.class)
+    @ResponseStatus(HttpStatus.NOT_FOUND)
+    public Result<Void> handleNotFound(NoResourceFoundException e) {
+        log.warn("no such endpoint: {}", e.getResourcePath());
+        return Result.fail(404, "no such endpoint: /" + e.getResourcePath());
     }
 
     /** Fallback for any uncaught exception. */

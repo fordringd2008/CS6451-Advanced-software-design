@@ -1,0 +1,88 @@
+
+### Security: login chain, portals and RBAC (SecurityIntegrationTest)
+  PASS  login guest on guest portal (wrong password)
+  PASS  login guest on admin portal
+  PASS  login admin on guest portal
+  PASS  GET /api/guest/guest/account
+  PASS  GET /api/admin/products
+  PASS  login admin on admin portal
+  PASS  GET /api/guest/guest/account
+  PASS  login guest on guest portal
+  PASS  GET /api/admin/products
+  PASS  GET /api/admin/rules
+  PASS  GET /api/guest/admin/account
+  PASS  GET /api/guest/admin/points-mall
+
+### Guest queries (GuestPointsServiceImplTest / GuestJspControllerTest)
+  PASS  login guest on guest portal
+  PASS  GET /api/guest/guest/account
+  PASS  GET /api/guest/guest/points-mall
+  PASS  GET /api/guest/guest/my-points
+  PASS  GET /api/guest/guest/confirm-payment/P-004
+  PASS  GET /api/guest/guest/confirm-payment/P-404
+
+### Redemption failures leave no trace (GuestPointsServiceImplIntegrationTest)
+  PASS  login guest on guest portal
+  PASS  POST /api/guest/redemptions {"uid": "guest", "pid": "P-006", "pmid": "PM-1", "pointsUsed": 15000}
+  PASS  POST /api/guest/redemptions {"uid": "guest", "pid": "P-001", "pmid": "PM-9", "pointsUsed": 500}
+  PASS  POST /api/guest/redemptions {"uid": "guest", "pid": "P-404", "pmid": "PM-1", "pointsUsed": 500}
+  PASS  POST /api/guest/redemptions {"uid": "guest", "pid": "P-001", "pmid": "PM-1", "pointsUsed": 400}
+  PASS  POST /api/guest/redemptions {"uid": "guest", "pid": "P-004", "pmid": "PM-2", "pointsUsed": 900, "cashUsed": 210}
+  PASS  POST /api/guest/redemptions {"uid": "guest", "pid": "P-004", "pmid": "PM-2", "pointsUsed": 1000, "cashUsed": 100}
+  PASS  POST /api/guest/redemptions {"uid": "guest", "pid": "P-004", "pmid": "PM-3", "pointsUsed": 1000, "voucherUsed": 0}
+  PASS  POST /api/guest/redemptions {"uid": "guest", "pid": "P-001", "pmid": "PM-1", "pointsUsed": 500, "cashUsed": 5}
+  PASS  POST /api/guest/redemptions {"uid": "admin", "pid": "P-001", "pmid": "PM-1", "pointsUsed": 500}
+  PASS  POST /api/guest/redemptions {"uid": "guest", "pid": "P-001", "pmid": "PM-1"}
+  PASS  GET /api/guest/guest/my-points
+
+### Successful redemptions: points only / cash / voucher
+  PASS  login guest on guest portal
+  PASS  POST /api/guest/redemptions {"uid": "guest", "pid": "P-001", "pmid": "PM-1", "pointsUsed": 500}
+  PASS  POST /api/guest/redemptions {"uid": "guest", "pid": "P-004", "pmid": "PM-2", "pointsUsed": 1000, "cashUsed": 200}
+  PASS  POST /api/guest/redemptions {"uid": "guest", "pid": "P-004", "pmid": "PM-3", "pointsUsed": 2000, "voucherUsed": 100}
+  PASS  GET /api/guest/guest/my-points
+  PASS  GET /api/guest/guest/account
+
+### Product management (ProductManagementServiceImplTest)
+  PASS  login admin on admin portal
+  PASS  GET /api/admin/products
+  PASS  GET /api/admin/products/P-004
+  PASS  GET /api/admin/products/P-404
+  PASS  POST /api/admin/products {"name": "Parity Mug", "imageUrl": "https://images.example.com/mug.jpg", "totalPointsRequired": 300, "minPointsRequired": 400, "totalStock": 5}
+  PASS  POST /api/admin/products {"name": "", "imageUrl": "https://images.example.com/mug.jpg", "totalPointsRequired": 300, "minPointsRequired": 100, "totalStock": 5}
+  PASS  POST /api/admin/products {"name": "Parity Mug", "imageUrl": "https://images.example.com/mug.jpg", "totalPointsRequired": 300, "minPointsRequired": 100, "totalStock": 5}
+  PASS  PUT /api/admin/products/P-003 {"name": "Lounge", "imageUrl": "https://x/y.jpg", "totalPointsRequired": 1500, "minPointsRequired": 1500, "totalStock": 50, "remainingStock": 51}
+  PASS  PUT /api/admin/products/P-404 {"name": "X", "imageUrl": "https://x/y.jpg", "totalPointsRequired": 10, "minPointsRequired": 5, "totalStock": 5, "remainingStock": 5}
+  PASS  PUT /api/admin/products/P-002 {"name": "Afternoon Tea for Two", "imageUrl": "https://images.example.com/afternoon-tea.jpg", "totalPointsRequired": 800, "minPointsRequired": 800, "totalStock": 100, "remainingStock": 0}
+  PASS  DELETE /api/admin/products/P-001
+  PASS  DELETE /api/admin/products/P-005
+  PASS  DELETE /api/admin/products/P-404
+  PASS  GET /api/admin/products
+  PASS  login guest on guest portal
+  PASS  GET /api/guest/guest/points-mall
+  PASS  POST /api/guest/redemptions {"uid": "guest", "pid": "P-002", "pmid": "PM-1", "pointsUsed": 800}
+
+### Points rules (PointsRuleController)
+  PASS  login admin on admin portal
+  PASS  GET /api/admin/rules
+  PASS  GET /api/admin/rules/PR-404
+  PASS  POST /api/admin/rules {"name": "Parity L6", "type": 1, "threshold": 999, "pointsRatio": 250, "description": "parity"}
+  PASS  POST /api/admin/rules {"name": "Parity L6", "type": 9, "threshold": 999, "pointsRatio": 250, "description": "parity"}
+  PASS  POST /api/admin/rules {"name": "Bad period", "type": 2, "threshold": 100, "pointsRatio": 200, "startTime": "2026-12-31T00:00:00", "endTime": "2026-01-01T00:00:00"}
+  PASS  POST /api/admin/rules {"name": "Parity L6", "type": 1, "threshold": 999, "pointsRatio": 0, "description": "parity"}
+  PASS  PUT /api/admin/rules/PR-404 {"name": "Parity L6", "type": 1, "threshold": 999, "pointsRatio": 250, "description": "parity"}
+  PASS  GET /api/admin/rules
+
+### Manual points adjustment UC5 (PointsAdjustmentMessagingTest / ConsumerTest)
+  PASS  login admin on admin portal
+  PASS  GET /api/admin/points/user/guest
+  PASS  GET /api/admin/points/user/nobody
+  PASS  POST /api/admin/points/adjustment {"uid": "nobody", "points": 100}
+  PASS  POST /api/admin/points/adjustment {"uid": "guest", "points": 0}
+  PASS  POST /api/admin/points/adjustment {"uid": "guest", "points": -50}
+  PASS  POST /api/admin/points/adjustment {"uid": "guest", "points": 250, "reason": "parity"}
+  PASS  GET /api/admin/points/user/guest
+  PASS  login guest on guest portal
+  PASS  GET /api/guest/guest/my-points
+
+72/72 steps behave the same, 0 differ

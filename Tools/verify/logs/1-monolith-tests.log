@@ -1,0 +1,365 @@
+[INFO] Scanning for projects...
+[INFO] Loaded 24724 auto-discovered prefixes for remote repository central (prefixes-central.txt)
+[INFO] 
+[INFO] ----------------------< com.hotel:hotel-loyalty >-----------------------
+[INFO] Building  0.0.1-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] Loaded 64 auto-discovered prefixes for remote repository apache.snapshots (prefixes-apache.snapshots.txt)
+[INFO] 
+[INFO] --- clean:3.5.0:clean (default-clean) @ hotel-loyalty ---
+[INFO] Deleting /Users/fordring/Desktop/学习课件/CS6451-Advanced software design/project/Project/hotel-loyalty/target
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ hotel-loyalty ---
+[INFO] Copying 1 resource from src/main/resources to target/classes
+[INFO] Copying 3 resources from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.14.1:compile (default-compile) @ hotel-loyalty ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 92 source files with javac [debug parameters release 21] to target/classes
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ hotel-loyalty ---
+[INFO] Copying 2 resources from src/test/resources to target/test-classes
+[INFO] 
+[INFO] --- compiler:3.14.1:testCompile (default-testCompile) @ hotel-loyalty ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 18 source files with javac [debug parameters release 21] to target/test-classes
+[INFO] 
+[INFO] --- surefire:3.5.6:test (default-test) @ hotel-loyalty ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.hotel.hotel_loyalty.order.OrderContextTest
+[INFO] Tests run: 18, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.041 s -- in com.hotel.hotel_loyalty.order.OrderContextTest
+[INFO] Running com.hotel.hotel_loyalty.security.SecurityIntegrationTest
+23:29:04.911 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [com.hotel.hotel_loyalty.security.SecurityIntegrationTest]: SecurityIntegrationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+23:29:04.951 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration com.hotel.hotel_loyalty.HotelLoyaltyApplication for test class com.hotel.hotel_loyalty.security.SecurityIntegrationTest
+23:29:04.977 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [com.hotel.hotel_loyalty.security.SecurityIntegrationTest]: SecurityIntegrationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+23:29:04.978 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration com.hotel.hotel_loyalty.HotelLoyaltyApplication for test class com.hotel.hotel_loyalty.security.SecurityIntegrationTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.0.8)
+
+2026-12-02T23:29:05.101Z  INFO 92923 --- [           main] c.h.h.security.SecurityIntegrationTest   : Starting SecurityIntegrationTest using Java 21.0.13 with PID 92923 (started by fordring in /Users/fordring/Desktop/学习课件/CS6451-Advanced software design/project/Project/hotel-loyalty)
+2026-12-02T23:29:05.102Z  INFO 92923 --- [           main] c.h.h.security.SecurityIntegrationTest   : No active profile set, falling back to 1 default profile: "default"
+2026-12-02T23:29:05.492Z  INFO 92923 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-12-02T23:29:05.559Z  INFO 92923 --- [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection conn0: url=jdbc:h2:mem:hotel-loyalty-test user=SA
+2026-12-02T23:29:05.560Z  INFO 92923 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-12-02T23:29:05.739Z  INFO 92923 --- [           main] o.apache.activemq.artemis.core.server    : AMQ221000: Primary message broker is starting with configuration Broker Configuration (clustered=false,journalDirectory=./data/artemis/journal,bindingsDirectory=./data/artemis/bindings,largeMessagesDirectory=./data/artemis/largemessages,pagingDirectory=./data/artemis/paging)
+2026-12-02T23:29:05.743Z  INFO 92923 --- [           main] o.apache.activemq.artemis.core.server    : AMQ221045: libaio is not available, switching the configuration into NIO
+2026-12-02T23:29:05.748Z  INFO 92923 --- [           main] o.apache.activemq.artemis.core.server    : AMQ221057: Global Max Size is being adjusted to 1/2 of the JVM max size (-Xmx). being defined as 6442450944
+2026-12-02T23:29:05.756Z  INFO 92923 --- [           main] o.apache.activemq.artemis.core.server    : AMQ221043: Protocol module found: [artemis-server]. Adding protocol support for: CORE
+2026-12-02T23:29:05.765Z  INFO 92923 --- [           main] org.apache.activemq.audit.base           : AMQ601138: User anonymous@unknown is getting notification info on target resource: null
+2026-12-02T23:29:05.766Z  INFO 92923 --- [           main] o.apache.activemq.artemis.core.server    : AMQ224092: Despite disabled persistence, page files will be persisted.
+2026-12-02T23:29:05.769Z  INFO 92923 --- [           main] o.apache.activemq.artemis.core.server    : AMQ221080: Deploying address DLQ supporting [ANYCAST]
+2026-12-02T23:29:05.771Z  INFO 92923 --- [           main] o.apache.activemq.artemis.core.server    : AMQ221003: Deploying ANYCAST queue DLQ on address DLQ
+2026-12-02T23:29:05.796Z  INFO 92923 --- [           main] o.apache.activemq.artemis.core.server    : AMQ221080: Deploying address ExpiryQueue supporting [ANYCAST]
+2026-12-02T23:29:05.796Z  INFO 92923 --- [           main] o.apache.activemq.artemis.core.server    : AMQ221003: Deploying ANYCAST queue ExpiryQueue on address ExpiryQueue
+2026-12-02T23:29:05.814Z  INFO 92923 --- [           main] o.apache.activemq.artemis.core.server    : AMQ221007: Server is now active
+2026-12-02T23:29:05.814Z  INFO 92923 --- [           main] o.apache.activemq.artemis.core.server    : AMQ221001: Apache ActiveMQ Artemis Message Broker version 2.43.0 [localhost, nodeID=2a55ac61-eea8-11f1-ac2e-06563519554b] 
+2026-12-02T23:29:05.908Z  INFO 92923 --- [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name appUserDetailsService
+2026-12-02T23:29:06.078Z  INFO 92923 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-02T23:29:06.079Z  INFO 92923 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-02T23:29:06.079Z  INFO 92923 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+2026-12-02T23:29:06.114Z  INFO 92923 --- [           main] org.apache.activemq.audit.resource       : AMQ601767: CORE connection 2a8e6fa6-eea8-11f1-ac2e-06563519554b for user unknown@invm:0 created
+2026-12-02T23:29:06.138Z  INFO 92923 --- [vemq-localhost)] org.apache.activemq.audit.base           : AMQ601267: User anonymous@invm:0 is creating a core session on target resource ActiveMQServerImpl::name=localhost with parameters: [2a92b569-eea8-11f1-ac2e-06563519554b, null, ****, 102400, RemotingConnectionImpl [ID=2a8e6fa6-eea8-11f1-ac2e-06563519554b, clientID=null, nodeID=2a55ac61-eea8-11f1-ac2e-06563519554b, transportConnection=InVMConnection [serverID=0, id=2a8e6fa6-eea8-11f1-ac2e-06563519554b]], false, false, false, false, null, org.apache.activemq.artemis.core.protocol.core.impl.CoreSessionCallback@26685f85, true, {}]
+2026-12-02T23:29:06.152Z  INFO 92923 --- [vemq-localhost)] org.apache.activemq.audit.base           : AMQ601267: User anonymous@invm:0 is creating a core session on target resource ActiveMQServerImpl::name=localhost with parameters: [2a94ff5a-eea8-11f1-ac2e-06563519554b, null, ****, 102400, RemotingConnectionImpl [ID=2a8e6fa6-eea8-11f1-ac2e-06563519554b, clientID=null, nodeID=2a55ac61-eea8-11f1-ac2e-06563519554b, transportConnection=InVMConnection [serverID=0, id=2a8e6fa6-eea8-11f1-ac2e-06563519554b]], false, false, false, false, null, org.apache.activemq.artemis.core.protocol.core.impl.CoreSessionCallback@30abbaa7, true, {}]
+2026-12-02T23:29:06.156Z  INFO 92923 --- [           main] c.h.h.security.SecurityIntegrationTest   : Started SecurityIntegrationTest in 1.16 seconds (process running for 1.621)
+2026-12-02T23:29:06.157Z  WARN 92923 --- [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /v3/api-docs endpoint is enabled by default. To disable it in production, set the property 'springdoc.api-docs.enabled=false'
+2026-12-02T23:29:06.157Z  WARN 92923 --- [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /swagger-ui.html endpoint is enabled by default. To disable it in production, set the property 'springdoc.swagger-ui.enabled=false'
+2026-12-02T23:29:06.164Z  INFO 92923 --- [vemq-localhost)] org.apache.activemq.audit.resource       : AMQ601065: User anonymous@invm:0 is creating a queue on target resource: ServerSessionImpl(name=2a94ff5a-eea8-11f1-ac2e-06563519554b,consumers=0,txID=9,remotingConnection=RemotingConnectionImpl [ID=2a8e6fa6-eea8-11f1-ac2e-06563519554b, clientID=null, nodeID=2a55ac61-eea8-11f1-ac2e-06563519554b, transportConnection=InVMConnection [serverID=0, id=2a8e6fa6-eea8-11f1-ac2e-06563519554b]]) with parameters: [QueueConfiguration [id=null, name=queue.points.adjustment, address=queue.points.adjustment, routingType=ANYCAST, filterString=null, durable=true, user=null, maxConsumers=-1, exclusive=null, groupRebalance=null, groupRebalancePauseDispatch=null, groupBuckets=null, groupFirstKey=null, lastValue=null, lastValueKey=null, nonDestructive=null, purgeOnNoConsumers=false, enabled=null, consumersBeforeDispatch=null, delayBeforeDispatch=null, consumerPriority=null, autoDelete=null, autoDeleteDelay=null, autoDeleteMessageCount=null, ringSize=null, configurationManaged=null, temporary=false, autoCreateAddress=null, internal=null, transient=null, autoCreated=true, fqqn=null]]
+2026-12-02T23:29:06.166Z  INFO 92923 --- [vemq-localhost)] org.apache.activemq.audit.base           : AMQ601265: User anonymous@invm:0 is creating a core consumer on target resource ServerSessionImpl(name=2a94ff5a-eea8-11f1-ac2e-06563519554b,consumers=0,txID=9,remotingConnection=RemotingConnectionImpl [ID=2a8e6fa6-eea8-11f1-ac2e-06563519554b, clientID=null, nodeID=2a55ac61-eea8-11f1-ac2e-06563519554b, transportConnection=InVMConnection [serverID=0, id=2a8e6fa6-eea8-11f1-ac2e-06563519554b]]) with parameters: [0, queue.points.adjustment, null, 0, false, true, null]
+Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+WARNING: A Java agent has been loaded dynamically (/Users/fordring/.m2/repository/net/bytebuddy/byte-buddy-agent/1.17.8/byte-buddy-agent-1.17.8.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+2026-12-02T23:29:06.660Z  INFO 92923 --- [           main] c.h.h.security.LoginLogHandler           : Login success: uid=admin, role=1, portal=admin
+2026-12-02T23:29:06.899Z  INFO 92923 --- [           main] c.h.h.security.LoginLogHandler           : Login success: uid=guest, role=0, portal=guest
+2026-12-02T23:29:06.956Z  INFO 92923 --- [           main] c.h.h.security.LoginLogHandler           : Login success: uid=guest, role=0, portal=guest
+2026-12-02T23:29:07.012Z  INFO 92923 --- [           main] c.h.h.security.LoginLogHandler           : Login success: uid=admin, role=1, portal=admin
+[INFO] Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.157 s -- in com.hotel.hotel_loyalty.security.SecurityIntegrationTest
+[INFO] Running com.hotel.hotel_loyalty.payment.PointsPlusVoucherStrategyTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.003 s -- in com.hotel.hotel_loyalty.payment.PointsPlusVoucherStrategyTest
+[INFO] Running com.hotel.hotel_loyalty.payment.PointsOnlyStrategyTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.001 s -- in com.hotel.hotel_loyalty.payment.PointsOnlyStrategyTest
+[INFO] Running com.hotel.hotel_loyalty.payment.PaymentStrategyFactoryTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.001 s -- in com.hotel.hotel_loyalty.payment.PaymentStrategyFactoryTest
+[INFO] Running com.hotel.hotel_loyalty.payment.PointsPlusCashStrategyTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.002 s -- in com.hotel.hotel_loyalty.payment.PointsPlusCashStrategyTest
+[INFO] Running com.hotel.hotel_loyalty.mapper.UserMapperTest
+2026-12-02T23:29:07.026Z  INFO 92923 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.hotel.hotel_loyalty.mapper.UserMapperTest]: UserMapperTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-02T23:29:07.032Z  INFO 92923 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.hotel.hotel_loyalty.HotelLoyaltyApplication for test class com.hotel.hotel_loyalty.mapper.UserMapperTest
+2026-12-02T23:29:07.033Z  INFO 92923 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.hotel.hotel_loyalty.mapper.UserMapperTest]: UserMapperTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-02T23:29:07.034Z  INFO 92923 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.hotel.hotel_loyalty.HotelLoyaltyApplication for test class com.hotel.hotel_loyalty.mapper.UserMapperTest
+2026-12-02T23:29:07.184Z  INFO 92923 --- [ntContainer#0-1] org.apache.activemq.audit.resource       : AMQ601768: CORE connection 2a8e6fa6-eea8-11f1-ac2e-06563519554b for user anonymous@invm:0 destroyed
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.0.8)
+
+2026-12-02T23:29:07.196Z  INFO 92923 --- [           main] c.h.hotel_loyalty.mapper.UserMapperTest  : Starting UserMapperTest using Java 21.0.13 with PID 92923 (started by fordring in /Users/fordring/Desktop/学习课件/CS6451-Advanced software design/project/Project/hotel-loyalty)
+2026-12-02T23:29:07.196Z  INFO 92923 --- [           main] c.h.hotel_loyalty.mapper.UserMapperTest  : No active profile set, falling back to 1 default profile: "default"
+2026-12-02T23:29:07.235Z  INFO 92923 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Starting...
+2026-12-02T23:29:07.236Z  INFO 92923 --- [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-2 - Added connection conn10: url=jdbc:h2:mem:hotel-loyalty-test user=SA
+2026-12-02T23:29:07.236Z  INFO 92923 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Start completed.
+2026-12-02T23:29:07.247Z  INFO 92923 --- [           main] c.h.hotel_loyalty.mapper.UserMapperTest  : Started UserMapperTest in 0.061 seconds (process running for 2.713)
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.236 s -- in com.hotel.hotel_loyalty.mapper.UserMapperTest
+[INFO] Running com.hotel.hotel_loyalty.mapper.ProductMapperTest
+2026-12-02T23:29:07.262Z  INFO 92923 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.hotel.hotel_loyalty.mapper.ProductMapperTest]: ProductMapperTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-02T23:29:07.264Z  INFO 92923 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.hotel.hotel_loyalty.HotelLoyaltyApplication for test class com.hotel.hotel_loyalty.mapper.ProductMapperTest
+2026-12-02T23:29:07.264Z  INFO 92923 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.hotel.hotel_loyalty.mapper.ProductMapperTest]: ProductMapperTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-02T23:29:07.265Z  INFO 92923 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.hotel.hotel_loyalty.HotelLoyaltyApplication for test class com.hotel.hotel_loyalty.mapper.ProductMapperTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.018 s -- in com.hotel.hotel_loyalty.mapper.ProductMapperTest
+[INFO] Running com.hotel.hotel_loyalty.mapper.OrderMapperTest
+2026-12-02T23:29:07.280Z  INFO 92923 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.hotel.hotel_loyalty.mapper.OrderMapperTest]: OrderMapperTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-02T23:29:07.282Z  INFO 92923 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.hotel.hotel_loyalty.HotelLoyaltyApplication for test class com.hotel.hotel_loyalty.mapper.OrderMapperTest
+2026-12-02T23:29:07.282Z  INFO 92923 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.hotel.hotel_loyalty.mapper.OrderMapperTest]: OrderMapperTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-02T23:29:07.283Z  INFO 92923 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.hotel.hotel_loyalty.HotelLoyaltyApplication for test class com.hotel.hotel_loyalty.mapper.OrderMapperTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.016 s -- in com.hotel.hotel_loyalty.mapper.OrderMapperTest
+[INFO] Running com.hotel.hotel_loyalty.controller.GuestJspControllerTest
+2026-12-02T23:29:07.297Z  INFO 92923 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.hotel.hotel_loyalty.controller.GuestJspControllerTest]: GuestJspControllerTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-02T23:29:07.304Z  INFO 92923 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.hotel.hotel_loyalty.HotelLoyaltyApplication for test class com.hotel.hotel_loyalty.controller.GuestJspControllerTest
+2026-12-02T23:29:07.304Z  INFO 92923 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.hotel.hotel_loyalty.controller.GuestJspControllerTest]: GuestJspControllerTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-02T23:29:07.305Z  INFO 92923 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.hotel.hotel_loyalty.HotelLoyaltyApplication for test class com.hotel.hotel_loyalty.controller.GuestJspControllerTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.0.8)
+
+2026-12-02T23:29:07.312Z  INFO 92923 --- [           main] c.h.h.controller.GuestJspControllerTest  : Starting GuestJspControllerTest using Java 21.0.13 with PID 92923 (started by fordring in /Users/fordring/Desktop/学习课件/CS6451-Advanced software design/project/Project/hotel-loyalty)
+2026-12-02T23:29:07.312Z  INFO 92923 --- [           main] c.h.h.controller.GuestJspControllerTest  : No active profile set, falling back to 1 default profile: "default"
+2026-12-02T23:29:07.562Z  INFO 92923 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-02T23:29:07.563Z  INFO 92923 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-02T23:29:07.563Z  INFO 92923 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+2026-12-02T23:29:07.569Z  INFO 92923 --- [           main] c.h.h.controller.GuestJspControllerTest  : Started GuestJspControllerTest in 0.263 seconds (process running for 3.034)
+2026-12-02T23:29:07.622Z  WARN 92923 --- [           main] c.h.h.common.GlobalExceptionHandler      : access denied: Not your resource
+2026-12-02T23:29:07.696Z  WARN 92923 --- [           main] c.h.h.common.GlobalExceptionHandler      : access denied: Not your resource
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.413 s -- in com.hotel.hotel_loyalty.controller.GuestJspControllerTest
+[INFO] Running com.hotel.hotel_loyalty.HotelLoyaltyApplicationTests
+2026-12-02T23:29:07.711Z  INFO 92923 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.hotel.hotel_loyalty.HotelLoyaltyApplicationTests]: HotelLoyaltyApplicationTests does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-02T23:29:07.717Z  INFO 92923 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.hotel.hotel_loyalty.HotelLoyaltyApplication for test class com.hotel.hotel_loyalty.HotelLoyaltyApplicationTests
+2026-12-02T23:29:07.717Z  INFO 92923 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.hotel.hotel_loyalty.HotelLoyaltyApplicationTests]: HotelLoyaltyApplicationTests does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-02T23:29:07.718Z  INFO 92923 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.hotel.hotel_loyalty.HotelLoyaltyApplication for test class com.hotel.hotel_loyalty.HotelLoyaltyApplicationTests
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.0.8)
+
+2026-12-02T23:29:07.733Z  INFO 92923 --- [           main] c.h.h.HotelLoyaltyApplicationTests       : Starting HotelLoyaltyApplicationTests using Java 21.0.13 with PID 92923 (started by fordring in /Users/fordring/Desktop/学习课件/CS6451-Advanced software design/project/Project/hotel-loyalty)
+2026-12-02T23:29:07.733Z  INFO 92923 --- [           main] c.h.h.HotelLoyaltyApplicationTests       : No active profile set, falling back to 1 default profile: "default"
+2026-12-02T23:29:07.876Z  INFO 92923 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-3 - Starting...
+2026-12-02T23:29:07.877Z  INFO 92923 --- [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-3 - Added connection conn20: url=jdbc:h2:mem:hotel-loyalty-test user=SA
+2026-12-02T23:29:07.877Z  INFO 92923 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-3 - Start completed.
+2026-12-02T23:29:07.910Z  INFO 92923 --- [           main] o.apache.activemq.artemis.core.server    : AMQ221000: Primary message broker is starting with configuration Broker Configuration (clustered=false,journalDirectory=./data/artemis/journal,bindingsDirectory=./data/artemis/bindings,largeMessagesDirectory=./data/artemis/largemessages,pagingDirectory=./data/artemis/paging)
+2026-12-02T23:29:07.910Z  INFO 92923 --- [           main] o.apache.activemq.artemis.core.server    : AMQ221045: libaio is not available, switching the configuration into NIO
+2026-12-02T23:29:07.910Z  INFO 92923 --- [           main] o.apache.activemq.artemis.core.server    : AMQ221057: Global Max Size is being adjusted to 1/2 of the JVM max size (-Xmx). being defined as 6442450944
+2026-12-02T23:29:07.910Z  INFO 92923 --- [           main] o.apache.activemq.artemis.core.server    : AMQ221043: Protocol module found: [artemis-server]. Adding protocol support for: CORE
+2026-12-02T23:29:07.910Z  INFO 92923 --- [           main] org.apache.activemq.audit.base           : AMQ601138: User anonymous@unknown is getting notification info on target resource: null
+2026-12-02T23:29:07.910Z  INFO 92923 --- [           main] o.apache.activemq.artemis.core.server    : AMQ224092: Despite disabled persistence, page files will be persisted.
+2026-12-02T23:29:07.911Z  INFO 92923 --- [           main] o.apache.activemq.artemis.core.server    : AMQ221080: Deploying address DLQ supporting [ANYCAST]
+2026-12-02T23:29:07.911Z  INFO 92923 --- [           main] o.apache.activemq.artemis.core.server    : AMQ221003: Deploying ANYCAST queue DLQ on address DLQ
+2026-12-02T23:29:07.911Z  INFO 92923 --- [           main] o.apache.activemq.artemis.core.server    : AMQ221080: Deploying address ExpiryQueue supporting [ANYCAST]
+2026-12-02T23:29:07.911Z  INFO 92923 --- [           main] o.apache.activemq.artemis.core.server    : AMQ221003: Deploying ANYCAST queue ExpiryQueue on address ExpiryQueue
+2026-12-02T23:29:07.912Z  INFO 92923 --- [           main] o.apache.activemq.artemis.core.server    : AMQ221007: Server is now active
+2026-12-02T23:29:07.912Z  INFO 92923 --- [           main] o.apache.activemq.artemis.core.server    : AMQ221001: Apache ActiveMQ Artemis Message Broker version 2.43.0 [localhost, nodeID=2ba13f3d-eea8-11f1-ac2e-06563519554b] 
+2026-12-02T23:29:07.965Z  INFO 92923 --- [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name appUserDetailsService
+2026-12-02T23:29:08.072Z  INFO 92923 --- [           main] org.apache.activemq.audit.resource       : AMQ601767: CORE connection 2bb9f762-eea8-11f1-ac2e-06563519554b for user unknown@invm:1 created
+2026-12-02T23:29:08.073Z  INFO 92923 --- [vemq-localhost)] org.apache.activemq.audit.base           : AMQ601267: User anonymous@invm:1 is creating a core session on target resource ActiveMQServerImpl::name=localhost with parameters: [2bba1e75-eea8-11f1-ac2e-06563519554b, null, ****, 102400, RemotingConnectionImpl [ID=2bb9f762-eea8-11f1-ac2e-06563519554b, clientID=null, nodeID=2ba13f3d-eea8-11f1-ac2e-06563519554b, transportConnection=InVMConnection [serverID=1, id=2bb9f762-eea8-11f1-ac2e-06563519554b]], false, false, false, false, null, org.apache.activemq.artemis.core.protocol.core.impl.CoreSessionCallback@48a7115f, true, {}]
+2026-12-02T23:29:08.074Z  INFO 92923 --- [vemq-localhost)] org.apache.activemq.audit.base           : AMQ601267: User anonymous@invm:1 is creating a core session on target resource ActiveMQServerImpl::name=localhost with parameters: [2bba1e76-eea8-11f1-ac2e-06563519554b, null, ****, 102400, RemotingConnectionImpl [ID=2bb9f762-eea8-11f1-ac2e-06563519554b, clientID=null, nodeID=2ba13f3d-eea8-11f1-ac2e-06563519554b, transportConnection=InVMConnection [serverID=1, id=2bb9f762-eea8-11f1-ac2e-06563519554b]], false, false, false, false, null, org.apache.activemq.artemis.core.protocol.core.impl.CoreSessionCallback@5a4e5441, true, {}]
+2026-12-02T23:29:08.075Z  INFO 92923 --- [vemq-localhost)] org.apache.activemq.audit.resource       : AMQ601065: User anonymous@invm:1 is creating a queue on target resource: ServerSessionImpl(name=2bba1e76-eea8-11f1-ac2e-06563519554b,consumers=0,txID=9,remotingConnection=RemotingConnectionImpl [ID=2bb9f762-eea8-11f1-ac2e-06563519554b, clientID=null, nodeID=2ba13f3d-eea8-11f1-ac2e-06563519554b, transportConnection=InVMConnection [serverID=1, id=2bb9f762-eea8-11f1-ac2e-06563519554b]]) with parameters: [QueueConfiguration [id=null, name=queue.points.adjustment, address=queue.points.adjustment, routingType=ANYCAST, filterString=null, durable=true, user=null, maxConsumers=-1, exclusive=null, groupRebalance=null, groupRebalancePauseDispatch=null, groupBuckets=null, groupFirstKey=null, lastValue=null, lastValueKey=null, nonDestructive=null, purgeOnNoConsumers=false, enabled=null, consumersBeforeDispatch=null, delayBeforeDispatch=null, consumerPriority=null, autoDelete=null, autoDeleteDelay=null, autoDeleteMessageCount=null, ringSize=null, configurationManaged=null, temporary=false, autoCreateAddress=null, internal=null, transient=null, autoCreated=true, fqqn=null]]
+2026-12-02T23:29:08.075Z  INFO 92923 --- [           main] c.h.h.HotelLoyaltyApplicationTests       : Started HotelLoyaltyApplicationTests in 0.355 seconds (process running for 3.541)
+2026-12-02T23:29:08.075Z  WARN 92923 --- [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /v3/api-docs endpoint is enabled by default. To disable it in production, set the property 'springdoc.api-docs.enabled=false'
+2026-12-02T23:29:08.075Z  WARN 92923 --- [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /swagger-ui.html endpoint is enabled by default. To disable it in production, set the property 'springdoc.swagger-ui.enabled=false'
+2026-12-02T23:29:08.076Z  INFO 92923 --- [vemq-localhost)] org.apache.activemq.audit.base           : AMQ601265: User anonymous@invm:1 is creating a core consumer on target resource ServerSessionImpl(name=2bba1e76-eea8-11f1-ac2e-06563519554b,consumers=0,txID=9,remotingConnection=RemotingConnectionImpl [ID=2bb9f762-eea8-11f1-ac2e-06563519554b, clientID=null, nodeID=2ba13f3d-eea8-11f1-ac2e-06563519554b, transportConnection=InVMConnection [serverID=1, id=2bb9f762-eea8-11f1-ac2e-06563519554b]]) with parameters: [0, queue.points.adjustment, null, 0, false, true, null]
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.368 s -- in com.hotel.hotel_loyalty.HotelLoyaltyApplicationTests
+[INFO] Running com.hotel.hotel_loyalty.common.DateTimeDisplayFormatterTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.001 s -- in com.hotel.hotel_loyalty.common.DateTimeDisplayFormatterTest
+[INFO] Running com.hotel.hotel_loyalty.service.impl.GuestPointsServiceImplTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.141 s -- in com.hotel.hotel_loyalty.service.impl.GuestPointsServiceImplTest
+[INFO] Running com.hotel.hotel_loyalty.service.impl.GuestPointsServiceImplIntegrationTest
+2026-12-02T23:29:08.222Z  INFO 92923 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.hotel.hotel_loyalty.service.impl.GuestPointsServiceImplIntegrationTest]: GuestPointsServiceImplIntegrationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-02T23:29:08.227Z  INFO 92923 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.hotel.hotel_loyalty.HotelLoyaltyApplication for test class com.hotel.hotel_loyalty.service.impl.GuestPointsServiceImplIntegrationTest
+2026-12-02T23:29:08.227Z  INFO 92923 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.hotel.hotel_loyalty.service.impl.GuestPointsServiceImplIntegrationTest]: GuestPointsServiceImplIntegrationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-02T23:29:08.228Z  INFO 92923 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.hotel.hotel_loyalty.HotelLoyaltyApplication for test class com.hotel.hotel_loyalty.service.impl.GuestPointsServiceImplIntegrationTest
+2026-12-02T23:29:08.234Z  INFO 92923 --- [           main] c.h.h.m.RewardDistributionListener       : reward notification: order=O-771259A9, product=P-003, pointsUsed=600
+2026-12-02T23:29:08.234Z  INFO 92923 --- [           main] c.h.h.m.RewardDistributionListener       : reward distribution step acknowledged for order O-771259A9
+2026-12-02T23:29:08.248Z  INFO 92923 --- [           main] c.h.h.m.RewardDistributionListener       : reward notification: order=O-1374FB2F, product=P-003, pointsUsed=800
+2026-12-02T23:29:08.248Z  INFO 92923 --- [           main] c.h.h.m.RewardDistributionListener       : reward distribution step acknowledged for order O-1374FB2F
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.033 s -- in com.hotel.hotel_loyalty.service.impl.GuestPointsServiceImplIntegrationTest
+[INFO] Running com.hotel.hotel_loyalty.service.impl.ProductManagementServiceImplTest
+2026-12-02T23:29:08.256Z  INFO 92923 --- [           main] c.h.h.s.i.ProductManagementServiceImpl   : product deleted: pid=P-001
+2026-12-02T23:29:08.260Z  INFO 92923 --- [           main] c.h.h.s.i.ProductManagementServiceImpl   : product created: pid=P-27159F88, name=Spa Voucher
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.006 s -- in com.hotel.hotel_loyalty.service.impl.ProductManagementServiceImplTest
+[INFO] Running com.hotel.hotel_loyalty.messaging.PointsAdjustmentMessagingTest
+2026-12-02T23:29:08.262Z  INFO 92923 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.hotel.hotel_loyalty.messaging.PointsAdjustmentMessagingTest]: PointsAdjustmentMessagingTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-02T23:29:08.266Z  INFO 92923 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.hotel.hotel_loyalty.HotelLoyaltyApplication for test class com.hotel.hotel_loyalty.messaging.PointsAdjustmentMessagingTest
+2026-12-02T23:29:08.267Z  INFO 92923 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.hotel.hotel_loyalty.messaging.PointsAdjustmentMessagingTest]: PointsAdjustmentMessagingTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-02T23:29:08.267Z  INFO 92923 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.hotel.hotel_loyalty.HotelLoyaltyApplication for test class com.hotel.hotel_loyalty.messaging.PointsAdjustmentMessagingTest
+2026-12-02T23:29:08.270Z  INFO 92923 --- [           main] org.apache.activemq.audit.resource       : AMQ601767: CORE connection 2bd82dc8-eea8-11f1-ac2e-06563519554b for user unknown@invm:1 created
+2026-12-02T23:29:08.271Z  INFO 92923 --- [vemq-localhost)] org.apache.activemq.audit.base           : AMQ601267: User anonymous@invm:1 is creating a core session on target resource ActiveMQServerImpl::name=localhost with parameters: [2bd854db-eea8-11f1-ac2e-06563519554b, null, ****, 102400, RemotingConnectionImpl [ID=2bd82dc8-eea8-11f1-ac2e-06563519554b, clientID=null, nodeID=2ba13f3d-eea8-11f1-ac2e-06563519554b, transportConnection=InVMConnection [serverID=1, id=2bd82dc8-eea8-11f1-ac2e-06563519554b]], false, false, false, false, null, org.apache.activemq.artemis.core.protocol.core.impl.CoreSessionCallback@44f625ff, true, {}]
+2026-12-02T23:29:08.272Z  INFO 92923 --- [vemq-localhost)] org.apache.activemq.audit.base           : AMQ601267: User anonymous@invm:1 is creating a core session on target resource ActiveMQServerImpl::name=localhost with parameters: [2bd87bec-eea8-11f1-ac2e-06563519554b, null, ****, 102400, RemotingConnectionImpl [ID=2bd82dc8-eea8-11f1-ac2e-06563519554b, clientID=null, nodeID=2ba13f3d-eea8-11f1-ac2e-06563519554b, transportConnection=InVMConnection [serverID=1, id=2bd82dc8-eea8-11f1-ac2e-06563519554b]], true, true, false, false, null, org.apache.activemq.artemis.core.protocol.core.impl.CoreSessionCallback@75dec00, true, {}]
+2026-12-02T23:29:08.285Z  INFO 92923 --- [vemq-localhost)] org.apache.activemq.audit.message        : AMQ601500: User anonymous@invm:1 sent a message CoreMessage[messageID=21, durable=true, userID=2bd9b46e-eea8-11f1-ac2e-06563519554b, priority=4, timestamp=Wed Dec 02 23:29:08 GMT 2026, expiration=0, durable=true, address=queue.points.adjustment, size=533, properties=TypedProperties[__AMQ_CID=2bd854da-eea8-11f1-ac2e-06563519554b, _type=com.hotel.hotel_loyalty.messaging.PointsAdjustmentMessage, _AMQ_ROUTING_TYPE=1]]@1640114571, context: RoutingContextImpl(Address=queue.points.adjustment, routingType=ANYCAST, PreviousAddress=queue.points.adjustment previousRoute:ANYCAST, reusable=true, version=-2147483642)
+..................................................
+***** durable queues queue.points.adjustment:
+- queueID=12 address:queue.points.adjustment name:queue.points.adjustment filter:null
+***** non durable for queue.points.adjustment:
+..................................................
+, transaction: null
+2026-12-02T23:29:08.286Z  INFO 92923 --- [vemq-localhost)] org.apache.activemq.audit.message        : AMQ601501: User anonymous@invm:1 is consuming a message from queue.points.adjustment: Reference[21]:RELIABLE:CoreMessage[messageID=21, durable=true, userID=2bd9b46e-eea8-11f1-ac2e-06563519554b, priority=4, timestamp=Wed Dec 02 23:29:08 GMT 2026, expiration=0, durable=true, address=queue.points.adjustment, size=533, properties=TypedProperties[__AMQ_CID=2bd854da-eea8-11f1-ac2e-06563519554b, _type=com.hotel.hotel_loyalty.messaging.PointsAdjustmentMessage, _AMQ_ROUTING_TYPE=1]]@1640114571
+2026-12-02T23:29:08.297Z  INFO 92923 --- [ntContainer#0-1] c.h.h.m.PointsAdjustmentConsumer         : consuming points adjustment: PointsAdjustmentMessage(uid=guest, pointsChange=200, type=EARN, relatedOrderId=O-TEST01)
+2026-12-02T23:29:08.299Z  INFO 92923 --- [ntContainer#0-1] c.h.h.m.PointsAdjustmentConsumer         : points adjusted: uid=guest, change=200, newBalance=5200
+2026-12-02T23:29:08.300Z  INFO 92923 --- [vemq-localhost)] org.apache.activemq.audit.message        : AMQ601759: User anonymous@invm:1 added acknowledgement of a message from queue.points.adjustment: CoreMessage[messageID=21, durable=true, userID=2bd9b46e-eea8-11f1-ac2e-06563519554b, priority=4, timestamp=Wed Dec 02 23:29:08 GMT 2026, expiration=0, durable=true, address=queue.points.adjustment, size=533, properties=TypedProperties[__AMQ_CID=2bd854da-eea8-11f1-ac2e-06563519554b, _type=com.hotel.hotel_loyalty.messaging.PointsAdjustmentMessage, _AMQ_ROUTING_TYPE=1]]@1640114571 to transaction: TransactionImpl [xid=null, txID=9, xid=null, state=ACTIVE, createTime=1796254148074(Wed Dec 02 23:29:08 GMT 2026), timeoutSeconds=300, nr operations = 1]@3cb0fdde
+2026-12-02T23:29:08.301Z  INFO 92923 --- [vemq-localhost)] org.apache.activemq.audit.message        : AMQ601502: User anonymous@invm:1 acknowledged message from queue.points.adjustment: CoreMessage[messageID=21, durable=true, userID=2bd9b46e-eea8-11f1-ac2e-06563519554b, priority=4, timestamp=Wed Dec 02 23:29:08 GMT 2026, expiration=0, durable=true, address=queue.points.adjustment, size=533, properties=TypedProperties[__AMQ_CID=2bd854da-eea8-11f1-ac2e-06563519554b, _type=com.hotel.hotel_loyalty.messaging.PointsAdjustmentMessage, _AMQ_ROUTING_TYPE=1]]@1640114571, transaction: TransactionImpl [xid=null, txID=9, xid=null, state=COMMITTED, createTime=1796254148074(Wed Dec 02 23:29:08 GMT 2026), timeoutSeconds=300, nr operations = 0]@3cb0fdde
+2026-12-02T23:29:09.307Z  INFO 92923 --- [ntContainer#0-1] org.apache.activemq.audit.resource       : AMQ601768: CORE connection 2bb9f762-eea8-11f1-ac2e-06563519554b for user anonymous@invm:1 destroyed
+2026-12-02T23:29:09.308Z  INFO 92923 --- [           main] org.apache.activemq.audit.resource       : AMQ601768: CORE connection 2bd82dc8-eea8-11f1-ac2e-06563519554b for user anonymous@invm:1 destroyed
+2026-12-02T23:29:09.316Z  INFO 92923 --- [           main] o.apache.activemq.artemis.core.server    : AMQ221002: Apache ActiveMQ Artemis Message Broker version 2.43.0 [2ba13f3d-eea8-11f1-ac2e-06563519554b] stopped, uptime 1.406 seconds
+2026-12-02T23:29:09.317Z  INFO 92923 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-3 - Shutdown initiated...
+2026-12-02T23:29:09.317Z  INFO 92923 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-3 - Shutdown completed.
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.0.8)
+
+2026-12-02T23:29:09.329Z  INFO 92923 --- [           main] c.h.h.m.PointsAdjustmentMessagingTest    : Starting PointsAdjustmentMessagingTest using Java 21.0.13 with PID 92923 (started by fordring in /Users/fordring/Desktop/学习课件/CS6451-Advanced software design/project/Project/hotel-loyalty)
+2026-12-02T23:29:09.329Z  INFO 92923 --- [           main] c.h.h.m.PointsAdjustmentMessagingTest    : No active profile set, falling back to 1 default profile: "default"
+2026-12-02T23:29:09.401Z  INFO 92923 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-4 - Starting...
+2026-12-02T23:29:09.402Z  INFO 92923 --- [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-4 - Added connection conn30: url=jdbc:h2:mem:hotel-loyalty-test user=SA
+2026-12-02T23:29:09.402Z  INFO 92923 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-4 - Start completed.
+2026-12-02T23:29:09.417Z  INFO 92923 --- [           main] o.apache.activemq.artemis.core.server    : AMQ221000: Primary message broker is starting with configuration Broker Configuration (clustered=false,journalDirectory=./data/artemis/journal,bindingsDirectory=./data/artemis/bindings,largeMessagesDirectory=./data/artemis/largemessages,pagingDirectory=./data/artemis/paging)
+2026-12-02T23:29:09.417Z  INFO 92923 --- [           main] o.apache.activemq.artemis.core.server    : AMQ221045: libaio is not available, switching the configuration into NIO
+2026-12-02T23:29:09.417Z  INFO 92923 --- [           main] o.apache.activemq.artemis.core.server    : AMQ221057: Global Max Size is being adjusted to 1/2 of the JVM max size (-Xmx). being defined as 6442450944
+2026-12-02T23:29:09.417Z  INFO 92923 --- [           main] o.apache.activemq.artemis.core.server    : AMQ221043: Protocol module found: [artemis-server]. Adding protocol support for: CORE
+2026-12-02T23:29:09.417Z  INFO 92923 --- [           main] org.apache.activemq.audit.base           : AMQ601138: User anonymous@unknown is getting notification info on target resource: null
+2026-12-02T23:29:09.417Z  INFO 92923 --- [           main] o.apache.activemq.artemis.core.server    : AMQ224092: Despite disabled persistence, page files will be persisted.
+2026-12-02T23:29:09.418Z  INFO 92923 --- [           main] o.apache.activemq.artemis.core.server    : AMQ221080: Deploying address DLQ supporting [ANYCAST]
+2026-12-02T23:29:09.418Z  INFO 92923 --- [           main] o.apache.activemq.artemis.core.server    : AMQ221003: Deploying ANYCAST queue DLQ on address DLQ
+2026-12-02T23:29:09.418Z  INFO 92923 --- [           main] o.apache.activemq.artemis.core.server    : AMQ221080: Deploying address ExpiryQueue supporting [ANYCAST]
+2026-12-02T23:29:09.418Z  INFO 92923 --- [           main] o.apache.activemq.artemis.core.server    : AMQ221003: Deploying ANYCAST queue ExpiryQueue on address ExpiryQueue
+2026-12-02T23:29:09.418Z  INFO 92923 --- [           main] o.apache.activemq.artemis.core.server    : AMQ221007: Server is now active
+2026-12-02T23:29:09.418Z  INFO 92923 --- [           main] o.apache.activemq.artemis.core.server    : AMQ221001: Apache ActiveMQ Artemis Message Broker version 2.43.0 [localhost, nodeID=2c873280-eea8-11f1-ac2e-06563519554b] 
+2026-12-02T23:29:09.440Z  INFO 92923 --- [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name appUserDetailsService
+2026-12-02T23:29:09.480Z  INFO 92923 --- [           main] org.apache.activemq.audit.resource       : AMQ601767: CORE connection 2c90a865-eea8-11f1-ac2e-06563519554b for user unknown@invm:2 created
+2026-12-02T23:29:09.483Z  INFO 92923 --- [vemq-localhost)] org.apache.activemq.audit.base           : AMQ601267: User anonymous@invm:2 is creating a core session on target resource ActiveMQServerImpl::name=localhost with parameters: [2c9144a8-eea8-11f1-ac2e-06563519554b, null, ****, 102400, RemotingConnectionImpl [ID=2c90a865-eea8-11f1-ac2e-06563519554b, clientID=null, nodeID=2c873280-eea8-11f1-ac2e-06563519554b, transportConnection=InVMConnection [serverID=2, id=2c90a865-eea8-11f1-ac2e-06563519554b]], false, false, false, false, null, org.apache.activemq.artemis.core.protocol.core.impl.CoreSessionCallback@379231d6, true, {}]
+2026-12-02T23:29:09.484Z  INFO 92923 --- [vemq-localhost)] org.apache.activemq.audit.base           : AMQ601267: User anonymous@invm:2 is creating a core session on target resource ActiveMQServerImpl::name=localhost with parameters: [2c916bb9-eea8-11f1-ac2e-06563519554b, null, ****, 102400, RemotingConnectionImpl [ID=2c90a865-eea8-11f1-ac2e-06563519554b, clientID=null, nodeID=2c873280-eea8-11f1-ac2e-06563519554b, transportConnection=InVMConnection [serverID=2, id=2c90a865-eea8-11f1-ac2e-06563519554b]], false, false, false, false, null, org.apache.activemq.artemis.core.protocol.core.impl.CoreSessionCallback@7868d36f, true, {}]
+2026-12-02T23:29:09.485Z  INFO 92923 --- [vemq-localhost)] org.apache.activemq.audit.resource       : AMQ601065: User anonymous@invm:2 is creating a queue on target resource: ServerSessionImpl(name=2c916bb9-eea8-11f1-ac2e-06563519554b,consumers=0,txID=9,remotingConnection=RemotingConnectionImpl [ID=2c90a865-eea8-11f1-ac2e-06563519554b, clientID=null, nodeID=2c873280-eea8-11f1-ac2e-06563519554b, transportConnection=InVMConnection [serverID=2, id=2c90a865-eea8-11f1-ac2e-06563519554b]]) with parameters: [QueueConfiguration [id=null, name=queue.points.adjustment, address=queue.points.adjustment, routingType=ANYCAST, filterString=null, durable=true, user=null, maxConsumers=-1, exclusive=null, groupRebalance=null, groupRebalancePauseDispatch=null, groupBuckets=null, groupFirstKey=null, lastValue=null, lastValueKey=null, nonDestructive=null, purgeOnNoConsumers=false, enabled=null, consumersBeforeDispatch=null, delayBeforeDispatch=null, consumerPriority=null, autoDelete=null, autoDeleteDelay=null, autoDeleteMessageCount=null, ringSize=null, configurationManaged=null, temporary=false, autoCreateAddress=null, internal=null, transient=null, autoCreated=true, fqqn=null]]
+2026-12-02T23:29:09.485Z  INFO 92923 --- [           main] c.h.h.m.PointsAdjustmentMessagingTest    : Started PointsAdjustmentMessagingTest in 0.165 seconds (process running for 4.95)
+2026-12-02T23:29:09.485Z  WARN 92923 --- [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /v3/api-docs endpoint is enabled by default. To disable it in production, set the property 'springdoc.api-docs.enabled=false'
+2026-12-02T23:29:09.485Z  WARN 92923 --- [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /swagger-ui.html endpoint is enabled by default. To disable it in production, set the property 'springdoc.swagger-ui.enabled=false'
+2026-12-02T23:29:09.485Z  INFO 92923 --- [vemq-localhost)] org.apache.activemq.audit.base           : AMQ601265: User anonymous@invm:2 is creating a core consumer on target resource ServerSessionImpl(name=2c916bb9-eea8-11f1-ac2e-06563519554b,consumers=0,txID=9,remotingConnection=RemotingConnectionImpl [ID=2c90a865-eea8-11f1-ac2e-06563519554b, clientID=null, nodeID=2c873280-eea8-11f1-ac2e-06563519554b, transportConnection=InVMConnection [serverID=2, id=2c90a865-eea8-11f1-ac2e-06563519554b]]) with parameters: [0, queue.points.adjustment, null, 0, false, true, null]
+2026-12-02T23:29:09.488Z  INFO 92923 --- [           main] c.h.h.m.RewardDistributionListener       : reward notification: order=O-1, product=P-003, pointsUsed=800
+2026-12-02T23:29:09.488Z  INFO 92923 --- [           main] c.h.h.m.RewardDistributionListener       : reward distribution step acknowledged for order O-1
+2026-12-02T23:29:10.492Z  INFO 92923 --- [ntContainer#0-1] org.apache.activemq.audit.resource       : AMQ601768: CORE connection 2c90a865-eea8-11f1-ac2e-06563519554b for user anonymous@invm:2 destroyed
+2026-12-02T23:29:10.494Z  INFO 92923 --- [           main] o.apache.activemq.artemis.core.server    : AMQ221002: Apache ActiveMQ Artemis Message Broker version 2.43.0 [2c873280-eea8-11f1-ac2e-06563519554b] stopped, uptime 1.077 seconds
+2026-12-02T23:29:10.494Z  INFO 92923 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-4 - Shutdown initiated...
+2026-12-02T23:29:10.494Z  INFO 92923 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-4 - Shutdown completed.
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.0.8)
+
+2026-12-02T23:29:10.502Z  INFO 92923 --- [           main] c.h.h.m.PointsAdjustmentMessagingTest    : Starting PointsAdjustmentMessagingTest using Java 21.0.13 with PID 92923 (started by fordring in /Users/fordring/Desktop/学习课件/CS6451-Advanced software design/project/Project/hotel-loyalty)
+2026-12-02T23:29:10.502Z  INFO 92923 --- [           main] c.h.h.m.PointsAdjustmentMessagingTest    : No active profile set, falling back to 1 default profile: "default"
+2026-12-02T23:29:10.554Z  INFO 92923 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-5 - Starting...
+2026-12-02T23:29:10.554Z  INFO 92923 --- [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-5 - Added connection conn40: url=jdbc:h2:mem:hotel-loyalty-test user=SA
+2026-12-02T23:29:10.554Z  INFO 92923 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-5 - Start completed.
+2026-12-02T23:29:10.566Z  INFO 92923 --- [           main] o.apache.activemq.artemis.core.server    : AMQ221000: Primary message broker is starting with configuration Broker Configuration (clustered=false,journalDirectory=./data/artemis/journal,bindingsDirectory=./data/artemis/bindings,largeMessagesDirectory=./data/artemis/largemessages,pagingDirectory=./data/artemis/paging)
+2026-12-02T23:29:10.566Z  INFO 92923 --- [           main] o.apache.activemq.artemis.core.server    : AMQ221045: libaio is not available, switching the configuration into NIO
+2026-12-02T23:29:10.566Z  INFO 92923 --- [           main] o.apache.activemq.artemis.core.server    : AMQ221057: Global Max Size is being adjusted to 1/2 of the JVM max size (-Xmx). being defined as 6442450944
+2026-12-02T23:29:10.566Z  INFO 92923 --- [           main] o.apache.activemq.artemis.core.server    : AMQ221043: Protocol module found: [artemis-server]. Adding protocol support for: CORE
+2026-12-02T23:29:10.566Z  INFO 92923 --- [           main] org.apache.activemq.audit.base           : AMQ601138: User anonymous@unknown is getting notification info on target resource: null
+2026-12-02T23:29:10.566Z  INFO 92923 --- [           main] o.apache.activemq.artemis.core.server    : AMQ224092: Despite disabled persistence, page files will be persisted.
+2026-12-02T23:29:10.566Z  INFO 92923 --- [           main] o.apache.activemq.artemis.core.server    : AMQ221080: Deploying address DLQ supporting [ANYCAST]
+2026-12-02T23:29:10.566Z  INFO 92923 --- [           main] o.apache.activemq.artemis.core.server    : AMQ221003: Deploying ANYCAST queue DLQ on address DLQ
+2026-12-02T23:29:10.567Z  INFO 92923 --- [           main] o.apache.activemq.artemis.core.server    : AMQ221080: Deploying address ExpiryQueue supporting [ANYCAST]
+2026-12-02T23:29:10.567Z  INFO 92923 --- [           main] o.apache.activemq.artemis.core.server    : AMQ221003: Deploying ANYCAST queue ExpiryQueue on address ExpiryQueue
+2026-12-02T23:29:10.567Z  INFO 92923 --- [           main] o.apache.activemq.artemis.core.server    : AMQ221007: Server is now active
+2026-12-02T23:29:10.567Z  INFO 92923 --- [           main] o.apache.activemq.artemis.core.server    : AMQ221001: Apache ActiveMQ Artemis Message Broker version 2.43.0 [localhost, nodeID=2d36855c-eea8-11f1-ac2e-06563519554b] 
+2026-12-02T23:29:10.584Z  INFO 92923 --- [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name appUserDetailsService
+2026-12-02T23:29:10.611Z  INFO 92923 --- [           main] org.apache.activemq.audit.resource       : AMQ601767: CORE connection 2d3d6231-eea8-11f1-ac2e-06563519554b for user unknown@invm:3 created
+2026-12-02T23:29:10.613Z  INFO 92923 --- [vemq-localhost)] org.apache.activemq.audit.base           : AMQ601267: User anonymous@invm:3 is creating a core session on target resource ActiveMQServerImpl::name=localhost with parameters: [2d3d8944-eea8-11f1-ac2e-06563519554b, null, ****, 102400, RemotingConnectionImpl [ID=2d3d6231-eea8-11f1-ac2e-06563519554b, clientID=null, nodeID=2d36855c-eea8-11f1-ac2e-06563519554b, transportConnection=InVMConnection [serverID=3, id=2d3d6231-eea8-11f1-ac2e-06563519554b]], false, false, false, false, null, org.apache.activemq.artemis.core.protocol.core.impl.CoreSessionCallback@60f48b8f, true, {}]
+2026-12-02T23:29:10.613Z  INFO 92923 --- [vemq-localhost)] org.apache.activemq.audit.base           : AMQ601267: User anonymous@invm:3 is creating a core session on target resource ActiveMQServerImpl::name=localhost with parameters: [2d3db055-eea8-11f1-ac2e-06563519554b, null, ****, 102400, RemotingConnectionImpl [ID=2d3d6231-eea8-11f1-ac2e-06563519554b, clientID=null, nodeID=2d36855c-eea8-11f1-ac2e-06563519554b, transportConnection=InVMConnection [serverID=3, id=2d3d6231-eea8-11f1-ac2e-06563519554b]], false, false, false, false, null, org.apache.activemq.artemis.core.protocol.core.impl.CoreSessionCallback@31e9b8b3, true, {}]
+2026-12-02T23:29:10.614Z  INFO 92923 --- [           main] c.h.h.m.PointsAdjustmentMessagingTest    : Started PointsAdjustmentMessagingTest in 0.118 seconds (process running for 6.079)
+2026-12-02T23:29:10.614Z  INFO 92923 --- [vemq-localhost)] org.apache.activemq.audit.resource       : AMQ601065: User anonymous@invm:3 is creating a queue on target resource: ServerSessionImpl(name=2d3db055-eea8-11f1-ac2e-06563519554b,consumers=0,txID=9,remotingConnection=RemotingConnectionImpl [ID=2d3d6231-eea8-11f1-ac2e-06563519554b, clientID=null, nodeID=2d36855c-eea8-11f1-ac2e-06563519554b, transportConnection=InVMConnection [serverID=3, id=2d3d6231-eea8-11f1-ac2e-06563519554b]]) with parameters: [QueueConfiguration [id=null, name=queue.points.adjustment, address=queue.points.adjustment, routingType=ANYCAST, filterString=null, durable=true, user=null, maxConsumers=-1, exclusive=null, groupRebalance=null, groupRebalancePauseDispatch=null, groupBuckets=null, groupFirstKey=null, lastValue=null, lastValueKey=null, nonDestructive=null, purgeOnNoConsumers=false, enabled=null, consumersBeforeDispatch=null, delayBeforeDispatch=null, consumerPriority=null, autoDelete=null, autoDeleteDelay=null, autoDeleteMessageCount=null, ringSize=null, configurationManaged=null, temporary=false, autoCreateAddress=null, internal=null, transient=null, autoCreated=true, fqqn=null]]
+2026-12-02T23:29:10.614Z  WARN 92923 --- [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /v3/api-docs endpoint is enabled by default. To disable it in production, set the property 'springdoc.api-docs.enabled=false'
+2026-12-02T23:29:10.614Z  WARN 92923 --- [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /swagger-ui.html endpoint is enabled by default. To disable it in production, set the property 'springdoc.swagger-ui.enabled=false'
+2026-12-02T23:29:10.614Z  INFO 92923 --- [vemq-localhost)] org.apache.activemq.audit.base           : AMQ601265: User anonymous@invm:3 is creating a core consumer on target resource ServerSessionImpl(name=2d3db055-eea8-11f1-ac2e-06563519554b,consumers=0,txID=9,remotingConnection=RemotingConnectionImpl [ID=2d3d6231-eea8-11f1-ac2e-06563519554b, clientID=null, nodeID=2d36855c-eea8-11f1-ac2e-06563519554b, transportConnection=InVMConnection [serverID=3, id=2d3d6231-eea8-11f1-ac2e-06563519554b]]) with parameters: [0, queue.points.adjustment, null, 0, false, true, null]
+2026-12-02T23:29:10.616Z  INFO 92923 --- [           main] org.apache.activemq.audit.resource       : AMQ601767: CORE connection 2d3e2587-eea8-11f1-ac2e-06563519554b for user unknown@invm:3 created
+2026-12-02T23:29:10.616Z  INFO 92923 --- [vemq-localhost)] org.apache.activemq.audit.base           : AMQ601267: User anonymous@invm:3 is creating a core session on target resource ActiveMQServerImpl::name=localhost with parameters: [2d3e258a-eea8-11f1-ac2e-06563519554b, null, ****, 102400, RemotingConnectionImpl [ID=2d3e2587-eea8-11f1-ac2e-06563519554b, clientID=null, nodeID=2d36855c-eea8-11f1-ac2e-06563519554b, transportConnection=InVMConnection [serverID=3, id=2d3e2587-eea8-11f1-ac2e-06563519554b]], false, false, false, false, null, org.apache.activemq.artemis.core.protocol.core.impl.CoreSessionCallback@2f0e63da, true, {}]
+2026-12-02T23:29:10.617Z  INFO 92923 --- [vemq-localhost)] org.apache.activemq.audit.base           : AMQ601267: User anonymous@invm:3 is creating a core session on target resource ActiveMQServerImpl::name=localhost with parameters: [2d3e258b-eea8-11f1-ac2e-06563519554b, null, ****, 102400, RemotingConnectionImpl [ID=2d3e2587-eea8-11f1-ac2e-06563519554b, clientID=null, nodeID=2d36855c-eea8-11f1-ac2e-06563519554b, transportConnection=InVMConnection [serverID=3, id=2d3e2587-eea8-11f1-ac2e-06563519554b]], true, true, false, false, null, org.apache.activemq.artemis.core.protocol.core.impl.CoreSessionCallback@3b11d3c3, true, {}]
+2026-12-02T23:29:10.618Z  INFO 92923 --- [vemq-localhost)] org.apache.activemq.audit.message        : AMQ601500: User anonymous@invm:3 sent a message CoreMessage[messageID=21, durable=true, userID=2d3e73ad-eea8-11f1-ac2e-06563519554b, priority=4, timestamp=Wed Dec 02 23:29:10 GMT 2026, expiration=0, durable=true, address=queue.points.adjustment, size=521, properties=TypedProperties[__AMQ_CID=2d3e2589-eea8-11f1-ac2e-06563519554b, _type=com.hotel.hotel_loyalty.messaging.PointsAdjustmentMessage, _AMQ_ROUTING_TYPE=1]]@37968276, context: RoutingContextImpl(Address=queue.points.adjustment, routingType=ANYCAST, PreviousAddress=queue.points.adjustment previousRoute:ANYCAST, reusable=true, version=-2147483636)
+..................................................
+***** durable queues queue.points.adjustment:
+- queueID=12 address:queue.points.adjustment name:queue.points.adjustment filter:null
+***** non durable for queue.points.adjustment:
+..................................................
+, transaction: null
+2026-12-02T23:29:10.618Z  INFO 92923 --- [vemq-localhost)] org.apache.activemq.audit.message        : AMQ601501: User anonymous@invm:3 is consuming a message from queue.points.adjustment: Reference[21]:RELIABLE:CoreMessage[messageID=21, durable=true, userID=2d3e73ad-eea8-11f1-ac2e-06563519554b, priority=4, timestamp=Wed Dec 02 23:29:10 GMT 2026, expiration=0, durable=true, address=queue.points.adjustment, size=521, properties=TypedProperties[__AMQ_CID=2d3e2589-eea8-11f1-ac2e-06563519554b, _type=com.hotel.hotel_loyalty.messaging.PointsAdjustmentMessage, _AMQ_ROUTING_TYPE=1]]@37968276
+2026-12-02T23:29:10.618Z  INFO 92923 --- [           main] c.h.h.s.i.PointsAdjustmentServiceImpl    : points adjustment enqueued: uid=guest, points=300, reason=loyalty bonus
+2026-12-02T23:29:10.619Z  INFO 92923 --- [ntContainer#0-1] c.h.h.m.PointsAdjustmentConsumer         : consuming points adjustment: PointsAdjustmentMessage(uid=guest, pointsChange=300, type=EARN, relatedOrderId=null)
+2026-12-02T23:29:10.619Z  INFO 92923 --- [ntContainer#0-1] c.h.h.m.PointsAdjustmentConsumer         : points adjusted: uid=guest, change=300, newBalance=5300
+2026-12-02T23:29:10.620Z  INFO 92923 --- [vemq-localhost)] org.apache.activemq.audit.message        : AMQ601759: User anonymous@invm:3 added acknowledgement of a message from queue.points.adjustment: CoreMessage[messageID=21, durable=true, userID=2d3e73ad-eea8-11f1-ac2e-06563519554b, priority=4, timestamp=Wed Dec 02 23:29:10 GMT 2026, expiration=0, durable=true, address=queue.points.adjustment, size=521, properties=TypedProperties[__AMQ_CID=2d3e2589-eea8-11f1-ac2e-06563519554b, _type=com.hotel.hotel_loyalty.messaging.PointsAdjustmentMessage, _AMQ_ROUTING_TYPE=1]]@37968276 to transaction: TransactionImpl [xid=null, txID=9, xid=null, state=ACTIVE, createTime=1796254150613(Wed Dec 02 23:29:10 GMT 2026), timeoutSeconds=300, nr operations = 1]@4fa7d092
+2026-12-02T23:29:10.620Z  INFO 92923 --- [vemq-localhost)] org.apache.activemq.audit.message        : AMQ601502: User anonymous@invm:3 acknowledged message from queue.points.adjustment: CoreMessage[messageID=21, durable=true, userID=2d3e73ad-eea8-11f1-ac2e-06563519554b, priority=4, timestamp=Wed Dec 02 23:29:10 GMT 2026, expiration=0, durable=true, address=queue.points.adjustment, size=521, properties=TypedProperties[__AMQ_CID=2d3e2589-eea8-11f1-ac2e-06563519554b, _type=com.hotel.hotel_loyalty.messaging.PointsAdjustmentMessage, _AMQ_ROUTING_TYPE=1]]@37968276, transaction: TransactionImpl [xid=null, txID=9, xid=null, state=COMMITTED, createTime=1796254150613(Wed Dec 02 23:29:10 GMT 2026), timeoutSeconds=300, nr operations = 0]@4fa7d092
+2026-12-02T23:29:11.624Z  INFO 92923 --- [ntContainer#0-1] org.apache.activemq.audit.resource       : AMQ601768: CORE connection 2d3d6231-eea8-11f1-ac2e-06563519554b for user anonymous@invm:3 destroyed
+2026-12-02T23:29:11.625Z  INFO 92923 --- [           main] org.apache.activemq.audit.resource       : AMQ601768: CORE connection 2d3e2587-eea8-11f1-ac2e-06563519554b for user anonymous@invm:3 destroyed
+2026-12-02T23:29:11.628Z  INFO 92923 --- [           main] o.apache.activemq.artemis.core.server    : AMQ221002: Apache ActiveMQ Artemis Message Broker version 2.43.0 [2d36855c-eea8-11f1-ac2e-06563519554b] stopped, uptime 1.062 seconds
+2026-12-02T23:29:11.629Z  INFO 92923 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-5 - Shutdown initiated...
+2026-12-02T23:29:11.629Z  INFO 92923 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-5 - Shutdown completed.
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.370 s -- in com.hotel.hotel_loyalty.messaging.PointsAdjustmentMessagingTest
+[INFO] Running com.hotel.hotel_loyalty.messaging.PointsAdjustmentConsumerTest
+2026-12-02T23:29:11.642Z  INFO 92923 --- [           main] c.h.h.m.PointsAdjustmentConsumer         : consuming points adjustment: PointsAdjustmentMessage(uid=guest, pointsChange=-200, type=REDEEM, relatedOrderId=O-1)
+2026-12-02T23:29:11.644Z  INFO 92923 --- [           main] c.h.h.m.PointsAdjustmentConsumer         : consuming points adjustment: PointsAdjustmentMessage(uid=guest, pointsChange=100, type=EARN, relatedOrderId=null)
+2026-12-02T23:29:11.645Z  INFO 92923 --- [           main] c.h.h.m.PointsAdjustmentConsumer         : consuming points adjustment: PointsAdjustmentMessage(uid=guest, pointsChange=200, type=EARN, relatedOrderId=null)
+2026-12-02T23:29:11.645Z  INFO 92923 --- [           main] c.h.h.m.PointsAdjustmentConsumer         : points adjusted: uid=guest, change=200, newBalance=5200
+2026-12-02T23:29:11.646Z  INFO 92923 --- [           main] c.h.h.m.PointsAdjustmentConsumer         : consuming points adjustment: PointsAdjustmentMessage(uid=nobody, pointsChange=100, type=EARN, relatedOrderId=null)
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.013 s -- in com.hotel.hotel_loyalty.messaging.PointsAdjustmentConsumerTest
+[INFO] Running com.hotel.hotel_loyalty.messaging.RewardDistributionListenerTest
+2026-12-02T23:29:11.647Z  INFO 92923 --- [           main] c.h.h.m.RewardDistributionListener       : reward notification: order=O-1, product=P-003, pointsUsed=800
+2026-12-02T23:29:11.648Z  INFO 92923 --- [           main] c.h.h.m.RewardDistributionListener       : reward distribution step acknowledged for order O-1
+2026-12-02T23:29:11.648Z  INFO 92923 --- [           main] c.h.h.m.RewardDistributionListener       : reward notification: order=O-1, product=P-003, pointsUsed=800
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.001 s -- in com.hotel.hotel_loyalty.messaging.RewardDistributionListenerTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 103, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  9.462 s
+[INFO] Finished at: 2026-12-02T23:29:11Z
+[INFO] ------------------------------------------------------------------------

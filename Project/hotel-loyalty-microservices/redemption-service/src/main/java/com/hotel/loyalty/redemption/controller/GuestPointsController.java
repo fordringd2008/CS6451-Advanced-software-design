@@ -3,10 +3,7 @@ package com.hotel.loyalty.redemption.controller;
 import com.hotel.loyalty.redemption.common.Result;
 import com.hotel.loyalty.redemption.dto.RedemptionRequest;
 import com.hotel.loyalty.redemption.service.GuestPointsService;
-import com.hotel.loyalty.redemption.vo.AccountVO;
-import com.hotel.loyalty.redemption.vo.ConfirmPaymentVO;
 import com.hotel.loyalty.redemption.vo.MyPointsVO;
-import com.hotel.loyalty.redemption.vo.PointsMallVO;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
@@ -22,12 +19,14 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 /**
- * REST endpoints for guest points and product redemption operations.
+ * REST endpoints for the guest use cases owned by redemption-service: UC2 my points and orders,
+ * and UC3 redeem a product (the saga). The points mall and confirm-payment pages moved to
+ * catalog-service, and the account page to identity-service (Service Cutter use-case responsibility).
  *
  * @author Fordring
  * @since 1.0
  */
-@Tag(name = "Guest points", description = "Points mall, points profile and product redemption")
+@Tag(name = "Guest redemption", description = "My points and orders (UC2), product redemption (UC3)")
 @RestController
 @RequestMapping("/api/guest")
 @Validated
@@ -64,12 +63,6 @@ public class GuestPointsController {
         }
     }
 
-    @Operation(summary = "Load points mall")
-    @GetMapping("/{uid}/points-mall")
-    public Result<PointsMallVO> pointsMall(@PathVariable @NotBlank String uid) {
-        checkOwnership(uid);
-        return Result.success(guestPointsService.getPointsMall(uid));
-    }
 
     @Operation(summary = "Load my points")
     @GetMapping("/{uid}/my-points")
@@ -78,20 +71,7 @@ public class GuestPointsController {
         return Result.success(guestPointsService.getMyPoints(uid));
     }
 
-    @Operation(summary = "Load account details")
-    @GetMapping("/{uid}/account")
-    public Result<AccountVO> account(@PathVariable @NotBlank String uid) {
-        checkOwnership(uid);
-        return Result.success(guestPointsService.getAccount(uid));
-    }
 
-    @Operation(summary = "Load payment confirmation")
-    @GetMapping("/{uid}/confirm-payment/{pid}")
-    public Result<ConfirmPaymentVO> confirmPayment(@PathVariable @NotBlank String uid,
-                                                    @PathVariable @NotBlank String pid) {
-        checkOwnership(uid);
-        return Result.success(guestPointsService.getConfirmPayment(uid, pid));
-    }
 
     @Operation(summary = "Redeem a product")
     @PostMapping("/redemptions")
