@@ -1,4 +1,5 @@
-import sys, json, itertools; sys.path.insert(0, '.')
+import sys, json, itertools
+import os, sys; os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'results', 'v2')); sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from sclib import *
 S = json.load(open('step1/step1_rules123.json'))
 UB = UR['B']

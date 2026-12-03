@@ -13,9 +13,10 @@ import json, math, os, itertools
 from collections import Counter, defaultdict
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-ERM = json.load(open(os.path.join(HERE, "input/1_erm.json")))
-UR = {"A": json.load(open(os.path.join(HERE, "input/2_userReps_A_strict.json"))),
-      "B": json.load(open(os.path.join(HERE, "input/2_userReps_B_saga.json")))}
+MODELS = os.path.join(os.path.dirname(HERE), "models", "v2")
+ERM = json.load(open(os.path.join(MODELS, "1_erm.json")))
+UR = {"A": json.load(open(os.path.join(MODELS, "2_userReps_A_strict.json"))),
+      "B": json.load(open(os.path.join(MODELS, "2_userReps_B_saga.json")))}
 NE = [e["name"] + "." + n for e in ERM["entities"] for n in e["nanoentities"]]
 ENTITY_OF = {n: n.split(".")[0] for n in NE}
 UCS = [u["name"] for u in UR["B"]["useCases"]]

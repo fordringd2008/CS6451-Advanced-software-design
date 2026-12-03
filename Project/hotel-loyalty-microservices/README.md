@@ -18,7 +18,7 @@ at `http://localhost:<port>/swagger-ui.html`. Services reference each other's da
 ## Use-case ownership (Service Cutter result)
 
 The service boundaries and the owner of every use case follow the Service Cutter run in
-`../../ServiceCutter-Analysis/` (system #2 with team ownership, Girvan-Newman, 4 services, ARI 1.0 against this design;
+`../../analysis/service-cutter/` (results/v1/RESULTS.md) (system #2 with team ownership, Girvan-Newman, 4 services, ARI 1.0 against this design;
 see `RESULTS.md` section 7 and `figures/fig3_GN4_reproduces_our_4_services.jpg`).
 A use case lives in the service whose data it reads or writes most; data owned elsewhere is read over REST.
 

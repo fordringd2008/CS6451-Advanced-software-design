@@ -1,6 +1,6 @@
 # Architecture audit of hotel-loyalty-microservices
 
-Date: 2 Dec 2026. Checked against the CS6451 Part 2 brief, our split rules (ServiceCutter-Analysis/v2/RULES_v2.md) and the monolith `hotel-loyalty`.
+Date: 2 Dec 2026. Checked against the CS6451 Part 2 brief, our split rules (analysis/service-cutter/config/RULES_v2.md) and the monolith `hotel-loyalty`.
 
 Verdict: the four services meet the brief and our rules. The tests pass and the run shows no functional difference from the monolith. Two dependency cycles remain. They do not break anything, but they lower the MicroValid SCC score and should be stated in the report.
 
@@ -8,7 +8,7 @@ Verdict: the four services meet the brief and our rules. The tests pass and the 
 
 | Requirement in the brief | Status | Evidence |
 |---|---|---|
-| Port the monolith to an MSA using a published approach | Met | Service Cutter (Gysel et al. 2016), run in Docker; rules and steps in `ServiceCutter-Analysis/v2/` |
+| Port the monolith to an MSA using a published approach | Met | Service Cutter (Gysel et al. 2016), run in Docker; rules and steps in `analysis/service-cutter/` |
 | Evaluate the result with software metrics | Met | MicroValid cross-check: `v2/MICROVALID_CROSSCHECK.md`, step 3 ranking |
 | Architecture diagram and implementation excerpts | To include in report | Diagram exists (section 2 figures); code excerpts still to be chosen for the report |
 | Working implementation | Met | 166 tests pass; all four services start in Docker and locally |

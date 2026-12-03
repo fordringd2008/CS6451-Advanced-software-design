@@ -1,4 +1,5 @@
-import json, sys; sys.path.insert(0, '..'); sys.path.insert(0, '.')
+import json, sys
+import os, sys; os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'results', 'v2')); sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from sclib import *
 from collections import Counter
 runs=[parse_line(l) for l in open('step1/runs_raw.txt') if not l.startswith('#')]

@@ -11,16 +11,16 @@ What is counted (all by simple text scanning, no compiler):
 - tables / columns: CREATE TABLE statements in schema.sql
 - tests: from the surefire XML of the last verify-all run (Tools/verify/logs/surefire)
 - outward dependencies: services named in each service's client package (RestClient base URLs)
-MicroValid scores use the port in ServiceCutter-Analysis/v2/sclib.py (Cojocaru et al., 2019).
+MicroValid scores use the port in analysis/service-cutter/scripts/sclib.py (Cojocaru et al., 2019).
 """
-import json, math, os, re, sys, glob
+import json, math, os, re, sys, glob, statistics
 import xml.etree.ElementTree as ET
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 MS = os.path.join(ROOT, "Project", "hotel-loyalty-microservices")
 MONO = os.path.join(ROOT, "Project", "hotel-loyalty")
 SUREFIRE = os.path.join(ROOT, "Tools", "verify", "logs", "surefire")
-sys.path.insert(0, os.path.join(ROOT, "ServiceCutter-Analysis", "v2"))
+sys.path.insert(0, os.path.join(ROOT, "analysis", "service-cutter", "scripts"))
 from sclib import _cv, _norm, _r1  # noqa: E402
 
 SERVICES = ["identity", "points", "catalog", "redemption"]
@@ -115,7 +115,12 @@ def microvalid_code(rows, resp_counts):
     gran = abs(_cv(_norm([r["columns"] for r in rows]), "MEAN") - 1) * 10
     ent = abs(_cv(_norm([len(r["tables"]) for r in rows]), "MEAN") - 1) * 10
     resp = abs(_cv([resp_counts[r["service"]] for r in rows], "MEAN") - 1) * 10
-    return dict(outward_counts=cs, balanced_shortcut=balanced, low_coupling=10.0 if balanced else _r1(coupling_cv),
+    exact = lambda arr: abs(statistics.pstdev(arr) / (sum(arr) / len(arr)) - 1) * 10   # float sum, no int truncation
+    mv_exact = dict(low_coupling=_r1(exact(cs)), granularity=_r1(exact(_norm([r["columns"] for r in rows]))),
+                    entity_cohesion=_r1(exact(_norm([len(r["tables"]) for r in rows]))),
+                    responsibility_cohesion=_r1(exact([resp_counts[r["service"]] for r in rows])))
+    return dict(outward_counts=cs, balanced_shortcut=balanced, exact_cv=mv_exact,
+                low_coupling=10.0 if balanced else _r1(coupling_cv),
                 low_coupling_without_shortcut=_r1(coupling_cv), granularity=_r1(gran),
                 entity_cohesion=_r1(ent), responsibility_cohesion=_r1(resp))
 
