@@ -32,3 +32,6 @@ data/artemis/journal/activemq-data-2.amq
 data/artemis/journal/server.lock
 data/artemis/journal/serverlock.1
 data/artemis/journal/serverlock.2
+
+*.zip
+.DS_Store
