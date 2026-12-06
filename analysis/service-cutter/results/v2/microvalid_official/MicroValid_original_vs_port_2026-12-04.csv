@@ -1,0 +1,64 @@
+rank,candidate,orig_coupling,orig_granularity,orig_entity,orig_responsibility,orig_sum,port_coupling,port_granularity,port_entity,port_responsibility,port_sum
+1,"Account+PaymentMethod | Balance | Order+PointsRule | Product",10,3,7.1,8.1,28.2,10.0,3.0,0.0,8.1,21.1
+2,"Account | Balance | Order+PointsRule | PaymentMethod+Product",10,2.9,7.1,8.1,28.1,10.0,2.9,0.0,8.1,21.0
+3,"Account+PointsRule | Balance | Order | PaymentMethod+Product",10,3,7.1,6.3,26.4,10.0,3.0,0.0,6.3,19.3
+4,"Account+PointsRule | Balance | Order+PaymentMethod | Product",10,2.9,7.1,6.3,26.3,10.0,2.9,0.0,6.3,19.2
+5,"Account+PaymentMethod | Balance | Order | PointsRule+Product",10,3.1,7.1,5.2,25.4,10.0,3.1,0.0,5.2,18.3
+6,"Account | Balance | Order+PaymentMethod | PointsRule+Product",10,2.8,7.1,5.2,25.1,10.0,2.8,0.0,5.2,18.0
+7,"Account | Balance+PaymentMethod | Order+PointsRule | Product",10,2.9,2.6,8.1,23.6,10.0,2.9,0.0,8.1,21.0
+8,"Account | Balance | Order+PaymentMethod+PointsRule | Product",10,2.5,2.6,8.1,23.2,10.0,2.5,0.0,8.1,20.6
+9,"Account+Product | Balance | Order+PaymentMethod | PointsRule",10,2.9,7.1,2.7,22.7,10.0,2.9,0.0,2.7,15.6
+10,"Account+PaymentMethod | Balance+PointsRule | Order | Product",10,3.1,2.6,6.3,22.0,10.0,3.1,0.0,6.3,19.4
+11,"Account | Balance+PointsRule | Order | PaymentMethod+Product",10,3,2.6,6.3,21.9,10.0,3.0,0.0,6.3,19.3
+12,"Account+PointsRule | Balance+PaymentMethod | Order | Product",10,3,2.6,6.3,21.9,10.0,3.0,0.0,6.3,19.3
+13,"Account+PaymentMethod+PointsRule | Balance | Order | Product",10,2.9,2.6,6.3,21.8,10.0,2.9,0.0,6.3,19.2
+14,"Account | Balance+PointsRule | Order+PaymentMethod | Product",10,2.8,2.6,6.3,21.7,10.0,2.8,0.0,6.3,19.1
+15,"Account | Balance+PaymentMethod | Order | PointsRule+Product",10,3,2.6,5.2,20.8,10.0,3.0,0.0,5.2,18.2
+16,"Account | Balance | Order | PaymentMethod+PointsRule+Product",10,2.7,2.6,5.2,20.5,10.0,2.7,0.0,5.2,17.9
+17,"Account | Balance+PaymentMethod+PointsRule | Order | Product",10,2.7,1.4,6.3,20.4,10.0,2.7,0.0,6.3,19.0
+18,"Account+PaymentMethod+Product | Balance | Order | PointsRule",10,3,2.6,2.7,18.3,10.0,3.0,0.0,2.7,15.7
+19,"Account+Product | Balance+PaymentMethod | Order | PointsRule",10,3,2.6,2.7,18.3,10.0,3.0,0.0,2.7,15.7
+20,"Account+Order | Balance | PaymentMethod+Product | PointsRule",3.4,3,7.1,4.2,17.7,3.4,3.0,0.0,4.2,10.6
+21,"Account+Order | Balance | PaymentMethod+PointsRule | Product",2.6,2.9,7.1,4.2,16.8,2.6,2.9,0.0,4.2,9.7
+22,"Account+Product | Balance | Order | PaymentMethod+PointsRule",3.9,2.9,7.1,2.7,16.6,3.9,2.9,0.0,2.7,9.5
+23,"Account | Balance | Order+PaymentMethod | PointsRule | Product",3.7,2.5,4.5,5.8,16.5,3.7,2.5,0.0,5.8,12.0
+24,"Account | Balance | Order | PaymentMethod+Product | PointsRule",3.7,2.4,4.5,5.8,16.4,3.7,2.4,0.0,5.8,11.9
+25,"Account+PaymentMethod | Balance | Order | PointsRule | Product",3.7,2.2,4.5,5.8,16.2,3.7,2.2,0.0,5.8,11.7
+26,"Account | Balance | Order | PaymentMethod+PointsRule | Product",3.2,2.5,4.5,5.8,16.0,3.2,2.5,0.0,5.8,11.5
+27,"Account+PaymentMethod | Balance | Order+Product | PointsRule",2.9,3.1,7.1,2.7,15.8,2.9,3.1,0.0,2.7,8.7
+28,"Account+PaymentMethod | Balance+Order | PointsRule | Product",3.4,3.1,2.6,6.3,15.4,3.4,3.1,0.0,6.3,12.8
+29,"Account | Balance+Order | PaymentMethod+Product | PointsRule",3.4,3,2.6,6.3,15.3,3.4,3.0,0.0,6.3,12.7
+30,"Account+Product | Balance | Order+PointsRule | PaymentMethod",3.9,2.1,7.1,2.1,15.2,3.9,2.1,0.0,5.3,11.3
+31,"Account | Balance+Order | PaymentMethod+PointsRule | Product",2.6,2.8,2.6,6.3,14.3,2.6,2.8,0.0,6.3,11.7
+32,"Account | Balance | Order+PointsRule | PaymentMethod | Product",3.2,1.9,4.5,4.6,14.2,3.2,1.9,0.0,8.1,13.2
+33,"Account | Balance | Order+Product | PaymentMethod+PointsRule",1.3,2.8,7.1,2.7,13.9,1.3,2.8,0.0,2.7,6.8
+34,"Account+Order | Balance | PaymentMethod | PointsRule+Product",2.6,2,7.1,2.1,13.8,2.6,2.0,0.0,5.3,9.9
+35,"Account | Balance+Order+PaymentMethod | PointsRule | Product",3.4,2.7,1.4,6.3,13.8,3.4,2.7,0.0,6.3,12.4
+36,"Account | Balance+PaymentMethod | Order | PointsRule | Product",3.7,2.4,1.9,5.8,13.8,3.7,2.4,0.0,5.8,11.9
+37,"Account+PointsRule | Balance | Order | PaymentMethod | Product",3.2,2.1,4.5,3.5,13.3,3.2,2.1,0.0,6.3,11.6
+38,"Account+Order | Balance+PaymentMethod | PointsRule | Product",3.4,3,2.6,4.2,13.2,3.4,3.0,0.0,4.2,10.6
+39,"Account+Order+PaymentMethod | Balance | PointsRule | Product",3.4,2.9,2.6,4.2,13.1,3.4,2.9,0.0,4.2,10.5
+40,"Account | Balance+Order | PaymentMethod | PointsRule+Product",2.6,4,2.6,3.4,12.6,2.6,4.0,0.0,7.3,13.9
+41,"Account | Balance | Order | PaymentMethod | PointsRule+Product",3.2,2,4.5,2.6,12.3,3.2,2.0,0.0,5.2,10.4
+42,"Account+PointsRule | Balance | Order+Product | PaymentMethod",1.3,2,7.1,1.5,11.9,1.3,2.0,0.0,4.6,7.9
+43,"Account+PointsRule | Balance+Order | PaymentMethod | Product",2.6,2,2.6,4.2,11.4,2.6,2.0,0.0,10.0,14.6
+44,"Account | Balance+PaymentMethod | Order+Product | PointsRule",2.9,3,2.6,2.7,11.2,2.9,3.0,0.0,2.7,8.6
+45,"Account | Balance+Product | Order | PaymentMethod | PointsRule",4.6,2.1,1.9,2.4,11.0,4.6,2.1,0.0,2.8,9.5
+46,"Account | Balance | Order+PaymentMethod+Product | PointsRule",2.9,2.7,2.6,2.7,10.9,2.9,2.7,0.0,2.7,8.3
+47,"Account+Order | Balance+PointsRule | PaymentMethod | Product",2.6,2,2.6,3.4,10.6,2.6,2.0,0.0,7.3,11.9
+48,"Account | Balance+PointsRule | Order | PaymentMethod | Product",3.2,2,1.9,3.5,10.6,3.2,2.0,0.0,6.3,11.5
+49,"Account | Balance | Order | PaymentMethod | PointsRule | Product",1.3,3.5,2.2,3.6,10.6,1.3,3.5,0.0,5.8,10.6
+50,"Account+PointsRule | Balance+Product | Order | PaymentMethod",2.2,4.5,2.6,1.1,10.4,2.2,4.5,0.0,6.7,13.4
+51,"Account+Product | Balance+PointsRule | Order | PaymentMethod",3.9,2.2,2.6,1.5,10.2,3.9,2.2,0.0,4.6,10.7
+52,"Account | Balance+PointsRule | Order+Product | PaymentMethod",1.3,4,2.6,2.1,10.0,1.3,4.0,0.0,5.3,10.6
+53,"Account+Order | Balance+Product | PaymentMethod | PointsRule",0,4.5,2.6,2.1,9.2,0.0,4.5,0.0,5.3,9.8
+54,"Account+Order | Balance | PaymentMethod | PointsRule | Product",0.3,2.1,4.5,1.8,8.7,0.3,2.1,0.0,4.2,6.6
+55,"Account+Product | Balance | Order | PaymentMethod | PointsRule",1.5,2.2,4.5,0.4,8.6,1.5,2.2,0.0,2.7,6.4
+56,"Account | Balance | Order+Product | PaymentMethod | PointsRule",1,2,4.5,0.4,7.9,1.0,2.0,0.0,2.7,5.7
+57,"Account | Balance+Product | Order | PaymentMethod+PointsRule",2.2,2.9,2.6,0.1,7.8,2.2,2.9,0.0,2.8,7.9
+58,"Account | Balance+Order | PaymentMethod | PointsRule | Product",0.3,2,1.9,3.5,7.7,0.3,2.0,0.0,6.3,8.6
+59,"Account+PaymentMethod | Balance+Product | Order | PointsRule",1.1,3.1,2.6,0.1,6.9,1.1,3.1,0.0,2.8,7.0
+60,"Account | Balance+Product | Order+PointsRule | PaymentMethod",2.2,1.9,2.6,0.1,6.8,2.2,1.9,0.0,2.8,6.9
+61,"Account | Balance+Product | Order+PaymentMethod | PointsRule",1.1,2.9,2.6,0.1,6.7,1.1,2.9,0.0,2.8,6.8
+62,"Account+Product | Balance+Order | PaymentMethod | PointsRule",0,2.2,2.6,1.5,6.3,0.0,2.2,0.0,4.6,6.8
+63,"Account | Balance+PaymentMethod+Product | Order | PointsRule",1.1,2.9,1.4,0.1,5.5,1.1,2.9,0.0,2.8,6.8

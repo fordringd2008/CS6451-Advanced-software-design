@@ -1,0 +1,443 @@
+[
+ {
+  "candidate": "Account | Balance | Order | PaymentMethod+PointsRule+Product",
+  "low_coupling": 10,
+  "granularity": 2.7,
+  "entity_cohesion": 2.6,
+  "responsibility_cohesion": 5.2
+ },
+ {
+  "candidate": "Account | Balance | Order+PaymentMethod | PointsRule+Product",
+  "low_coupling": 10,
+  "granularity": 2.8,
+  "entity_cohesion": 7.1,
+  "responsibility_cohesion": 5.2
+ },
+ {
+  "candidate": "Account | Balance+Order | PaymentMethod | PointsRule+Product",
+  "low_coupling": 2.6,
+  "granularity": 4,
+  "entity_cohesion": 2.6,
+  "responsibility_cohesion": 3.4
+ },
+ {
+  "candidate": "Account | Balance+PaymentMethod | Order | PointsRule+Product",
+  "low_coupling": 10,
+  "granularity": 3,
+  "entity_cohesion": 2.6,
+  "responsibility_cohesion": 5.2
+ },
+ {
+  "candidate": "Account+Order | Balance | PaymentMethod | PointsRule+Product",
+  "low_coupling": 2.6,
+  "granularity": 2,
+  "entity_cohesion": 7.1,
+  "responsibility_cohesion": 2.1
+ },
+ {
+  "candidate": "Account+PaymentMethod | Balance | Order | PointsRule+Product",
+  "low_coupling": 10,
+  "granularity": 3.1,
+  "entity_cohesion": 7.1,
+  "responsibility_cohesion": 5.2
+ },
+ {
+  "candidate": "Account | Balance | Order | PaymentMethod | PointsRule+Product",
+  "low_coupling": 3.2,
+  "granularity": 2,
+  "entity_cohesion": 4.5,
+  "responsibility_cohesion": 2.6
+ },
+ {
+  "candidate": "Account | Balance | Order+PaymentMethod+PointsRule | Product",
+  "low_coupling": 10,
+  "granularity": 2.5,
+  "entity_cohesion": 2.6,
+  "responsibility_cohesion": 8.1
+ },
+ {
+  "candidate": "Account | Balance | Order+Product | PaymentMethod+PointsRule",
+  "low_coupling": 1.3,
+  "granularity": 2.8,
+  "entity_cohesion": 7.1,
+  "responsibility_cohesion": 2.7
+ },
+ {
+  "candidate": "Account | Balance+Order | PaymentMethod+PointsRule | Product",
+  "low_coupling": 2.6,
+  "granularity": 2.8,
+  "entity_cohesion": 2.6,
+  "responsibility_cohesion": 6.3
+ },
+ {
+  "candidate": "Account | Balance+PaymentMethod+PointsRule | Order | Product",
+  "low_coupling": 10,
+  "granularity": 2.7,
+  "entity_cohesion": 1.4,
+  "responsibility_cohesion": 6.3
+ },
+ {
+  "candidate": "Account | Balance+Product | Order | PaymentMethod+PointsRule",
+  "low_coupling": 2.2,
+  "granularity": 2.9,
+  "entity_cohesion": 2.6,
+  "responsibility_cohesion": 0.1
+ },
+ {
+  "candidate": "Account+Order | Balance | PaymentMethod+PointsRule | Product",
+  "low_coupling": 2.6,
+  "granularity": 2.9,
+  "entity_cohesion": 7.1,
+  "responsibility_cohesion": 4.2
+ },
+ {
+  "candidate": "Account+PaymentMethod+PointsRule | Balance | Order | Product",
+  "low_coupling": 10,
+  "granularity": 2.9,
+  "entity_cohesion": 2.6,
+  "responsibility_cohesion": 6.3
+ },
+ {
+  "candidate": "Account+Product | Balance | Order | PaymentMethod+PointsRule",
+  "low_coupling": 3.9,
+  "granularity": 2.9,
+  "entity_cohesion": 7.1,
+  "responsibility_cohesion": 2.7
+ },
+ {
+  "candidate": "Account | Balance | Order | PaymentMethod+PointsRule | Product",
+  "low_coupling": 3.2,
+  "granularity": 2.5,
+  "entity_cohesion": 4.5,
+  "responsibility_cohesion": 5.8
+ },
+ {
+  "candidate": "Account | Balance | Order+PointsRule | PaymentMethod+Product",
+  "low_coupling": 10,
+  "granularity": 2.9,
+  "entity_cohesion": 7.1,
+  "responsibility_cohesion": 8.1
+ },
+ {
+  "candidate": "Account | Balance | Order+PaymentMethod+Product | PointsRule",
+  "low_coupling": 2.9,
+  "granularity": 2.7,
+  "entity_cohesion": 2.6,
+  "responsibility_cohesion": 2.7
+ },
+ {
+  "candidate": "Account | Balance+Order | PaymentMethod+Product | PointsRule",
+  "low_coupling": 3.4,
+  "granularity": 3,
+  "entity_cohesion": 2.6,
+  "responsibility_cohesion": 6.3
+ },
+ {
+  "candidate": "Account | Balance+PointsRule | Order | PaymentMethod+Product",
+  "low_coupling": 10,
+  "granularity": 3,
+  "entity_cohesion": 2.6,
+  "responsibility_cohesion": 6.3
+ },
+ {
+  "candidate": "Account | Balance+PaymentMethod+Product | Order | PointsRule",
+  "low_coupling": 1.1,
+  "granularity": 2.9,
+  "entity_cohesion": 1.4,
+  "responsibility_cohesion": 0.1
+ },
+ {
+  "candidate": "Account+Order | Balance | PaymentMethod+Product | PointsRule",
+  "low_coupling": 3.4,
+  "granularity": 3,
+  "entity_cohesion": 7.1,
+  "responsibility_cohesion": 4.2
+ },
+ {
+  "candidate": "Account+PointsRule | Balance | Order | PaymentMethod+Product",
+  "low_coupling": 10,
+  "granularity": 3,
+  "entity_cohesion": 7.1,
+  "responsibility_cohesion": 6.3
+ },
+ {
+  "candidate": "Account+PaymentMethod+Product | Balance | Order | PointsRule",
+  "low_coupling": 10,
+  "granularity": 3,
+  "entity_cohesion": 2.6,
+  "responsibility_cohesion": 2.7
+ },
+ {
+  "candidate": "Account | Balance | Order | PaymentMethod+Product | PointsRule",
+  "low_coupling": 3.7,
+  "granularity": 2.4,
+  "entity_cohesion": 4.5,
+  "responsibility_cohesion": 5.8
+ },
+ {
+  "candidate": "Account | Balance+Order+PaymentMethod | PointsRule | Product",
+  "low_coupling": 3.4,
+  "granularity": 2.7,
+  "entity_cohesion": 1.4,
+  "responsibility_cohesion": 6.3
+ },
+ {
+  "candidate": "Account | Balance+PointsRule | Order+PaymentMethod | Product",
+  "low_coupling": 10,
+  "granularity": 2.8,
+  "entity_cohesion": 2.6,
+  "responsibility_cohesion": 6.3
+ },
+ {
+  "candidate": "Account | Balance+Product | Order+PaymentMethod | PointsRule",
+  "low_coupling": 1.1,
+  "granularity": 2.9,
+  "entity_cohesion": 2.6,
+  "responsibility_cohesion": 0.1
+ },
+ {
+  "candidate": "Account+Order+PaymentMethod | Balance | PointsRule | Product",
+  "low_coupling": 3.4,
+  "granularity": 2.9,
+  "entity_cohesion": 2.6,
+  "responsibility_cohesion": 4.2
+ },
+ {
+  "candidate": "Account+PointsRule | Balance | Order+PaymentMethod | Product",
+  "low_coupling": 10,
+  "granularity": 2.9,
+  "entity_cohesion": 7.1,
+  "responsibility_cohesion": 6.3
+ },
+ {
+  "candidate": "Account+Product | Balance | Order+PaymentMethod | PointsRule",
+  "low_coupling": 10,
+  "granularity": 2.9,
+  "entity_cohesion": 7.1,
+  "responsibility_cohesion": 2.7
+ },
+ {
+  "candidate": "Account | Balance | Order+PaymentMethod | PointsRule | Product",
+  "low_coupling": 3.7,
+  "granularity": 2.5,
+  "entity_cohesion": 4.5,
+  "responsibility_cohesion": 5.8
+ },
+ {
+  "candidate": "Account | Balance+PaymentMethod | Order+PointsRule | Product",
+  "low_coupling": 10,
+  "granularity": 2.9,
+  "entity_cohesion": 2.6,
+  "responsibility_cohesion": 8.1
+ },
+ {
+  "candidate": "Account | Balance+Product | Order+PointsRule | PaymentMethod",
+  "low_coupling": 2.2,
+  "granularity": 1.9,
+  "entity_cohesion": 2.6,
+  "responsibility_cohesion": 0.1
+ },
+ {
+  "candidate": "Account+PaymentMethod | Balance | Order+PointsRule | Product",
+  "low_coupling": 10,
+  "granularity": 3,
+  "entity_cohesion": 7.1,
+  "responsibility_cohesion": 8.1
+ },
+ {
+  "candidate": "Account+Product | Balance | Order+PointsRule | PaymentMethod",
+  "low_coupling": 3.9,
+  "granularity": 2.1,
+  "entity_cohesion": 7.1,
+  "responsibility_cohesion": 2.1
+ },
+ {
+  "candidate": "Account | Balance | Order+PointsRule | PaymentMethod | Product",
+  "low_coupling": 3.2,
+  "granularity": 1.9,
+  "entity_cohesion": 4.5,
+  "responsibility_cohesion": 4.6
+ },
+ {
+  "candidate": "Account | Balance+PaymentMethod | Order+Product | PointsRule",
+  "low_coupling": 2.9,
+  "granularity": 3,
+  "entity_cohesion": 2.6,
+  "responsibility_cohesion": 2.7
+ },
+ {
+  "candidate": "Account | Balance+PointsRule | Order+Product | PaymentMethod",
+  "low_coupling": 1.3,
+  "granularity": 4,
+  "entity_cohesion": 2.6,
+  "responsibility_cohesion": 2.1
+ },
+ {
+  "candidate": "Account+PaymentMethod | Balance | Order+Product | PointsRule",
+  "low_coupling": 2.9,
+  "granularity": 3.1,
+  "entity_cohesion": 7.1,
+  "responsibility_cohesion": 2.7
+ },
+ {
+  "candidate": "Account+PointsRule | Balance | Order+Product | PaymentMethod",
+  "low_coupling": 1.3,
+  "granularity": 2,
+  "entity_cohesion": 7.1,
+  "responsibility_cohesion": 1.5
+ },
+ {
+  "candidate": "Account | Balance | Order+Product | PaymentMethod | PointsRule",
+  "low_coupling": 1,
+  "granularity": 2,
+  "entity_cohesion": 4.5,
+  "responsibility_cohesion": 0.4
+ },
+ {
+  "candidate": "Account+PaymentMethod | Balance+Order | PointsRule | Product",
+  "low_coupling": 3.4,
+  "granularity": 3.1,
+  "entity_cohesion": 2.6,
+  "responsibility_cohesion": 6.3
+ },
+ {
+  "candidate": "Account+PointsRule | Balance+Order | PaymentMethod | Product",
+  "low_coupling": 2.6,
+  "granularity": 2,
+  "entity_cohesion": 2.6,
+  "responsibility_cohesion": 4.2
+ },
+ {
+  "candidate": "Account+Product | Balance+Order | PaymentMethod | PointsRule",
+  "low_coupling": 0,
+  "granularity": 2.2,
+  "entity_cohesion": 2.6,
+  "responsibility_cohesion": 1.5
+ },
+ {
+  "candidate": "Account | Balance+Order | PaymentMethod | PointsRule | Product",
+  "low_coupling": 0.3,
+  "granularity": 2,
+  "entity_cohesion": 1.9,
+  "responsibility_cohesion": 3.5
+ },
+ {
+  "candidate": "Account+Order | Balance+PaymentMethod | PointsRule | Product",
+  "low_coupling": 3.4,
+  "granularity": 3,
+  "entity_cohesion": 2.6,
+  "responsibility_cohesion": 4.2
+ },
+ {
+  "candidate": "Account+PointsRule | Balance+PaymentMethod | Order | Product",
+  "low_coupling": 10,
+  "granularity": 3,
+  "entity_cohesion": 2.6,
+  "responsibility_cohesion": 6.3
+ },
+ {
+  "candidate": "Account+Product | Balance+PaymentMethod | Order | PointsRule",
+  "low_coupling": 10,
+  "granularity": 3,
+  "entity_cohesion": 2.6,
+  "responsibility_cohesion": 2.7
+ },
+ {
+  "candidate": "Account | Balance+PaymentMethod | Order | PointsRule | Product",
+  "low_coupling": 3.7,
+  "granularity": 2.4,
+  "entity_cohesion": 1.9,
+  "responsibility_cohesion": 5.8
+ },
+ {
+  "candidate": "Account+Order | Balance+PointsRule | PaymentMethod | Product",
+  "low_coupling": 2.6,
+  "granularity": 2,
+  "entity_cohesion": 2.6,
+  "responsibility_cohesion": 3.4
+ },
+ {
+  "candidate": "Account+PaymentMethod | Balance+PointsRule | Order | Product",
+  "low_coupling": 10,
+  "granularity": 3.1,
+  "entity_cohesion": 2.6,
+  "responsibility_cohesion": 6.3
+ },
+ {
+  "candidate": "Account+Product | Balance+PointsRule | Order | PaymentMethod",
+  "low_coupling": 3.9,
+  "granularity": 2.2,
+  "entity_cohesion": 2.6,
+  "responsibility_cohesion": 1.5
+ },
+ {
+  "candidate": "Account | Balance+PointsRule | Order | PaymentMethod | Product",
+  "low_coupling": 3.2,
+  "granularity": 2,
+  "entity_cohesion": 1.9,
+  "responsibility_cohesion": 3.5
+ },
+ {
+  "candidate": "Account+Order | Balance+Product | PaymentMethod | PointsRule",
+  "low_coupling": 0,
+  "granularity": 4.5,
+  "entity_cohesion": 2.6,
+  "responsibility_cohesion": 2.1
+ },
+ {
+  "candidate": "Account+PaymentMethod | Balance+Product | Order | PointsRule",
+  "low_coupling": 1.1,
+  "granularity": 3.1,
+  "entity_cohesion": 2.6,
+  "responsibility_cohesion": 0.1
+ },
+ {
+  "candidate": "Account+PointsRule | Balance+Product | Order | PaymentMethod",
+  "low_coupling": 2.2,
+  "granularity": 4.5,
+  "entity_cohesion": 2.6,
+  "responsibility_cohesion": 1.1
+ },
+ {
+  "candidate": "Account | Balance+Product | Order | PaymentMethod | PointsRule",
+  "low_coupling": 4.6,
+  "granularity": 2.1,
+  "entity_cohesion": 1.9,
+  "responsibility_cohesion": 2.4
+ },
+ {
+  "candidate": "Account+Order | Balance | PaymentMethod | PointsRule | Product",
+  "low_coupling": 0.3,
+  "granularity": 2.1,
+  "entity_cohesion": 4.5,
+  "responsibility_cohesion": 1.8
+ },
+ {
+  "candidate": "Account+PaymentMethod | Balance | Order | PointsRule | Product",
+  "low_coupling": 3.7,
+  "granularity": 2.2,
+  "entity_cohesion": 4.5,
+  "responsibility_cohesion": 5.8
+ },
+ {
+  "candidate": "Account+PointsRule | Balance | Order | PaymentMethod | Product",
+  "low_coupling": 3.2,
+  "granularity": 2.1,
+  "entity_cohesion": 4.5,
+  "responsibility_cohesion": 3.5
+ },
+ {
+  "candidate": "Account+Product | Balance | Order | PaymentMethod | PointsRule",
+  "low_coupling": 1.5,
+  "granularity": 2.2,
+  "entity_cohesion": 4.5,
+  "responsibility_cohesion": 0.4
+ },
+ {
+  "candidate": "Account | Balance | Order | PaymentMethod | PointsRule | Product",
+  "low_coupling": 1.3,
+  "granularity": 3.5,
+  "entity_cohesion": 2.2,
+  "responsibility_cohesion": 3.6
+ }
+]

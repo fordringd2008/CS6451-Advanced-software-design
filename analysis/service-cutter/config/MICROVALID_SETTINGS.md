@@ -1,9 +1,13 @@
 # MicroValid settings
 
-We did **not** run the original MicroValid program (github.com/michelcojocaru/MasterProject, Java).
+At first we did **not** run the original MicroValid program (github.com/michelcojocaru/MasterProject, Java).
 We ported its tests to Python (`scripts/sclib.py`, function `microvalid`) from the published source, so they could be
 applied to Service Cutter partitions and, later, to the implemented code. The exact commit of the MicroValid source we
 read was **not recorded**.
+
+On 4 Dec 2026 we also ran the original program (branch `master`, commit `1a0fb49`) on the 63 step-3 candidates;
+see `results/v2/microvalid_official/`. Low coupling and granularity match the port for all 63 candidates. Entity cohesion
+and responsibility cohesion differ, as noted in the table below.
 
 Ported tests and how the port follows the original code:
 
@@ -11,8 +15,8 @@ Ported tests and how the port follows the original code:
 |---|---|---|
 | Low coupling | DEPENDENCIES_COMPOSITION_TEST | outward dependencies (Service Cutter relations, or calls in the code) |
 | Granularity | NANOENTITIES_COMPOSITION_TEST | nanoentities (model) or table columns (code), divided by the largest count |
-| Entity cohesion | ENTITIES_COMPOSITION_TEST | entities (model) or tables (code), divided by the largest count; 0 if an entity is in two services |
-| Responsibility cohesion | RESPONSIBILITIES_COMPOSITION_TEST | use cases; services without a use case are left out |
+| Entity cohesion | ENTITIES_COMPOSITION_TEST | entities (model) or tables (code), divided by the largest count; 0 if an entity is in two services (the original source has this check, but a coding error stops it from running, so the original program does not give 0) |
+| Responsibility cohesion | RESPONSIBILITIES_COMPOSITION_TEST | use cases; services without a use case are left out (the original program counts them as 0; this differs for 26 of the 63 candidates) |
 | Cycles (code level only) | SCC test | strongly connected components / number of services x 10 |
 
 Each score = |CV - 1| x 10, rounded to one decimal (half-even). Kept from the original code on purpose:
