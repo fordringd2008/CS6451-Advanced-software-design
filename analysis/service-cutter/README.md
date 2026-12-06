@@ -57,7 +57,7 @@ Code-level metrics (report Tables 5.1 "Code level", 5.2) are made outside this f
 | File | Content | Tool | Date | Used for in the report |
 |---|---|---|---|---|
 | `config/PRIORITIES_AND_PARAMETERS.md` | Priorities per system (v2: all default; v1: three profiles plus the tuned profile), algorithm parameters, number of runs | Service Cutter | 2 Dec 2026 | §2.3.2 "default priorities", Figure 2.1 caption "Shared Owner XL and three criteria set to IGNORE" |
-| `config/RULES_v2.md` | Decision rules 0-6 as executed, rule 1b marked as added after step 1 | our rules | 2 Dec 2026 | Table 2.1 |
+| `config/RULES_v2.md` | Decision rules 0-6 as executed, rule 1b marked as added after step 1 | our rules | 2 Dec 2026 | Table 2.2 |
 | `config/MICROVALID_SETTINGS.md` | Which MicroValid tests were ported, MEAN vs MEDIAN, service order | MicroValid port | 2-3 Dec 2026 | §5.1, Table 5.1, §6.2 |
 
 ### results/
@@ -72,7 +72,7 @@ Code-level metrics (report Tables 5.1 "Code level", 5.2) are made outside this f
 | `results/v2/step2/STEP2_RESULTS.md` | Readable summary of step 2 | | 2 Dec 2026 | same |
 | `results/v2/step3/step3_candidates.json` | All 81 merge candidates with rule 1-2 results and MicroValid scores (MEAN, MEDIAN, min-max coupling, Borda) | `scripts/step3_enumerate_rank.py` | 2 Dec 2026, re-run 3 Dec | §2.3.2 "Of all 81 possible merges, 63 pass rules 1 and 2", "four best MicroValid sums lie within 0.5"; Table 5.1 "Model level" (implemented design PPT4: 10.0, range 6.5-10.0; 2.8; 0.0; 6.3); §6.2 "6.5 to 10.0" |
 | `results/v2/step3/STEP3_RESULTS.md` | Readable summary of step 3 | | 2 Dec 2026 | same |
-| `results/v2/step4_5/STEP4_5_RESULTS.md` | Rule 6 decision and comparison with the implemented services | by hand from step 3 | 2 Dec 2026 | §2.3.2 last sentence (selected candidate), Table 2.2, §2.3.3 |
+| `results/v2/step4_5/STEP4_5_RESULTS.md` | Rule 6 decision and comparison with the implemented services | by hand from step 3 | 2 Dec 2026 | §2.3.2 last sentence (selected candidate), Table 2.3, §2.3.3 |
 | `results/v2/MICROVALID_CROSSCHECK.md` | Why our port's scores differ from numbers we had before (duplicate-entity rule, balanced shortcut), and how they compare with the official program | MicroValid port; official MicroValid | 2 Dec 2026; official-program section added 6 Dec | §6.2 MicroValid paragraph; §5.1 |
 | `results/v2/README_v2_original.md` | The original index of the v2 folder (paths refer to the old layout `ServiceCutter-Analysis/v2/`) | | 2 Dec 2026 | none |
 | `results/v1/RESULTS.md` | v1 notes: inputs, priority profiles, runs R1-R7 with Rand index, priority search (sections 7.1-7.4) | Service Cutter | 2 Dec 2026 | Figure 2.1; §6.2 "by tuning them" |
