@@ -1,4 +1,4 @@
-== Wed Dec  2 18:50:53 GMT 2026  Starting hotel-loyalty (monolith) in Docker
+== Mon Dec  7 14:15:25 GMT 2026  Starting hotel-loyalty (monolith) in Docker
 == Building image (first time: several minutes to download Maven dependencies)
  Image hotel-loyalty-monolith:latest Building 
 #1 [internal] load local bake definitions
@@ -10,53 +10,47 @@
 #2 DONE 0.0s
 
 #3 [internal] load metadata for docker.io/library/maven:3.9-eclipse-temurin-21
-#3 ...
+#3 DONE 0.6s
 
-#4 [auth] library/maven:pull token for registry-1.docker.io
+#4 [internal] load .dockerignore
+#4 transferring context: 79B done
 #4 DONE 0.0s
 
-#3 [internal] load metadata for docker.io/library/maven:3.9-eclipse-temurin-21
-#3 DONE 0.8s
-
-#5 [internal] load .dockerignore
-#5 transferring context: 79B done
+#5 [1/6] FROM docker.io/library/maven:3.9-eclipse-temurin-21@sha256:99e61abcff91a9b1333463bd8451fb18495d6eba9250ac66a338b518f8278320
+#5 resolve docker.io/library/maven:3.9-eclipse-temurin-21@sha256:99e61abcff91a9b1333463bd8451fb18495d6eba9250ac66a338b518f8278320 done
 #5 DONE 0.0s
 
-#6 [1/6] FROM docker.io/library/maven:3.9-eclipse-temurin-21@sha256:99e61abcff91a9b1333463bd8451fb18495d6eba9250ac66a338b518f8278320
-#6 resolve docker.io/library/maven:3.9-eclipse-temurin-21@sha256:99e61abcff91a9b1333463bd8451fb18495d6eba9250ac66a338b518f8278320 0.0s done
+#6 [internal] load build context
+#6 transferring context: 13.21kB done
 #6 DONE 0.0s
 
-#7 [internal] load build context
-#7 transferring context: 13.21kB done
-#7 DONE 0.0s
+#7 [5/6] COPY src ./src
+#7 CACHED
 
-#8 [4/6] RUN mvn -B -q dependency:go-offline || true
+#8 [2/6] WORKDIR /app
 #8 CACHED
 
 #9 [3/6] COPY pom.xml .
 #9 CACHED
 
-#10 [2/6] WORKDIR /app
+#10 [4/6] RUN mvn -B -q dependency:go-offline || true
 #10 CACHED
 
-#11 [5/6] COPY src ./src
+#11 [6/6] RUN mvn -B -q -DskipTests package
 #11 CACHED
 
-#12 [6/6] RUN mvn -B -q -DskipTests package
-#12 CACHED
+#12 exporting to image
+#12 exporting layers done
+#12 exporting manifest sha256:1f32de173e652cca0b49068fc30b4add94dc0ec7fa55cd0180b72c1a40d1cd07 done
+#12 exporting config sha256:149c6f06e4d88d281de48e8c2a22dd2dc06b5089c52c4c72fa8fc966807603b9 done
+#12 exporting attestation manifest sha256:bbe3f5cfc967d94cdf55f3a159b9ef189f4ca0a626110417b327b44fd917c256 done
+#12 exporting manifest list sha256:e3feba4c3955e730d7c48742a153be75849fa9c2a0ce5c5485d2301dd87111b0 done
+#12 naming to docker.io/library/hotel-loyalty-monolith:latest done
+#12 unpacking to docker.io/library/hotel-loyalty-monolith:latest done
+#12 DONE 0.0s
 
-#13 exporting to image
-#13 exporting layers done
-#13 exporting manifest sha256:1f32de173e652cca0b49068fc30b4add94dc0ec7fa55cd0180b72c1a40d1cd07 done
-#13 exporting config sha256:149c6f06e4d88d281de48e8c2a22dd2dc06b5089c52c4c72fa8fc966807603b9 done
-#13 exporting attestation manifest sha256:8d623c1f44c4dfd7a351389ba5f24a88d702a2cdea18af21cd42aaf6f50a8be0 done
-#13 exporting manifest list sha256:1a2e8c8ea7bb468657dda27e376d0b0b49d7cbef4879dbdd7b1bd6e9a4a41137 done
-#13 naming to docker.io/library/hotel-loyalty-monolith:latest done
-#13 unpacking to docker.io/library/hotel-loyalty-monolith:latest done
+#13 resolving provenance for metadata file
 #13 DONE 0.0s
-
-#14 resolving provenance for metadata file
-#14 DONE 0.0s
  Image hotel-loyalty-monolith:latest Built 
  Network hotel-loyalty_default Creating 
  Network hotel-loyalty_default Creating 
@@ -68,6 +62,6 @@
  Container hotel-loyalty-monolith Started 
 == Waiting for http://localhost:8080 ...
 NAME                     IMAGE                           COMMAND                  SERVICE         CREATED         STATUS         PORTS
-hotel-loyalty-monolith   hotel-loyalty-monolith:latest   "/usr/local/bin/mvn-…"   hotel-loyalty   4 seconds ago   Up 3 seconds   0.0.0.0:8080->8080/tcp, [::]:8080->8080/tcp
+hotel-loyalty-monolith   hotel-loyalty-monolith:latest   "/usr/local/bin/mvn-…"   hotel-loyalty   7 seconds ago   Up 6 seconds   0.0.0.0:8080->8080/tcp, [::]:8080->8080/tcp
 == hotel-loyalty is running: http://localhost:8080  (guest/guest123, admin/admin123)
 Press Enter to close this window (the app keeps running in Docker)
