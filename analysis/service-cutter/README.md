@@ -9,7 +9,7 @@ the numbers in our CS6451 Part 2 report. Code version the report describes: bran
 | Tool | Version | Notes |
 |---|---|---|
 | Service Cutter | upstream github.com/ServiceCutter/ServiceCutter, project version 0.0.1-SNAPSHOT; Docker images `ghcr.io/servicecutter/engine`, `ghcr.io/servicecutter/editor` (tag latest, pulled 2 Dec 2026), `postgres:9.4` | Run under emulation on Apple Silicon, editor on port 8090 (`Tools/ServiceCutter-tool/`). Image digests were **not recorded**. |
-| MicroValid | Python port in `scripts/sclib.py` of github.com/michelcojocaru/MasterProject | The original Java program was **not run**. Source commit **not recorded**. See `config/MICROVALID_SETTINGS.md`. |
+| MicroValid | Python port in `scripts/sclib.py` of github.com/michelcojocaru/MasterProject | Checked against the original Java program on 4 Dec 2026 (commit `1a0fb49`), see `results/v2/microvalid_official/`. The source commit the port was based on was **not recorded**. See `config/MICROVALID_SETTINGS.md`. |
 | Python | 3.10.12 | Scripts use only the standard library. |
 
 All tool runs were made on 2 December 2026. Two rounds:
@@ -28,6 +28,7 @@ python3 scripts/step3_enumerate_rank.py    # 81 merges, rules 1-2, MicroValid  -
 ```
 
 Each script overwrites its output file; on 3 Dec 2026 a re-run produced byte-identical files (no `git diff`).
+The check with the official MicroValid program (4 Dec 2026) is in `results/v2/microvalid_official/`; its README says how to re-run it.
 To repeat the tool runs themselves: start `Tools/ServiceCutter-tool/start-service-cutter.command`, import
 `models/v2/1_erm.json` and one of the `2_userReps_*.json` files, keep the default priorities and run each algorithm
 as listed in `config/PRIORITIES_AND_PARAMETERS.md`. Leung, Chinese Whispers and MCL are randomised, so single runs can differ from ours.
@@ -56,7 +57,7 @@ Code-level metrics (report Tables 5.1 "Code level", 5.2) are made outside this f
 | File | Content | Tool | Date | Used for in the report |
 |---|---|---|---|---|
 | `config/PRIORITIES_AND_PARAMETERS.md` | Priorities per system (v2: all default; v1: three profiles plus the tuned profile), algorithm parameters, number of runs | Service Cutter | 2 Dec 2026 | §2.3.2 "default priorities", Figure 2.1 caption "Shared Owner XL and three criteria set to IGNORE" |
-| `config/RULES_v2.md` | Decision rules 0-6 as executed, rule 1b marked as added after step 1 | our rules | 2 Dec 2026 | Table 2.1 |
+| `config/RULES_v2.md` | Decision rules 0-6 as executed, rule 1b marked as added after step 1 | our rules | 2 Dec 2026 | Table 2.2 |
 | `config/MICROVALID_SETTINGS.md` | Which MicroValid tests were ported, MEAN vs MEDIAN, service order | MicroValid port | 2-3 Dec 2026 | §5.1, Table 5.1, §6.2 |
 
 ### results/
@@ -71,13 +72,13 @@ Code-level metrics (report Tables 5.1 "Code level", 5.2) are made outside this f
 | `results/v2/step2/STEP2_RESULTS.md` | Readable summary of step 2 | | 2 Dec 2026 | same |
 | `results/v2/step3/step3_candidates.json` | All 81 merge candidates with rule 1-2 results and MicroValid scores (MEAN, MEDIAN, min-max coupling, Borda) | `scripts/step3_enumerate_rank.py` | 2 Dec 2026, re-run 3 Dec | §2.3.2 "Of all 81 possible merges, 63 pass rules 1 and 2", "four best MicroValid sums lie within 0.5"; Table 5.1 "Model level" (implemented design PPT4: 10.0, range 6.5-10.0; 2.8; 0.0; 6.3); §6.2 "6.5 to 10.0" |
 | `results/v2/step3/STEP3_RESULTS.md` | Readable summary of step 3 | | 2 Dec 2026 | same |
-| `results/v2/step4_5/STEP4_5_RESULTS.md` | Rule 6 decision and comparison with the implemented services | by hand from step 3 | 2 Dec 2026 | §2.3.2 last sentence (selected candidate), Table 2.2, §2.3.3 |
-| `results/v2/MICROVALID_CROSSCHECK.md` | Why our port's scores differ from numbers we had before (duplicate-entity rule, balanced shortcut) | MicroValid port | 2 Dec 2026 | §6.2 MicroValid paragraph |
+| `results/v2/step4_5/STEP4_5_RESULTS.md` | Rule 6 decision and comparison with the implemented services | by hand from step 3 | 2 Dec 2026 | §2.3.2 last sentence (selected candidate), Table 2.3, §2.3.3 |
+| `results/v2/MICROVALID_CROSSCHECK.md` | Why our port's scores differ from numbers we had before (duplicate-entity rule, balanced shortcut), and how they compare with the official program | MicroValid port; official MicroValid | 2 Dec 2026; official-program section added 6 Dec | §6.2 MicroValid paragraph; §5.1 |
 | `results/v2/README_v2_original.md` | The original index of the v2 folder (paths refer to the old layout `ServiceCutter-Analysis/v2/`) | | 2 Dec 2026 | none |
 | `results/v1/RESULTS.md` | v1 notes: inputs, priority profiles, runs R1-R7 with Rand index, priority search (sections 7.1-7.4) | Service Cutter | 2 Dec 2026 | Figure 2.1; §6.2 "by tuning them" |
 | `results/v1/service_cutter_results.json` | Full nanoentity lists of v1 runs R1-R7 | Service Cutter | 2 Dec 2026 | none directly |
 | v1 priority search log (about 1,500 runs) | **Not found** (ran in the browser, not saved) | | | Figure 2.1 is the only kept result |
-| MicroValid output of the original program | **Not found**: the original program was not run (see config) | | | |
+| `results/v2/microvalid_official/` | Input, script and output of the official MicroValid program (commit `1a0fb49`) for the 63 step-3 candidates, and a CSV that compares them with the port | official MicroValid | 4 Dec 2026 | §2.3.2 last paragraph, §5.1 |
 
 ### scripts/
 
@@ -107,7 +108,7 @@ PaymentMethod-Order = 102.86, PaymentMethod-Product = 64.29. That the port match
 | `screenshots/v2/fig4_CW_scenarioB_default_graph.png` | Chinese Whispers, scenario B, default priorities (modal result) | Service Cutter editor | 2 Dec 2026 | proposed replacement for Figure 2.1, not yet in the report |
 | `screenshots/v2/fig4_CW_scenarioB_default_fullpage.jpg` | Same, whole page with priorities | Service Cutter editor | 2 Dec 2026 | same |
 | `screenshots/v2/README.md` | Notes on the two v2 screenshots | | 2 Dec 2026 | |
-| MicroValid screenshots | **None**: the scores come from the port, not from a program with a screen | | | |
+| MicroValid screenshots | **None**: the port has no screen, and the official program was called through its REST API (see `results/v2/microvalid_official/`) | | | |
 
 ## Open points (not guessed)
 

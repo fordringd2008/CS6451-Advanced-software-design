@@ -1,5 +1,7 @@
 # Step 3 — rule 4b (all merges) and rule 5 (MicroValid ranking)
 
+> The MicroValid scores in this file come from our Python port. For the scores of the official program (4 Dec 2026), see `../microvalid_official/`.
+
 Base CW6R (step 2). Every way of merging its 6 services into 6, 5 or 4 services: **81 candidates**;
 rule 1 removes 11 (all put Account and Balance in one service, joining the two security zones), rule 2 removes 7 (largest service 21–23 fields); **63 remain**.
 Scores: MicroValid port (`sclib.py`), MEAN, services in alphabetical order; low coupling also given as the range over all service orders.
