@@ -11,7 +11,7 @@ import java.util.UUID;
  * any real payment provider. It is the default {@link PaymentGateway} bean and
  * the single seam for wiring a production gateway later — replace this bean
  * only, no caller changes.
- *
+ *   网关负责收现金或核销代金券  The gateway is responsible for receiving cash or redeeming vouchers
  * @author Fordring
  * @since 1.0
  */

@@ -7,6 +7,9 @@ import lombok.Data;
 
 /**
  * UC5 manual points-credit form — fields match admin GUI adjust tab step 2.
+ * <p>
+ *   DTOs are used to transfer data between the client and the server, and are typically used for API responses and requests.
+ * </p>
  *
  * @author wukewei
  * @since 1.0

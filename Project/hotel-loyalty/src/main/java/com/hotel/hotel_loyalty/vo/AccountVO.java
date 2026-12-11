@@ -8,6 +8,8 @@ import java.time.LocalDateTime;
 /**
  * Account details page payload (GUI: account profile card).
  *
+ * VO (View Object) is used to encapsulate the data that will be sent to the front-end for display purposes. It is typically used to present data in a format suitable for the user interface.
+ * 
  * @author wukewei
  * @since 1.0
  */

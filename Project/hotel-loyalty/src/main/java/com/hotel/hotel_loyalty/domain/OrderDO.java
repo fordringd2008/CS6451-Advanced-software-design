@@ -17,7 +17,7 @@ import java.time.LocalDateTime;
  *       Order↔PointsTransaction found in the ER diagram; points flow is
  *       navigated from PointsTransaction.relatedOrderId instead.</li>
  * </ul>
- *
+ *   DO are related with database tables, and are used for persistence and retrieval of data. They are not directly exposed to the front-end.
  * @author wukewei
  * @since 1.0
  */
