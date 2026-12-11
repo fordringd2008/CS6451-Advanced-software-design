@@ -9,7 +9,7 @@ program, to check the scores of our Python port (`scripts/sclib.py`).
 |---|---|
 | Program | MicroValid (Cojocaru et al., 2019), github.com/michelcojocaru/MasterProject |
 | Version | branch `master`, commit `1a0fb49` (17 Jun 2019, the latest commit) |
-| How it was started | Docker image `maven:3.6.3-jdk-8`, `mvn -DskipTests spring-boot:run`, port 8040 (script `run_microvalid.bat` on Kewei's PC) |
+| How it was started | Docker image `maven:3.6.3-jdk-8`, `mvn -DskipTests spring-boot:run`, port 8040 (script `run_microvalid.bat` in this folder, on Kewei's Windows PC) |
 | Call | `POST /evaluateSystem`, one call per candidate, `averageType` = `MEAN` |
 | Run by | Kewei Wu, with Claude |
 
@@ -20,6 +20,7 @@ program, to check the scores of our Python port (`scripts/sclib.py`).
 | `build_input.py` | Builds `input_candidates.json` from `../step3/step3_candidates.json` and `../step2/step2_results.json`. Use-case owners and relations come from the analyser port in `scripts/sclib.py`, the same inputs our port uses. Re-running it gives a byte-identical file. |
 | `input_candidates.json` | The input: 39 nanoentities (`NE`), 9 use cases (`UCS`), and the 63 candidates (`C`). For each candidate: services as lists of nanoentity indexes (`svc`), the service that owns each use case (`resp`), and the relations between services (`rel`: service A, service B, direction, shared nanoentities). |
 | `run_in_browser.js` | The script that sends each candidate to the program and collects the four scores. |
+| `run_microvalid.bat` | Windows script that downloads the official program, switches to commit `1a0fb49` and starts it in Docker on port 8040. On a Mac, use the commands in "How to re-run" instead. |
 | `output_official_scores.json` | The output: the four scores of the official program for each candidate. |
 | `MicroValid_original_vs_port_2026-12-04.csv` | Official scores and port scores side by side, ranked by the official sum. |
 
@@ -29,8 +30,14 @@ on "_"), so we used `hotel_cand<i>`.
 ## How to re-run
 
 1. From `analysis/service-cutter`: `python3 results/v2/microvalid_official/build_input.py`.
-2. Start MicroValid: clone github.com/michelcojocaru/MasterProject (commit `1a0fb49`) and run
-   `mvn -DskipTests spring-boot:run`, for example in the Docker image `maven:3.6.3-jdk-8` with port 8040 open.
+2. Start MicroValid. On Windows, run `run_microvalid.bat` (it uses the folder `D:\MicroValid`; change it if needed).
+   On a Mac or Linux, run in Terminal:
+   ```
+   git clone https://github.com/michelcojocaru/MasterProject.git ~/MicroValid
+   git -C ~/MicroValid checkout 1a0fb49
+   docker run -d --name microvalid -p 8040:8040 -v ~/MicroValid:/app -w /app maven:3.6.3-jdk-8 mvn -DskipTests spring-boot:run
+   ```
+   The first start downloads the dependencies and can take 5 to 10 minutes.
 3. Open http://localhost:8040 in a browser, set `window.__P` to the contents of `input_candidates.json` in the developer
    console, and paste `run_in_browser.js`. The scores are in `window.MVOUT`.
 
